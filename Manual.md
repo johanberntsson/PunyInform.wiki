@@ -1,5 +1,8 @@
-**<p align=center>PunyInform version 1.0 (beta 1)</p>**
-_<p align=center>21 May 2020</p>_
+**PunyInform version 1.0 (beta 1)**
+
+_21 May 2020_
+
+**TABLE OF CONTENTS**
 
 <details>
 <summary>Introduction
