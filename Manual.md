@@ -24,12 +24,12 @@ A PunyInform game can be compiled to z3, z5 and z8, but lacks support Glulx. To 
 <!--
 </details>
 <details>
-<summary>Comparison with Inform&#39;s Standard Library</summary>
+<summary>Comparison with the Inform Standard Library</summary>
 -->
 
-# Comparison with Inform&#39;s Standard Library
+# Comparison with the Inform Standard Library
 
-A game written in PunyInform is very similar to a game written with Inform&#39;s stanard library with the exception of which files to include and where to place code that customize the library. However, there are some major changes that are documented in this section.
+A game written in PunyInform is very similar to a game written with the Inform standard library with the exception of which files to include and where to place code that customize the library. However, there are some major changes that are documented in this section.
 
 ## Including the library and its extensions
 
@@ -513,7 +513,7 @@ Object box &quot;The box&quot;
  has container openable enterable;
 - Property daemon is an alias for property time\_out. This means you can&#39;t have a daemon and a timer on the same object. If you want both, put one of them in another object, possibly a dummy object whose only purpose is to hold the timer/daemon.
 - The game author has to define the constant FULL\_DIRECTIONS if they want the game to include the directions NE, SE, SW, NW.
-- Inform&#39;s standard veneer routine for printing informative messages for all sorts of runtime errors that can occur is replaced with a simpler routine, saving about 1.5 KB. However, the original routine is used when at least one of the constants DEBUG or RUNTIME\_ERRORS is defined.
+- The Inform standard veneer routine for printing informative messages for all sorts of runtime errors that can occur is replaced with a simpler routine, saving about 1.5 KB. However, the original routine is used when at least one of the constants DEBUG or RUNTIME\_ERRORS is defined.
 - Puny, unlike I6 lib, will not figure out when it should be article &quot;an&quot;. You need to specify it using the article property every time it should be &quot;an&quot;.
 
 </details>
