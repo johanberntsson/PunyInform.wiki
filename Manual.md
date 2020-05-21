@@ -8,9 +8,22 @@ _21 May 2020_
 
 * [Introduction](#Introduction)
 * [Comparison with the Inform Standard Library](#Comparison-with-the-Inform-Standard-Library)
+  * [Getting Started](#Getting-Started)
+  * [Library Messages and Customization](#Library-Messages-and-Customization)
+  * [Direction Handling](#Direction-Handling)
+  * [Darkness](#Darkness)
+  * [Scoring](#Scoring)
+  * [Parser](#Parser)
 * [Programming Advice](#Programming-Advice)
+  * [Limitations for z3](#Limitations-for-z3)
 * [List of Routines](#List-of-Routines)
+  * [Library Routines](#Library-Routines)
+  * [Library Entry Routines](#Library-Entry-Routines)
+  * [Additional Public Routines](#Additional-Public-Routines)
+  * [PunyInform Public Routines](#PunyInform-Public-Routines)
 * [Library extensions](#Library-extensions)
+  * [flags](#flags)
+  * [cheap_scenery](#cheap_scenery)
 * [Library Properties](#Library-Properties)
 * [Library Variables](#Library-Variables)
 * [Library Attributes](#Library-Attributes)
@@ -28,7 +41,7 @@ PunyInform is a library written in Inform which allows people to create text adv
 
 The main goal of PunyInform is to allow for games which are fast and have a small memory footprint. This should make the games run well on older architectures, such as the 8 bit computers of the 1980s. Our main target is to make it suitable for games on the Commodore 64 using Ozmoo (https://github.com/johanberntsson/ozmoo)
 
-PunyInform is based on the Inform 6 standard library, developed by Graham Nelson. In this document DM4 refers to the _Inform_ _Designer&#39;s Manual, version 4_, which is availble online at: [http://www.inform-fiction.org/manual/html/index.html](http://www.inform-fiction.org/manual/html/index.html)
+PunyInform is based on the Inform 6 standard library, developed by Graham Nelson. In this document DM4 refers to the _Inform_ _Designer's Manual, version 4_, which is availble online at: [http://www.inform-fiction.org/manual/html/index.html](http://www.inform-fiction.org/manual/html/index.html)
 
 A PunyInform game can be compiled to z3, z5 and z8, but lacks support Glulx. To compile games using PunyInform, we recommend the official Inform 6 compiler maintained by David Kinder, at [https://github.com/DavidKinder/Inform6](https://github.com/DavidKinder/Inform6) . We are using version 6.33 for all development work. Newer versions are highly likely to work fine as well.
 
@@ -42,7 +55,7 @@ A PunyInform game can be compiled to z3, z5 and z8, but lacks support Glulx. To 
 
 A game written in PunyInform is very similar to a game written with the Inform standard library with the exception of which files to include and where to place code that customize the library. However, there are some major changes that are documented in this section.
 
-## Including the library and its extensions
+## Getting Started
 
 You can use the minimal.inf file, supplied with PunyInform, as a starting point for developing a new game.
 
@@ -76,11 +89,11 @@ No thedarkness object
 
 ## Scoring
 
-Scoring works as in DM4 with the exception of the scored attribute, which isn&#39;t supported. Because of this the OBJECT\_SCORE library variable isn&#39;t used.
+Scoring works as in DM4 with the exception of the scored attribute, which isn't supported. Because of this the OBJECT_SCORE library variable isn't used.
 
 ## Parser
 
-The parser is to a large extent compatible with Inform, for example wn and NextWord are implemented, and noun/second/inp1/inp2/special\_number/parsed\_number work the same.
+The parser is to a large extent compatible with Inform, for example wn and NextWord are implemented, and noun/second/inp1/inp2/special_number/parsed_number work the same.
 
 General parse routines are supported with the exception of GRP\_REPARSE which isn&#39;t supported. The reason for this is that version 3 games cannot retokenise the input from the reconstructed string.
 
@@ -97,7 +110,7 @@ General parse routines are supported with the exception of GRP\_REPARSE which is
 If you want to compile a game to z3 format, this is what you need to keep in mind:
 
 - A game can use no more than 32 attributes and 31 common properties
-- When using message passing (like &quot;MyBox.AddWeight(5)&quot; ), no more than one argument may be passed. (In regular Inform, message passing doesn&#39;t work at all in z3.)
+- When using message passing (like "MyBox.AddWeight(5)" ), no more than one argument may be passed. (In regular Inform, message passing doesn't work at all in z3.)
 - Dynamic object creation and deletion can not be used.
 
 <!--
@@ -108,7 +121,7 @@ If you want to compile a game to z3 format, this is what you need to keep in min
 
 # List of Routines
 
-PunyInform defines both public and private routines. The private routines are prefixed with an underscore (for example, \_ParsePattern) and should not be used by a game developer. The public routines do not have this prefix, and are for general use. Most of the public routines are same, or very similar, to corresponding routines in DM4, but PunyInform also offers a few extra routines not available in Inform. All public routines are listed below in this section.
+PunyInform defines both public and private routines. The private routines are prefixed with an underscore (for example, _ParsePattern) and should not be used by a game developer. The public routines do not have this prefix, and are for general use. Most of the public routines are same, or very similar, to corresponding routines in DM4, but PunyInform also offers a few extra routines not available in Inform. All public routines are listed below in this section.
 
 ## Library Routines
 
@@ -193,67 +206,67 @@ These library entry routines are not supported
 
 # Library extensions
 
-## ext\_flags.h
+## flags
 
 Flags is a mechanism for keeping track of story progression that is available as part of PunyInform. If you choose to use flags, four procedures with a total size of about 165 bytes are added to the story file. Also, an eight byte array is added to dynamic memory, plus one byte for every eight flags. All in all this is a very efficient way of keeping track of progress.
 
-If you want to use flags, after including globals.h, set the constant FLAG\_COUNT to the number of flags you need, and then include ext\_flags.h.
+If you want to use flags, after including globals.h, set the constant FLAG_COUNT to the number of flags you need, and then include ext_flags.h.
 
 You then specify a constant for each flag, like this:
 
-> Constant F\_FED\_PARROT 0; ! Has the parrot been fed?<br>
-Constant F\_TICKET\_OK 1; ! Has Hildegard booked her plane tickets?<br>
-Constant F\_SAVED\_CAT 2; ! Has the player saved the cat in the tree?<br>
+> Constant F_FED_PARROT 0; ! Has the parrot been fed?<br>
+Constant F_TICKET_OK 1; ! Has Hildegard booked her plane tickets?<br>
+Constant F_SAVED_CAT 2; ! Has the player saved the cat in the tree?<br>
 
-You get the idea – you give each flag a symbolic name so it&#39;s somewhat obvious what it does. Note that the first flag is flag #0, not flag #1.
+You get the idea – you give each flag a symbolic name so it's somewhat obvious what it does. Note that the first flag is flag #0, not flag #1.
 
 Setting a flag on or off means calling the routing SetFlag(flag#) or ClearFlag(flag#)
 
-To indicate that the player has saved the cat, call SetFlag(F\_SAVED\_CAT), and to turn off that flag, call ClearFlag(F\_SAVED\_CAT).
+To indicate that the player has saved the cat, call SetFlag(F_SAVED_CAT), and to turn off that flag, call ClearFlag(F_SAVED_CAT).
 
 Testing a flag is accomplished by calling FlagIsSet or FlagIsClear. So if you have a piece of code that should only be run if the parrot has been fed, you would enclose it in an
-if (FlagIsSet(F\_FED\_PARROT)) { ... }&quot; statement.
+if(FlagIsSet(F_FED_PARROT)) { ... }; statement.
 
 Naturally, you can test if a flag is clear by calling FlagIsClear instead.
 
-## ext\_cheap\_scenery.h
+## cheap_scenery
 
-This library extension provides a way to implement simple scenery objects which can only be examined, using just a single object for the entire game. This helps keep both the object count and the dynamic memory usage down. For z3 games, which can only hold a total of 255 objects, this is even more important. To use it, include ext\_cheap\_scenery.h after globals.h. Then add a property called cheap\_scenery to the locations where you want to add cheap scenery objects. You can add up to ten cheap scenery objects to one location in this way. For each scenery object, specify, in this order, one adjective, one noun, and one description string or a routine to print one. Instead of an adjective, you may give a synonym to the noun. If no adjective or synonym is needed, use the value 1 in that position.
+This library extension provides a way to implement simple scenery objects which can only be examined, using just a single object for the entire game. This helps keep both the object count and the dynamic memory usage down. For z3 games, which can only hold a total of 255 objects, this is even more important. To use it, include ext_cheap_scenery.h after globals.h. Then add a property called cheap_scenery to the locations where you want to add cheap scenery objects. You can add up to ten cheap scenery objects to one location in this way. For each scenery object, specify, in this order, one adjective, one noun, and one description string or a routine to print one. Instead of an adjective, you may give a synonym to the noun. If no adjective or synonym is needed, use the value 1 in that position.
 
-Note: If you want to use this library extension is a Z-code version 3 game, you must NOT declare cheap\_scenery as a common property, or it will only be able to hold one scenery object instead of ten. For z5 and z8, you can declare it as a common property if you like, or let it be an individual property.
+Note: If you want to use this library extension is a Z-code version 3 game, you must NOT declare cheap_scenery as a common property, or it will only be able to hold one scenery object instead of ten. For z5 and z8, you can declare it as a common property if you like, or let it be an individual property.
 
 If you want to use the same description for a scenery object in several locations, declare a constant to hold that string, and refer to the constant in each location.
 
-Before including this extension, you can also define a string or routine called SceneryReply. If you do, it will be used whenever the player does something to a scenery object other than examining it. If it&#39;s a string, it&#39;s printed. If it&#39;s a routine it&#39;s called. If the routine prints something, it should return true, otherwise false.
+Before including this extension, you can also define a string or routine called SceneryReply. If you do, it will be used whenever the player does something to a scenery object other than examining it. If it is a string, it is printed. If it is a routine it is called. If the routine prints something, it should return true, otherwise false.
 
 Example usage:
 
 >[SceneryReply;<br>
  Push:<br>
- &quot;Now how would you do that?&quot;;<br>
+ "Now how would you do that?";<br>
  default:<br>
  rfalse;<br>
  ];<br>
 ><br>
->Include &quot;ext\_cheap\_scenery.h&quot;;<br>
+>Include "ext_cheap_scenery.h";<br>
 ><br>
->Constant SCN\_WATER = &quot;The water is so beautiful this time of year, all clear and glittering.&quot;;<br>
+>Constant SCN_WATER = "The water is so beautiful this time of year, all clear and glittering.";<br>
 ><br>
 >[SCN\_SUN;<br>
  deadflag = 1;<br>
- &quot;As you stare right into the sun, you feel a burning sensation in your eyes.<br>
+ "As you stare right into the sun, you feel a burning sensation in your eyes.<br>
  After a while, all goes black. With no eyesight, you have little hope of<br>
- completing your investigations.&quot;;<br>
+ completing your investigations.";<br>
  ];<br>
 ><br>
->Object RiverBank &quot;River Bank&quot;<br>
+>Object RiverBank "River Bank"<br>
  with<br>
- description &quot;The river is quite wide here. The sun reflects in the blue water, the birds are<br>
- flying high up above.&quot;,<br>
+ description "The river is quite wide here. The sun reflects in the blue water, the birds are<br>
+ flying high up above.",<br>
  cheap\_scenery<br>
- &#39;blue&#39; &#39;water&#39; SCN\_WATER<br>
- &#39;bird&#39; &#39;birds&#39; &quot;They seem so careless.&quot;<br>
- 1 &#39;sun&#39; SCN\_SUN,<br>
+ 'blue' 'water' SCN_WATER<br>
+ 'bird' 'birds' "They seem so careless."<br>
+ 1 'sun' SCN\_SUN,<br>
  has light;
 
 <!--
@@ -264,11 +277,11 @@ Example usage:
 
 # Library Properties
 
-A property can be used to store a 16-bit value, or an array of values. In z5, a property array can hold up to 32 values. In z3, a property array can only hold 4 values if it&#39;s in a common property but 32 values if it&#39;s in an individual property.
+A property can be used to store a 16-bit value, or an array of values. In z5, a property array can hold up to 32 values. In z3, a property array can only hold 4 values if it is in a common property but 32 values if it is in an individual property.
 
 If a property is declared as additive, the values for an object are concatenated with the values of its class, if any, and put into an array.
 
-A property can either be common or individual. Common properties are a little faster to access and use a little less memory than individual properties. A game can use a maximum of 62 common properties. The value of a common property can always be read, but it can only be written if it has been included in the object declaration. If you don&#39;t include it, there is no memory allocated to store a value. If you read the value of such a property, you just get the default value (typically 0).
+A property can either be common or individual. Common properties are a little faster to access and use a little less memory than individual properties. A game can use a maximum of 62 common properties. The value of a common property can always be read, but it can only be written if it has been included in the object declaration. If you don't include it, there is no memory allocated to store a value. If you read the value of such a property, you just get the default value (typically 0).
 
 A common property is created by declaring it with
 
@@ -278,7 +291,7 @@ To access a property, you write object._propertyname_, like this:
 
 Dog.description = &quot;The dog looks sleepy.&quot;;
 
-To check if an object has a value for a property (to see if it can be written if it&#39;s a common property or to see if it can be read or written if it&#39;s an individual property, use _provides_:
+To check if an object has a value for a property (to see if it can be written if it is a common property or to see if it can be read or written if it is an individual property, use _provides_:
 
 If(Dog provides description) …
 
