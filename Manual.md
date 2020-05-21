@@ -45,7 +45,7 @@ The main goal of PunyInform is to allow for games which are fast and have a smal
 
 PunyInform is based on the Inform 6 standard library, developed by Graham Nelson. In this document DM4 refers to the _Inform_ _Designer's Manual, version 4_, which is availble online at: [http://www.inform-fiction.org/manual/html/index.html](http://www.inform-fiction.org/manual/html/index.html)
 
-A PunyInform game can be compiled to z3, z5 and z8, but lacks support Glulx. To compile games using PunyInform, we recommend the official Inform 6 compiler maintained by David Kinder, at [https://github.com/DavidKinder/Inform6](https://github.com/DavidKinder/Inform6) . We are using version 6.33 for all development work. Newer versions are highly likely to work fine as well.
+A PunyInform game can be compiled to z3, z5 or z8, but lacks support for Glulx. To compile games using PunyInform, we recommend the official Inform 6 compiler maintained by David Kinder, at [https://github.com/DavidKinder/Inform6](https://github.com/DavidKinder/Inform6) . We are using version 6.33 for all development work. Newer versions are highly likely to work fine as well.
 
 <!--
 </details>
@@ -77,19 +77,42 @@ The general pattern of a PunyInform game is:
     [Initialise;
     ];
 ```
-The library variables Story,Headline, MAX_SCORE, NUMBER_TASKS, TASKS_PROVIDED, AMUSING_PROVIDED, MAX_CARRIE, and SACK_OBJECT should be defined before including globals.h, if needed. These variables are documented in DM4.
+The library variables Story, Headline, MAX_SCORE, NUMBER_TASKS, TASKS_PROVIDED, AMUSING_PROVIDED, MAX_CARRIED, and SACK_OBJECT should be defined before including globals.h, if needed. These variables are documented in DM4.
 
-Library customization, such as supplying a library extension point like PrintTask, goes between the globals.h parser.h inclusions.
+Library customization, such as supplying a library extension point like PrintTask, goes between the globals.h and puny.h inclusions.
 
-After the includes you add game code and an initialise routine, as in other Inform games.
+After the includes you add game code and an Initialise routine, as in other Inform games.
 
 ## Library Messages and Customization
 
-_Write about PrintMsg(); and RunTimeError_
+All system messages that can be replaced can be found in the file messages.h.
+
+PunyInform uses two form of library messages: static strings and complex messages. A typical static string is "Taken.". If a message has parts that vary, if the same message should be shared by several different message identifiers, or a newline should NOT be printed after the message, the message needs to be a complex message. A complex message has its own piece of code to print it.
+
+Each message is defined as either a static string or a complex message in messages.h. If you want to replace a message, you can choose to replace it with a static string or a complex message, regardless of its type in messages.h. You do this by defining constants and possible a LibraryMessages routine before the inclusion of puny.h. 
+
+To replace a message with a static string, define a constant with the same name as the message identifier and give it a string value, i.e:
+
+Constant MSG_INSERT_NO_ROOM "It's kinda full already, I'm afraid.";
+
+To replace a message with a complex message, define a constant with the same name as the message identifier, give it a value >= 1000 and provide a LibraryMessages routine to handle it, i.e:
+
+Constant MSG_EXAMINE_NOTHING_SPECIAL 1001;
+
+[LibraryMessages p_msg p_arg_1;
+	switch(p_msg) {
+	MSG_EXAMINE_NOTHING_SPECIAL:
+		print (The) noun, " looks perfectly normal in every way.";
+		rtrue;
+	}
+	rfalse;
+];
+
+The LibraryMessages routine takes two arguments - a message identifier (p_msg) and an optional argument which a few messages use (p_arg_1). Make sure the routine returns true after printing a message, and false if it doesn't print anything.
 
 ## Direction Handling
 
-Compass, as described in DM4, is not available in PunyInform. Instead…
+The Compass and the twelve direction objects, as described in DM4, is not available in PunyInform. Instead, there is a single object called Directions and two global variables called selected_direction and selected_direction_index. 
 
 ## Darkness
 
