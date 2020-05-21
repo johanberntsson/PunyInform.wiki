@@ -1,4 +1,6 @@
-linktest1 [link1](#Introduction)
+TABLE OF CONTENTS
 
-linktest2 [link2](#Comparison-with-the-Inform-Standard-Library)
+[Introduction](#Introduction)
+
+[Comparison with the Inform Standard Library](#Comparison-with-the-Inform-Standard-Library)
 
