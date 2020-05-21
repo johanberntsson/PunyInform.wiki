@@ -103,7 +103,7 @@ Scoring works as in DM4 with the exception of the scored attribute, which isn't 
 
 The parser is to a large extent compatible with Inform, for example wn and NextWord are implemented, and noun/second/inp1/inp2/special_number/parsed_number work the same.
 
-General parse routines are supported with the exception of GRP\_REPARSE which isn&#39;t supported. The reason for this is that version 3 games cannot retokenise the input from the reconstructed string.
+General parse routines are supported with the exception of GRP_REPARSE which isn't supported. The reason for this is that version 3 games cannot retokenise the input from the reconstructed string.
 
 <!--
 </details>
@@ -171,7 +171,7 @@ This library entry routines are supported by PunyInform, as described in the DM4
 | DeathMessage | |
 | GamePostRoutine | |
 | GamePreRoutine | |
-| InScope | The et\_flag isn&#39;t supported. |
+| InScope | The et_flag isn't supported. |
 | LookRoutine | |
 | NewRoom | |
 | ParseNumber | |
@@ -263,7 +263,7 @@ Include "ext_cheap_scenery.h";
 
 Constant SCN_WATER = "The water is so beautiful this time of year, all clear and glittering.";
 
-[SCN\_SUN;
+[SCN_SUN;
    deadflag = 1;
    "As you stare right into the sun, you feel a burning sensation in your eyes.
    After a while, all goes black. With no eyesight, you have little hope of
@@ -274,10 +274,10 @@ Object RiverBank "River Bank"
     with
         description "The river is quite wide here. The sun reflects in the blue water, the birds are
                      flying high up above.",
-        cheap\_scenery
+        cheap_scenery
             'blue' 'water' SCN_WATER
             'bird' 'birds' "They seem so careless."
-            1 'sun' SCN\_SUN,
+            1 'sun' SCN_SUN,
     has light;
 ```
 
@@ -301,7 +301,7 @@ Property _propertyname_;
 
 To access a property, you write object._propertyname_, like this:
 
-Dog.description = &quot;The dog looks sleepy.&quot;;
+Dog.description = "The dog looks sleepy.";
 
 To check if an object has a value for a property (to see if it can be written if it is a common property or to see if it can be read or written if it is an individual property, use _provides_:
 
@@ -311,47 +311,47 @@ These are the properties defined by the library:
 
 | **Property** | **Comment** |
 | --- | --- |
-| add\_to\_scope | |
+| add_to_scope | |
 | after | |
 | article | |
 | before | |
-| cant\_go | |
+| cant_go | |
 | capacity | |
-| d\_to | |
+| d_to | |
 | daemon | |
 | describe | |
 | description | |
-| door\_dir | |
-| e\_to | |
-| found\_in | |
+| door_dir | |
+| e_to | |
+| found_in | |
 | grammar | |
-| in\_to | |
+| in_to | |
 | initial | |
-| inside\_description | |
+| inside_description | |
 | invent | |
 | life | |
-| list\_together | |
-| n\_to | |
+| list_together | |
+| n_to | |
 | name | |
-| ne\_to | |
+| ne_to | |
 | number | |
-| nw\_to | |
+| nw_to | |
 | orders | |
-| out\_to | |
-| parse\_name | |
+| out_to | |
+| parse_name | |
 | plural | |
-| react\_after | |
-| s\_to | |
-| se\_to | |
-| short\_name\_indef | |
-| short\_name | |
-| sw\_to | |
-| time\_left | |
-| u\_to | |
-| w\_to | |
-| when\_closed | |
-| when\_open | |
-| with\_key | |
+| react_after | |
+| s_to | |
+| se_to | |
+| short_name_indef | |
+| short_name | |
+| sw_to | |
+| time_left | |
+| u_to | |
+| w_to | |
+| when_closed | |
+| when_open | |
+| with_key | |
 
 <!--
 </details>
@@ -368,25 +368,25 @@ These variables are the same as in DM4.
 | action | |
 | actor | |
 | articles | |
-| consult\_from | |
-| consult\_words | |
+| consult_from | |
+| consult_words | |
 | deadflag | |
 | herobj | |
 | himobj | |
 | inp1 | |
 | inp2 | |
 | itobj | |
-| keep\_silent | |
+| keep_silent | |
 | location | |
 | lookmode | |
-| parsed\_number | |
-| parser\_action | |
-| scope\_stage | |
+| parsed_number | |
+| parser_action | |
+| scope_stage | |
 | score | |
 | second | |
-| special\_number | |
-| verb\_word | |
-| verb\_wordnum | |
+| special_number | |
+| verb_word | |
+| verb_wordnum | |
 | wn | |
 
 These variables are PunyInform only.
@@ -399,20 +399,20 @@ These variables are used in the Inform standard library and are listed in DM4, b
 
 | **Variable** | **Comment** |
 | --- | --- |
-| c\_style | |
-| et\_flag | |
-| inventory\_stage | |
-| listing\_together | |
-| lm\_n | |
-| lm\_o | |
-| notify\_mode | |
-| parser\_one | |
-| parser\_two | |
-| read\_location | |
-| scope\_reason | |
-| standard\_interpreter | |
-| the\_time | |
-| vague\_object | |
+| c_style | |
+| et_flag | |
+| inventory_stage | |
+| listing_together | |
+| lm_n | |
+| lm_o | |
+| notify_mode | |
+| parser_one | |
+| parser_two | |
+| read_location | |
+| scope_reason | |
+| standard_interpreter | |
+| the_time | |
+| vague_object | |
 
 <!--
 </details>
@@ -473,57 +473,57 @@ These constants are the same as in DM4.
 
 | Constant Name | Comment |
 | --- | --- |
-| AMUSING\_PROVIDED | |
-| GPR\_FAIL | |
-| GPR\_MULTIPLE | |
-| GPR\_NUMBER | |
-| GPR\_PREPOSITION | |
-| GPR\_REPARSE | |
+| AMUSING_PROVIDED | |
+| GPR_FAIL | |
+| GPR_MULTIPLE | |
+| GPR_NUMBER | |
+| GPR_PREPOSITION | |
+| GPR_REPARSE | |
 | Headline | |
-| MAX\_CARRIED | |
-| MAX\_SCORE | |
-| MAX\_TIMERS | |
-| NUMBER\_TASKS | |
-| SACK\_OBJECT | |
+| MAX_CARRIED | |
+| MAX_SCORE | |
+| MAX_TIMERS | |
+| NUMBER_TASKS | |
+| SACK_OBJECT | |
 | Story | |
-| TASKS\_PROVIDED | |
+| TASKS_PROVIDED | |
 
 These attributes are used in the Inform standard library and are listed in DM4, but are not used in PunyInform. Most of them are parser specific for the standard lib, and the PunyInform parser works differently.
 
 | Constant Name | Comment |
 | --- | --- |
-| ANIMA\_PE | |
-| ASKSCOPE\_PE | |
-| CANTSEE\_PE | |
-| DEATH\_MENTION\_UNDO | |
-| EACHTURN\_REASON | |
-| ELEMENTARY\_TT | |
-| EXCEPT\_PE | |
-| ITGONE\_PE | |
-| JUNKAFTER\_PE | |
-| LOOPOVERSCOPE\_REASON | |
-| MMULTI\_PE | |
-| MULTI\_PE | |
-| NO\_PLACES | |
-| NOTHELD\_PE | |
-| NOTHING\_PE | |
-| NUMBER\_PE | |
-| OBJECT\_SCORE | |
-| PARSING\_REASON | |
-| REACT\_AFTER\_REASON | |
-| REACT\_BEFORE\_REASON | |
-| ROOM\_SCORE | |
-| SCENERY\_PE | |
-| SCOPE\_TT | |
-| STUCK\_PE | |
-| TALKING\_REASON | |
-| TESTSCOPE\_REASON | |
-| TOOFEW\_PE | |
-| TOOLIT\_PE | |
-| UPTO\_PE | |
-| USE\_MODULES | |
-| VAGUE\_PE | |
-| VERB\_PE | |
+| ANIMA_PE | |
+| ASKSCOPE_PE | |
+| CANTSEE_PE | |
+| DEATH_MENTION_UNDO | |
+| EACHTURN_REASON | |
+| ELEMENTARY_TT | |
+| EXCEPT_PE | |
+| ITGONE_PE | |
+| JUNKAFTER_PE | |
+| LOOPOVERSCOPE_REASON | |
+| MMULTI_PE | |
+| MULTI_PE | |
+| NO_PLACES | |
+| NOTHELD_PE | |
+| NOTHING_PE | |
+| NUMBER_PE | |
+| OBJECT_SCORE | |
+| PARSING_REASON | |
+| REACT_AFTER_REASON | |
+| REACT_BEFORE_REASON | |
+| ROOM_SCORE | |
+| SCENERY_PE | |
+| SCOPE_TT | |
+| STUCK_PE | |
+| TALKING_REASON | |
+| TESTSCOPE_REASON | |
+| TOOFEW_PE | |
+| TOOLIT_PE | |
+| UPTO_PE | |
+| USE_MODULES | |
+| VAGUE_PE | |
+| VERB_PE | |
 
 <!--
 </details>
@@ -537,20 +537,20 @@ These attributes are used in the Inform standard library and are listed in DM4, 
 
 Design decisions left to document
 
-- If you need more than four names for an object in a z3 game, give it a parse\_name routine.
+- If you need more than four names for an object in a z3 game, give it a parse_name routine.
 - Verbs and actions are divided into groups, which can be enabled or disabled with constants:
   - Basic actions which the library knows how to perform (Take, Drop, Go etc) – always enabled
-  - Common actions which don&#39;t do anything except display a standard reply – enabled when ACTION\_GROUPS \&gt;= 1
-  - Less common actions which don&#39;t do anything except display a standard reply – enabled when ACTION\_GROUPS \&gt;= 2
-- All words describing directions are synonyms of the Directions object. Calling Directions.parse\_name() returns the number of words matched and sets selected\_direction\_index to the direction# (or 0 for no direction found) and selected\_direction to the property# used to store that exit in a room (or 0 for no direction found). Whenever a direction has been found in a player command, these properties have already been set. The programmer can print the name of the currently selected direction with print (name) Directions;
-- When the player is inside an object, in a z5 game, the library will print the name of the object on the statusline, in definite form (&quot;The box&quot;). In a z3 game, the object name string will be printed as-is, typicall like &quot;box&quot;. This behavior in z3 games is part of the Z-machine specification. If you want a z3 game to print a different name for when the player is inside the object, you can set the object name string to the desired name, and override it with short\_name for all other uses, like this:
-Object box &quot;The box&quot;
- with short\_name &quot;box&quot;
+  - Common actions which don't do anything except display a standard reply – enabled when ACTION_GROUPS >= 1
+  - Less common actions which don't do anything except display a standard reply – enabled when ACTION_GROUPS >= 2
+- All words describing directions are synonyms of the Directions object. Calling Directions.parse_name() returns the number of words matched and sets selected_direction_index to the direction# (or 0 for no direction found) and selected_direction to the property# used to store that exit in a room (or 0 for no direction found). Whenever a direction has been found in a player command, these properties have already been set. The programmer can print the name of the currently selected direction with print (name) Directions;
+- When the player is inside an object, in a z5 game, the library will print the name of the object on the statusline, in definite form ("The box"). In a z3 game, the object name string will be printed as-is, typicall like "box". This behavior in z3 games is part of the Z-machine specification. If you want a z3 game to print a different name for when the player is inside the object, you can set the object name string to the desired name, and override it with short_name for all other uses, like this:
+Object box "The box"
+ with short_name "box"
  has container openable enterable;
-- Property daemon is an alias for property time\_out. This means you can&#39;t have a daemon and a timer on the same object. If you want both, put one of them in another object, possibly a dummy object whose only purpose is to hold the timer/daemon.
-- The game author has to define the constant FULL\_DIRECTIONS if they want the game to include the directions NE, SE, SW, NW.
-- The Inform standard veneer routine for printing informative messages for all sorts of runtime errors that can occur is replaced with a simpler routine, saving about 1.5 KB. However, the original routine is used when at least one of the constants DEBUG or RUNTIME\_ERRORS is defined.
-- Puny, unlike I6 lib, will not figure out when it should be article &quot;an&quot;. You need to specify it using the article property every time it should be &quot;an&quot;.
+- Property daemon is an alias for property time_out. This means you can't have a daemon and a timer on the same object. If you want both, put one of them in another object, possibly a dummy object whose only purpose is to hold the timer/daemon.
+- The game author has to define the constant FULL_DIRECTIONS if they want the game to include the directions NE, SE, SW, NW.
+- The Inform standard veneer routine for printing informative messages for all sorts of runtime errors that can occur is replaced with a simpler routine, saving about 1.5 KB. However, the original routine is used when at least one of the constants DEBUG or RUNTIME_ERRORS is defined.
+- Puny, unlike I6 lib, will not figure out when it should be article "an". You need to specify it using the article property every time it should be "an".
 
 </details>
 
