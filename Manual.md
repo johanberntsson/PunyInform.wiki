@@ -116,7 +116,9 @@ The LibraryMessages routine takes two arguments - a message identifier (p_msg) a
 
 ## Direction Handling
 
-The Compass and the twelve direction objects, as described in DM4, are not available in PunyInform. Instead, there is a single object called Directions and two global variables called selected_direction and selected_direction_index. When compiling games for the z3 format, a game can have a maximum of 255 objects. With this in mind, it's good to use a single object for directions instead of 13 objects. Whenever the player has typed a direction, noun is Directions and selected_direction contains the property number for the direction the player typed. If the player didn't type a direction, these variables will be 0. The name of the Direction object is always the currently selected direction, or "unknown direction" if no direction is selected. So, to implement a robot which will stop the player from going north or east, one might write a react_before routine like this:
+The Compass and the twelve direction objects, as described in DM4, are not available in PunyInform. Instead, there is a single object called Directions and two global variables called selected_direction and selected_direction_index. When compiling games for the z3 format, a game can have a maximum of 255 objects. With this in mind, it's good to use a single object for directions instead of 13 objects. 
+
+Whenever the player has typed a direction, noun is Directions and selected_direction contains the property number for the direction the player typed. If the player didn't type a direction, these variables will be 0. The name of the Direction object is always the currently selected direction, or "unknown direction" if no direction is selected. So, to implement a robot which will stop the player from going north or east, one might write a react_before routine like this:
 
 ```
 Object Robot "Floyd"
@@ -274,7 +276,7 @@ These library entry routines are not supported
 
 ## flags
 
-Flags is a mechanism for keeping track of story progression that is available as part of PunyInform. If you choose to use flags, four procedures with a total size of about 165 bytes are added to the story file. Also, an eight byte array is added to dynamic memory, plus one byte for every eight flags. All in all this is a very efficient way of keeping track of progress.
+Flags is a mechanism for keeping track of story progression. If you choose to use flags, four procedures with a total size of about 165 bytes are added to the story file. Also, an eight byte array is added to dynamic memory, plus one byte for every eight flags. All in all this is a very efficient way of keeping track of progress.
 
 If you want to use flags, after including globals.h, set the constant FLAG_COUNT to the number of flags you need, and then include ext_flags.h.
 
@@ -301,7 +303,7 @@ Naturally, you can test if a flag is clear by calling FlagIsClear instead.
 
 This library extension provides a way to implement simple scenery objects which can only be examined, using just a single object for the entire game. This helps keep both the object count and the dynamic memory usage down. For z3 games, which can only hold a total of 255 objects, this is even more important. To use it, include ext_cheap_scenery.h after globals.h. Then add a property called cheap_scenery to the locations where you want to add cheap scenery objects. You can add up to ten cheap scenery objects to one location in this way. For each scenery object, specify, in this order, one adjective, one noun, and one description string or a routine to print one. Instead of an adjective, you may give a synonym to the noun. If no adjective or synonym is needed, use the value 1 in that position.
 
-Note: If you want to use this library extension is a Z-code version 3 game, you must NOT declare cheap_scenery as a common property, or it will only be able to hold one scenery object instead of ten. For z5 and z8, you can declare it as a common property if you like, or let it be an individual property.
+Note: If you want to use this library extension in a Z-code version 3 game, you must NOT declare cheap_scenery as a common property, or it will only be able to hold one scenery object instead of ten. For z5 and z8, you can declare it as a common property if you like, or let it be an individual property.
 
 If you want to use the same description for a scenery object in several locations, declare a constant to hold that string, and refer to the constant in each location.
 
@@ -351,7 +353,7 @@ A property can be used to store a 16-bit value, or an array of values. In z5, a 
 
 If a property is declared as additive, the values for an object are concatenated with the values of its class, if any, and put into an array.
 
-A property can either be common or individual. Common properties are a little faster to access and use a little less memory than individual properties. A game can use a maximum of 62 common properties. The value of a common property can always be read, but it can only be written if it has been included in the object declaration. If you don't include it, there is no memory allocated to store a value. If you read the value of such a property, you just get the default value (typically 0).
+A property can either be common or individual. Common properties are a little faster to access and use a little less memory than individual properties. A z5 or z8 game can use a maximum of 62 common properties, while a z3 game can use a maximum of 30 common properties. PunyInform uses 29 common properties, so if you're building a z3 game, you can only add a single common property. The value of a common property can always be read, but it can only be written if it has been included in the object declaration. If you don't include it, there is no memory allocated to store a value. If you read the value of such a property, you just get the default value (typically 0).
 
 A common property is created by declaring it with
 
