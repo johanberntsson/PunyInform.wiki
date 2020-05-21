@@ -116,7 +116,38 @@ The LibraryMessages routine takes two arguments - a message identifier (p_msg) a
 
 ## Direction Handling
 
-The Compass and the twelve direction objects, as described in DM4, is not available in PunyInform. Instead, there is a single object called Directions and two global variables called selected_direction and selected_direction_index. 
+The Compass and the twelve direction objects, as described in DM4, are not available in PunyInform. Instead, there is a single object called Directions and two global variables called selected_direction and selected_direction_index. When compiling games for the z3 format, a game can have a maximum of 255 objects. With this in mind, it's good to use a single object for directions instead of 13 objects. Whenever the player has typed a direction, noun is Directions and selected_direction contains the property number for the direction the player typed. If the player didn't type a direction, these variables will be 0. The name of the Direction object is always the currently selected direction, or "unknown direction" if no direction is selected. So, to implement a robot which will stop the player from going north or east, one might write a react_before routine like this:
+
+```
+Object Robot "Floyd"
+	with
+		react_before [;
+			Go:
+				if(selected_direction == n_to or e_to) 
+					"~My mother always told me to avoid going ", (name) Directions, ".~, says Floyd.";
+		],
+	has animate;
+```
+
+selected_direction_index is something you will probably use less often, but it can nevertheless be useful in some cases. You can use it to look up the dictionary words which can used to refer to that direction, the property number and the name of the direction:
+
+```
+print (address) abbr_direction_array-->selected_direction_index; ! prints the short dictionary word, like 'n//'
+print (address) full_direction_array-->selected_direction_index; ! prints the long dictionary word, like 'north'
+print direction_properties_array-->selected_direction_index; ! prints the property number, like 7
+print (string) direction_name_array-->selected_direction_index; ! prints the direction name, like "north"
+```
+
+Each of these arrays is a table, so all of them have the number of directions as element 0. This is useful if you're writing a library extension and want to iterate over all directions in a safe manner.
+
+If you need to generate an action in code which has a direction in it, this requires using the twelve fake direction objects, like this: 
+
+```
+<<Go FAKE_N_OBJ>>;
+<<Push Stone FAKE_NW_OBJ>>;
+```
+
+Each fake direction object is just a constant. PunyInform recognizes these constants and sets selected_direction and selected_direction_index properly.
 
 ## Darkness
 
