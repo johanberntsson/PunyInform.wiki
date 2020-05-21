@@ -1,7 +1,7 @@
 TABLE OF CONTENTS
 
 * [Introduction](#Introduction)
-* [Comparison with the Inform Standard Library](#Comparison-with-the-Inform-Standard-Library)
+* [Comparison with the Inform Standard Library](Manual#Comparison-with-the-Inform-Standard-Library)
 * [Programming Advice](#Programming-Advice)
 * [List of Routines](#List-of-Routines)
 * [Library extensions](#Library-extensions)
