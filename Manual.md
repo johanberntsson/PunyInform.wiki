@@ -93,10 +93,13 @@ Each message is defined as either a static string or a complex message in messag
 
 To replace a message with a static string, define a constant with the same name as the message identifier and give it a string value, i.e:
 
+``` 
 Constant MSG_INSERT_NO_ROOM "It's kinda full already, I'm afraid.";
+```
 
 To replace a message with a complex message, define a constant with the same name as the message identifier, give it a value >= 1000 and provide a LibraryMessages routine to handle it, i.e:
 
+```
 Constant MSG_EXAMINE_NOTHING_SPECIAL 1001;
 
 [LibraryMessages p_msg p_arg_1;
@@ -107,6 +110,7 @@ Constant MSG_EXAMINE_NOTHING_SPECIAL 1001;
 	}
 	rfalse;
 ];
+```
 
 The LibraryMessages routine takes two arguments - a message identifier (p_msg) and an optional argument which a few messages use (p_arg_1). Make sure the routine returns true after printing a message, and false if it doesn't print anything.
 
