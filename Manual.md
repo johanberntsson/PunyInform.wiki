@@ -4,6 +4,8 @@ _An Inform library for writing small and fast text adventures._
 
 _21 May 2020_
 
+Code example
+
 **TABLE OF CONTENTS**
 
 * [Introduction](#Introduction)
@@ -61,14 +63,20 @@ You can use the minimal.inf file, supplied with PunyInform, as a starting point 
 
 The general pattern of a PunyInform game is:
 
-> ! define library globals here<br>
-Include "globals.h";<br>
-! add extension routines and other library customizations here<br>
-Include "puny.h";<br>
-! add normal game code here<br>
-[Initialise;<br>
-];
+```
+    ! define library globals here
 
+    Include "globals.h";
+
+    ! add extension routines and other library customizations here
+
+    Include "puny.h";
+
+    ! add normal game code here
+
+    [Initialise;
+    ];
+```
 The library variables Story,Headline, MAX_SCORE, NUMBER_TASKS, TASKS_PROVIDED, AMUSING_PROVIDED, MAX_CARRIE, and SACK_OBJECT should be defined before including globals.h, if needed. These variables are documented in DM4.
 
 Library customization, such as supplying a library extension point like PrintTask, goes between the globals.h parser.h inclusions.
@@ -214,9 +222,11 @@ If you want to use flags, after including globals.h, set the constant FLAG_COUNT
 
 You then specify a constant for each flag, like this:
 
-> Constant F_FED_PARROT 0; ! Has the parrot been fed?<br>
-Constant F_TICKET_OK 1; ! Has Hildegard booked her plane tickets?<br>
-Constant F_SAVED_CAT 2; ! Has the player saved the cat in the tree?<br>
+```
+    Constant F_FED_PARROT 0; ! Has the parrot been fed?
+    Constant F_TICKET_OK 1; ! Has Hildegard booked her plane tickets?
+    Constant F_SAVED_CAT 2; ! Has the player saved the cat in the tree?
+```
 
 You get the idea – you give each flag a symbolic name so it's somewhat obvious what it does. Note that the first flag is flag #0, not flag #1.
 
@@ -241,33 +251,35 @@ Before including this extension, you can also define a string or routine called 
 
 Example usage:
 
->[SceneryReply;<br>
- Push:<br>
- "Now how would you do that?";<br>
- default:<br>
- rfalse;<br>
- ];<br>
-><br>
->Include "ext_cheap_scenery.h";<br>
-><br>
->Constant SCN_WATER = "The water is so beautiful this time of year, all clear and glittering.";<br>
-><br>
->[SCN\_SUN;<br>
- deadflag = 1;<br>
- "As you stare right into the sun, you feel a burning sensation in your eyes.<br>
- After a while, all goes black. With no eyesight, you have little hope of<br>
- completing your investigations.";<br>
- ];<br>
-><br>
->Object RiverBank "River Bank"<br>
- with<br>
- description "The river is quite wide here. The sun reflects in the blue water, the birds are<br>
- flying high up above.",<br>
- cheap\_scenery<br>
- 'blue' 'water' SCN_WATER<br>
- 'bird' 'birds' "They seem so careless."<br>
- 1 'sun' SCN\_SUN,<br>
- has light;
+```
+[SceneryReply;
+Push:
+    "Now how would you do that?";
+default:
+    rfalse;
+];
+
+Include "ext_cheap_scenery.h";
+
+Constant SCN_WATER = "The water is so beautiful this time of year, all clear and glittering.";
+
+[SCN\_SUN;
+   deadflag = 1;
+   "As you stare right into the sun, you feel a burning sensation in your eyes.
+   After a while, all goes black. With no eyesight, you have little hope of
+   completing your investigations.";
+];
+
+Object RiverBank "River Bank"
+    with
+        description "The river is quite wide here. The sun reflects in the blue water, the birds are
+                     flying high up above.",
+        cheap\_scenery
+            'blue' 'water' SCN_WATER
+            'bird' 'birds' "They seem so careless."
+            1 'sun' SCN\_SUN,
+    has light;
+```
 
 <!--
 </details>
