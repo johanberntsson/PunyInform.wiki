@@ -94,9 +94,15 @@ After the includes you add game code and an Initialise routine, as in other Info
 
 ## Articles
 
-PunyInform, unlike the Inform standard library, will not figure out when it should be article "an". You need to specify it using the article property every time it should be "an".
+PunyInform, unlike the Inform standard library, will not figure out when it should be article "an". You need to specify it using the article property every time it should be "an". Example:
+```
+Object Umbrella "umbrella"
+	with
+		name 'umbrella',
+		article "an";
+```
 
-## Daemon
+## Daemons and timers
 
 Property daemon is an alias for property time_out. This means you can't have a daemon and a timer on the same object. If you want both, put one of them in another object, possibly a dummy object whose only purpose is to hold the timer/daemon.
 
@@ -129,7 +135,7 @@ Constant MSG_EXAMINE_NOTHING_SPECIAL 1001;
 ];
 ```
 
-The LibraryMessages routine takes two arguments - a message identifier (p_msg) and an optional argument which a few messages use (p_arg_1). Make sure the routine returns true after printing a message, and false if it doesn't print anything.
+The LibraryMessages routine takes two arguments - a message identifier (p_msg) and an optional argument which a few messages use (p_arg_1). Make sure the routine returns true after printing a message, and false if it didn't print anything.
 
 ## Direction Handling
 
@@ -148,7 +154,7 @@ Object Robot "Floyd"
 	has animate;
 ```
 
-selected_direction_index is something you will probably use less often, but it can nevertheless be useful in some cases. You can use it to look up the dictionary words which can used to refer to that direction, the property number and the name of the direction:
+selected_direction_index is something you will probably use less often, but it can nevertheless be useful in some cases. You can use it to look up the dictionary words which can be used to refer to that direction, the property number and the name of the direction:
 
 ```
 print (address) abbr_direction_array-->selected_direction_index; ! prints the short dictionary word, like 'n//'
@@ -159,17 +165,23 @@ print (string) direction_name_array-->selected_direction_index; ! prints the dir
 
 Each of these arrays is a table, so all of them have the number of directions as element 0. This is useful if you're writing a library extension and want to iterate over all directions in a safe manner.
 
-If you need to generate an action in code which has a direction in it, this requires using the twelve fake direction objects, like this: 
+### Fake direction objects.
+
+For each direction, there is also a fake direction object: FAKE_N_OBJ, FAKE_SW_OBJ, FAKE_OUT_OBJ etc. If you need to generate an action in code which has a direction in it, this requires using the corresponding fake direction object, like this: 
 
 ```
 <<Go FAKE_N_OBJ>>;
 <<Push Stone FAKE_NW_OBJ>>;
 ```
+If you want to go in a direction and you know the property number for that direction, you can find the corresponding fake direction object by subtracting n_to from the value and adding FAKE_N_OBJ, like this:
 
-Each fake direction object is just a constant. PunyInform recognizes these constants and sets selected_direction and selected_direction_index properly.
+```
+dir_prop = ne_to; ! Or any direction you like
+fake_obj = dir_prop - n_to + FAKE_N_OBJ; ! Note: n_to and FAKE_N_OBJ are part of the forumla. Don't change!		
+<<Go fake_obj>>;
+```
 
-All words describing directions are synonyms of the Directions object. Calling Directions.parse_name() returns the number of words matched and sets selected_direction_index to the direction# (or 0 for no direction found) and selected_direction to the property# used to store that exit in a room (or 0 for no direction found). Whenever a direction has been found in a player command, these properties have already been set. The programmer can print the name of the currently selected direction with print (name) Directions;
-
+Each fake direction object is just a constant. PunyInform recognizes these constants and sets selected_direction and selected_direction_index properly. This is, as far as we can tell, the only use for the fake direction objects.
 
 ## Darkness
 
@@ -190,6 +202,10 @@ General parse routines are supported with the exception of GRP_REPARSE which isn
 
 # Programming Advice
 
+The Inform standard veneer routine for printing informative messages for all sorts of runtime errors that can occur is replaced with a simpler routine in PunyInform, saving about 1.5 KB. However, the original routine is used when at least one of the constants DEBUG or RUNTIME_ERRORS is defined.
+
+
+
 ## Customizing the library
 
 PunyInform is designed to be as small as possible to run well on old computers, and some features that add to the size have made optional. If you want to enable these features, add a line like "Constant DEBUG_VERBS;" before including globals.h, but keep in mind that it will make the game larger.
@@ -197,14 +213,15 @@ PunyInform is designed to be as small as possible to run well on old computers, 
 The optional parts of PunyLib can be enabled with these constants:
 
 - ALLOW_WRITTEN_NUMBERS: to be able to parse "one", "two" etc as numbers.
-- CUSTOM_ABBREVIATIONS: uses standard abbreviations to make strings more compact. Keep in mind that you need to compile with the "-e" flag to make the compiler use these abbreviations.
-- DEBUG_VERBS: enable some debuggin verbs for game development
+- CUSTOM_ABBREVIATIONS: PunyInform uses a set of standard abbreviations to make strings more compact. If you want to provide your own abbreviations, defint this constant. Keep in mind that you need to compile with the "-e" flag to make the compiler use abbreviations.
+- DEBUG_VERBS: enable some debugging verbs for game development
 
 ## Limitations for z3
 
 If you want to compile a game to z3 format, this is what you need to keep in mind:
 
-- A game can use no more than 32 attributes and 31 common properties
+- A game can use no more than 32 attributes and 30 common properties. PunyInform defines 28 attributes and 29 common properties.
+- Arrays in common properties can only hold four values. Arrays in individual properties however, can hold 32 values.
 - When using message passing (like "MyBox.AddWeight(5)" ), no more than one argument may be passed. (In regular Inform, message passing doesn't work at all in z3.)
 - Dynamic object creation and deletion can not be used.
 - If you need more than four names for an object in a z3 game, give it a parse_name routine.
@@ -216,8 +233,6 @@ Object box "The box"
  with short_name "box"
  has container openable enterable;
 ```
-The Inform standard veneer routine for printing informative messages for all sorts of runtime errors that can occur is replaced with a simpler routine in z3, saving about 1.5 KB. However, the original routine is used when at least one of the constants DEBUG or RUNTIME_ERRORS is defined.
-
 ## Properties
 
 A property can be used to store a 16-bit value, or an array of values. In z5, a property array can hold up to 32 values. In z3, a property array can only hold 4 values if it is in a common property but 32 values if it is in an individual property.
@@ -679,6 +694,8 @@ Note: If you want to use this library extension in a Z-code version 3 game, you 
 If you want to use the same description for a scenery object in several locations, declare a constant to hold that string, and refer to the constant in each location.
 
 Before including this extension, you can also define a string or routine called SceneryReply. If you do, it will be used whenever the player does something to a scenery object other than examining it. If it is a string, it is printed. If it is a routine it is called. If the routine prints something, it should return true, otherwise false.
+
+If constant DEBUG is defined, the extension will complain about programming mistakes it finds in the cheap_scenery data in rooms. Without DEBUG, it will keep silent.
 
 Example usage:
 
