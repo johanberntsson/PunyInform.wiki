@@ -1,10 +1,20 @@
 **PunyInform version 1.0 (beta 1)**
 
+<!--
+
+Design decisions left to document (if applicable and needed)
+
+- Verbs and actions are divided into groups, which can be enabled or disabled with constants:
+  - Basic actions which the library knows how to perform (Take, Drop, Go etc) – always enabled
+  - Common actions which don't do anything except display a standard reply – enabled when ACTION_GROUPS >= 1
+  - Less common actions which don't do anything except display a standard reply – enabled when ACTION_GROUPS >= 2
+- The game author has to define the constant FULL_DIRECTIONS if they want the game to include the directions NE, SE, SW, NW.
+
+-->
+
 _An Inform library for writing small and fast text adventures._
 
 _21 May 2020_
-
-Code example
 
 # TABLE OF CONTENTS
 
@@ -33,7 +43,6 @@ Code example
 * [Extensions](#Extensions)
   * [flags](#flags)
   * [cheap_scenery](#cheap_scenery)
-* [TODO](#TODO)
 
 <!--
 <details>
@@ -566,17 +575,4 @@ Object RiverBank "River Bank"
             1 'sun' SCN_SUN,
     has light;
 ```
-
-# TODO
-
----- BELOW IS JUST A TODO – should disappear once the document is finished ---
-
-Design decisions left to document
-
-- Verbs and actions are divided into groups, which can be enabled or disabled with constants:
-  - Basic actions which the library knows how to perform (Take, Drop, Go etc) – always enabled
-  - Common actions which don't do anything except display a standard reply – enabled when ACTION_GROUPS >= 1
-  - Less common actions which don't do anything except display a standard reply – enabled when ACTION_GROUPS >= 2
-- The game author has to define the constant FULL_DIRECTIONS if they want the game to include the directions NE, SE, SW, NW.
-
 

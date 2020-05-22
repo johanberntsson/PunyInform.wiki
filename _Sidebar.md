@@ -25,5 +25,4 @@ TABLE OF CONTENTS
 * [Extensions](Manual#Extensions)
   * [flags](Manual#flags)
   * [cheap_scenery](Manual#cheap_scenery)
-* [TODO](Manual#TODO)
 
