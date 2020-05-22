@@ -6,11 +6,13 @@ _21 May 2020_
 
 Code example
 
-**TABLE OF CONTENTS**
+# TABLE OF CONTENTS
 
 * [Introduction](#Introduction)
 * [Comparison with the Inform Standard Library](#Comparison-with-the-Inform-Standard-Library)
   * [Getting Started](#Getting-Started)
+  * [Articles](#Articles)
+  * [Daemon](#Daemon)
   * [Library Messages and Customization](#Library-Messages-and-Customization)
   * [Direction Handling](#Direction-Handling)
   * [Darkness](#Darkness)
@@ -18,23 +20,25 @@ Code example
   * [Parser](#Parser)
 * [Programming Advice](#Programming-Advice)
   * [Limitations for z3](#Limitations-for-z3)
+  * [Properties](#Properties)
 * [List of Routines](#List-of-Routines)
   * [Library Routines](#Library-Routines)
   * [Library Entry Routines](#Library-Entry-Routines)
   * [Additional Public Routines](#Additional-Public-Routines)
   * [PunyInform Public Routines](#PunyInform-Public-Routines)
-* [Library extensions](#Library-extensions)
+* [List of Properties](#List-of-Properties)
+* [List of Variables](#List-of-Variables)
+* [List of Attributes](#List-of-Attributes)
+* [List of Constants](#List-of-Constants)
+* [Extensions](#Extensions)
   * [flags](#flags)
   * [cheap_scenery](#cheap_scenery)
-* [Library Properties](#Library-Properties)
-* [Library Variables](#Library-Variables)
-* [Library Attributes](#Library-Attributes)
-* [Library Constants](#Library-Constants)
 * [TODO](#TODO)
 
 <!--
 <details>
 <summary>Introduction</summary>
+</details>
 -->
 
 # Introduction
@@ -46,12 +50,6 @@ The main goal of PunyInform is to allow for games which are fast and have a smal
 PunyInform is based on the Inform 6 standard library, developed by Graham Nelson. In this document DM4 refers to the _Inform_ _Designer's Manual, version 4_, which is availble online at: [http://www.inform-fiction.org/manual/html/index.html](http://www.inform-fiction.org/manual/html/index.html)
 
 A PunyInform game can be compiled to z3, z5 or z8, but lacks support for Glulx. To compile games using PunyInform, we recommend the official Inform 6 compiler maintained by David Kinder, at [https://github.com/DavidKinder/Inform6](https://github.com/DavidKinder/Inform6) . We are using version 6.33 for all development work. Newer versions are highly likely to work fine as well.
-
-<!--
-</details>
-<details>
-<summary>Comparison with the Inform Standard Library</summary>
--->
 
 # Comparison with the Inform Standard Library
 
@@ -82,6 +80,14 @@ The library variables Story, Headline, MAX_SCORE, NUMBER_TASKS, TASKS_PROVIDED, 
 Library customization, such as supplying a library extension point like PrintTask, goes between the globals.h and puny.h inclusions.
 
 After the includes you add game code and an Initialise routine, as in other Inform games.
+
+## Articles
+
+PunyInform, unlike the Inform standard library, will not figure out when it should be article "an". You need to specify it using the article property every time it should be "an".
+
+## Daemon
+
+Property daemon is an alias for property time_out. This means you can't have a daemon and a timer on the same object. If you want both, put one of them in another object, possibly a dummy object whose only purpose is to hold the timer/daemon.
 
 ## Library Messages and Customization
 
@@ -151,9 +157,15 @@ If you need to generate an action in code which has a direction in it, this requ
 
 Each fake direction object is just a constant. PunyInform recognizes these constants and sets selected_direction and selected_direction_index properly.
 
+All words describing directions are synonyms of the Directions object. Calling Directions.parse_name() returns the number of words matched and sets selected_direction_index to the direction# (or 0 for no direction found) and selected_direction to the property# used to store that exit in a room (or 0 for no direction found). Whenever a direction has been found in a player command, these properties have already been set. The programmer can print the name of the currently selected direction with print (name) Directions;
+
+
 ## Darkness
 
-No thedarkness object
+PunyInform uses a simplified concept of darkness. Instead of putting the player in a special TheDark object when in darkness and keeping real_location updated, as described in DM4, PunyInform keeps a global variable "darkness" and updates the scope accordingly.
+
+A game using PunyInform should check "darkness" to see if there
+is light.
 
 ## Scoring
 
@@ -165,12 +177,6 @@ The parser is to a large extent compatible with Inform, for example wn and NextW
 
 General parse routines are supported with the exception of GRP_REPARSE which isn't supported. The reason for this is that version 3 games cannot retokenise the input from the reconstructed string.
 
-<!--
-</details>
-<details>
-<summary>Programming Advice</summary>
--->
-
 # Programming Advice
 
 ## Limitations for z3
@@ -180,12 +186,36 @@ If you want to compile a game to z3 format, this is what you need to keep in min
 - A game can use no more than 32 attributes and 31 common properties
 - When using message passing (like "MyBox.AddWeight(5)" ), no more than one argument may be passed. (In regular Inform, message passing doesn't work at all in z3.)
 - Dynamic object creation and deletion can not be used.
+- If you need more than four names for an object in a z3 game, give it a parse_name routine.
 
-<!--
-</details>
-<details>
-<summary>List of Routines</summary>
--->
+When the player is inside an object, in a z5 game, the library will print the name of the object on the statusline, in definite form ("The box"). In a z3 game, the object name string will be printed as-is, typicall like "box". This behavior in z3 games is part of the Z-machine specification. If you want a z3 game to print a different name for when the player is inside the object, you can set the object name string to the desired name, and override it with short_name for all other uses, like this:
+
+```
+Object box "The box"
+ with short_name "box"
+ has container openable enterable;
+```
+The Inform standard veneer routine for printing informative messages for all sorts of runtime errors that can occur is replaced with a simpler routine in z3, saving about 1.5 KB. However, the original routine is used when at least one of the constants DEBUG or RUNTIME_ERRORS is defined.
+
+## Properties
+
+A property can be used to store a 16-bit value, or an array of values. In z5, a property array can hold up to 32 values. In z3, a property array can only hold 4 values if it is in a common property but 32 values if it is in an individual property.
+
+If a property is declared as additive, the values for an object are concatenated with the values of its class, if any, and put into an array.
+
+A property can either be common or individual. Common properties are a little faster to access and use a little less memory than individual properties. A z5 or z8 game can use a maximum of 62 common properties, while a z3 game can use a maximum of 30 common properties. PunyInform uses 29 common properties, so if you're building a z3 game, you can only add a single common property. The value of a common property can always be read, but it can only be written if it has been included in the object declaration. If you don't include it, there is no memory allocated to store a value. If you read the value of such a property, you just get the default value (typically 0).
+
+A common property is created by declaring it with
+
+Property _propertyname_;
+
+To access a property, you write object._propertyname_, like this:
+
+Dog.description = "The dog looks sleepy.";
+
+To check if an object has a value for a property (to see if it can be written if it is a common property or to see if it can be read or written if it is an individual property, use _provides_:
+
+If(Dog provides description) …
 
 # List of Routines
 
@@ -266,13 +296,209 @@ These library entry routines are not supported
 | PrintMsg | |
 | RunTimeError | |
 
-<!--
-</details>
-<details>
-<summary>Library Extensions</summary>
--->
+# List of Properties
 
-# Library extensions
+These are the properties defined by the library:
+
+| **Property** | **Comment** |
+| --- | --- |
+| add_to_scope | |
+| after | |
+| article | |
+| before | |
+| cant_go | |
+| capacity | |
+| d_to | |
+| daemon | |
+| describe | |
+| description | |
+| door_dir | |
+| e_to | |
+| found_in | |
+| grammar | |
+| in_to | |
+| initial | |
+| inside_description | |
+| invent | |
+| life | |
+| list_together | |
+| n_to | |
+| name | |
+| ne_to | |
+| number | |
+| nw_to | |
+| orders | |
+| out_to | |
+| parse_name | |
+| plural | |
+| react_after | |
+| s_to | |
+| se_to | |
+| short_name_indef | |
+| short_name | |
+| sw_to | |
+| time_left | |
+| u_to | |
+| w_to | |
+| when_closed | |
+| when_open | |
+| with_key | |
+
+# List of Variables
+
+These variables are the same as in DM4.
+
+| **Variable** | **Comment** |
+| --- | --- |
+| action | |
+| actor | |
+| articles | |
+| consult_from | |
+| consult_words | |
+| deadflag | |
+| herobj | |
+| himobj | |
+| inp1 | |
+| inp2 | |
+| itobj | |
+| keep_silent | |
+| location | |
+| lookmode | |
+| parsed_number | |
+| parser_action | |
+| scope_stage | |
+| score | |
+| second | |
+| special_number | |
+| verb_word | |
+| verb_wordnum | |
+| wn | |
+
+These variables are PunyInform only.
+
+| **Variable** | **Comment** |
+| --- | --- |
+| darkness | |
+
+These variables are used in the Inform standard library and are listed in DM4, but are not used in PunyInform.
+
+| **Variable** | **Comment** |
+| --- | --- |
+| c_style | |
+| et_flag | |
+| inventory_stage | |
+| listing_together | |
+| lm_n | |
+| lm_o | |
+| notify_mode | |
+| parser_one | |
+| parser_two | |
+| read_location | |
+| scope_reason | |
+| standard_interpreter | |
+| the_time | |
+| vague_object | |
+
+# List of Attributes
+
+These attributes are the same as in DM4.
+
+| **Attribute** | **Comment** |
+| --- | --- |
+| absent | |
+| animate | |
+| clothing | |
+| concealed | |
+| container | |
+| door | |
+| edible | |
+| enterable | |
+| female | |
+| general | |
+| light | |
+| lockable | |
+| moved | |
+| neuter | |
+| on | |
+| open | |
+| openable | |
+| pluralname | |
+| proper | |
+| scenery | |
+| static | |
+| supporter | |
+| talkable | |
+| transparent | |
+| visited | |
+| workflag | |
+| worn | |
+
+These attributes are used in the Inform standard library and are listed in DM4, but are not used in PunyInform.
+
+| **Attribute** | **Comment** |
+| --- | --- |
+| male | not needed, assumed if not female or neuter |
+| scored | |
+
+# List of Constants
+
+These constants are the same as in DM4.
+
+| **Constant Name** | **Comment** |
+| --- | --- |
+| AMUSING_PROVIDED | |
+| GPR_FAIL | |
+| GPR_MULTIPLE | |
+| GPR_NUMBER | |
+| GPR_PREPOSITION | |
+| GPR_REPARSE | |
+| Headline | |
+| MAX_CARRIED | |
+| MAX_SCORE | |
+| MAX_TIMERS | |
+| NUMBER_TASKS | |
+| SACK_OBJECT | |
+| Story | |
+| TASKS_PROVIDED | |
+
+These attributes are used in the Inform standard library and are listed in DM4, but are not used in PunyInform. Most of them are parser specific for the standard lib, and the PunyInform parser works differently.
+
+| **Constant Name** | **Comment** |
+| --- | --- |
+| ANIMA_PE | |
+| ASKSCOPE_PE | |
+| CANTSEE_PE | |
+| DEATH_MENTION_UNDO | |
+| EACHTURN_REASON | |
+| ELEMENTARY_TT | |
+| EXCEPT_PE | |
+| ITGONE_PE | |
+| JUNKAFTER_PE | |
+| LOOPOVERSCOPE_REASON | |
+| MMULTI_PE | |
+| MULTI_PE | |
+| NO_PLACES | |
+| NOTHELD_PE | |
+| NOTHING_PE | |
+| NUMBER_PE | |
+| OBJECT_SCORE | |
+| PARSING_REASON | |
+| REACT_AFTER_REASON | |
+| REACT_BEFORE_REASON | |
+| ROOM_SCORE | |
+| SCENERY_PE | |
+| SCOPE_TT | |
+| STUCK_PE | |
+| TALKING_REASON | |
+| TESTSCOPE_REASON | |
+| TOOFEW_PE | |
+| TOOLIT_PE | |
+| UPTO_PE | |
+| USE_MODULES | |
+| VAGUE_PE | |
+| VERB_PE | |
+
+# Extensions
 
 ## flags
 
@@ -341,276 +567,16 @@ Object RiverBank "River Bank"
     has light;
 ```
 
-<!--
-</details>
-<details>
-<summary>Library Properties</summary>
--->
-
-# Library Properties
-
-A property can be used to store a 16-bit value, or an array of values. In z5, a property array can hold up to 32 values. In z3, a property array can only hold 4 values if it is in a common property but 32 values if it is in an individual property.
-
-If a property is declared as additive, the values for an object are concatenated with the values of its class, if any, and put into an array.
-
-A property can either be common or individual. Common properties are a little faster to access and use a little less memory than individual properties. A z5 or z8 game can use a maximum of 62 common properties, while a z3 game can use a maximum of 30 common properties. PunyInform uses 29 common properties, so if you're building a z3 game, you can only add a single common property. The value of a common property can always be read, but it can only be written if it has been included in the object declaration. If you don't include it, there is no memory allocated to store a value. If you read the value of such a property, you just get the default value (typically 0).
-
-A common property is created by declaring it with
-
-Property _propertyname_;
-
-To access a property, you write object._propertyname_, like this:
-
-Dog.description = "The dog looks sleepy.";
-
-To check if an object has a value for a property (to see if it can be written if it is a common property or to see if it can be read or written if it is an individual property, use _provides_:
-
-If(Dog provides description) …
-
-These are the properties defined by the library:
-
-| **Property** | **Comment** |
-| --- | --- |
-| add_to_scope | |
-| after | |
-| article | |
-| before | |
-| cant_go | |
-| capacity | |
-| d_to | |
-| daemon | |
-| describe | |
-| description | |
-| door_dir | |
-| e_to | |
-| found_in | |
-| grammar | |
-| in_to | |
-| initial | |
-| inside_description | |
-| invent | |
-| life | |
-| list_together | |
-| n_to | |
-| name | |
-| ne_to | |
-| number | |
-| nw_to | |
-| orders | |
-| out_to | |
-| parse_name | |
-| plural | |
-| react_after | |
-| s_to | |
-| se_to | |
-| short_name_indef | |
-| short_name | |
-| sw_to | |
-| time_left | |
-| u_to | |
-| w_to | |
-| when_closed | |
-| when_open | |
-| with_key | |
-
-<!--
-</details>
-<details>
-<summary>Library Variables</summary>
--->
-
-# Library Variables
-
-These variables are the same as in DM4.
-
-| **Variable** | **Comment** |
-| --- | --- |
-| action | |
-| actor | |
-| articles | |
-| consult_from | |
-| consult_words | |
-| deadflag | |
-| herobj | |
-| himobj | |
-| inp1 | |
-| inp2 | |
-| itobj | |
-| keep_silent | |
-| location | |
-| lookmode | |
-| parsed_number | |
-| parser_action | |
-| scope_stage | |
-| score | |
-| second | |
-| special_number | |
-| verb_word | |
-| verb_wordnum | |
-| wn | |
-
-These variables are PunyInform only.
-
-| **Variable** | **Comment** |
-| --- | --- |
-| darkness | |
-
-These variables are used in the Inform standard library and are listed in DM4, but are not used in PunyInform.
-
-| **Variable** | **Comment** |
-| --- | --- |
-| c_style | |
-| et_flag | |
-| inventory_stage | |
-| listing_together | |
-| lm_n | |
-| lm_o | |
-| notify_mode | |
-| parser_one | |
-| parser_two | |
-| read_location | |
-| scope_reason | |
-| standard_interpreter | |
-| the_time | |
-| vague_object | |
-
-<!--
-</details>
-<details>
-<summary>Library Attributes</summary>
--->
-
-# Library Attributes
-
-These attributes are the same as in DM4.
-
-| **Attribute** | **Comment** |
-| --- | --- |
-| absent | |
-| animate | |
-| clothing | |
-| concealed | |
-| container | |
-| door | |
-| edible | |
-| enterable | |
-| female | |
-| general | |
-| light | |
-| lockable | |
-| moved | |
-| neuter | |
-| on | |
-| open | |
-| openable | |
-| pluralname | |
-| proper | |
-| scenery | |
-| static | |
-| supporter | |
-| talkable | |
-| transparent | |
-| visited | |
-| workflag | |
-| worn | |
-
-These attributes are used in the Inform standard library and are listed in DM4, but are not used in PunyInform.
-
-| **Attribute** | **Comment** |
-| --- | --- |
-| male | not needed, assumed if not female or neuter |
-| scored | |
-
-<!--
-</details>
-<details>
-<summary>Library Constants</summary>
--->
-
-# Library Constants
-
-These constants are the same as in DM4.
-
-| Constant Name | Comment |
-| --- | --- |
-| AMUSING_PROVIDED | |
-| GPR_FAIL | |
-| GPR_MULTIPLE | |
-| GPR_NUMBER | |
-| GPR_PREPOSITION | |
-| GPR_REPARSE | |
-| Headline | |
-| MAX_CARRIED | |
-| MAX_SCORE | |
-| MAX_TIMERS | |
-| NUMBER_TASKS | |
-| SACK_OBJECT | |
-| Story | |
-| TASKS_PROVIDED | |
-
-These attributes are used in the Inform standard library and are listed in DM4, but are not used in PunyInform. Most of them are parser specific for the standard lib, and the PunyInform parser works differently.
-
-| Constant Name | Comment |
-| --- | --- |
-| ANIMA_PE | |
-| ASKSCOPE_PE | |
-| CANTSEE_PE | |
-| DEATH_MENTION_UNDO | |
-| EACHTURN_REASON | |
-| ELEMENTARY_TT | |
-| EXCEPT_PE | |
-| ITGONE_PE | |
-| JUNKAFTER_PE | |
-| LOOPOVERSCOPE_REASON | |
-| MMULTI_PE | |
-| MULTI_PE | |
-| NO_PLACES | |
-| NOTHELD_PE | |
-| NOTHING_PE | |
-| NUMBER_PE | |
-| OBJECT_SCORE | |
-| PARSING_REASON | |
-| REACT_AFTER_REASON | |
-| REACT_BEFORE_REASON | |
-| ROOM_SCORE | |
-| SCENERY_PE | |
-| SCOPE_TT | |
-| STUCK_PE | |
-| TALKING_REASON | |
-| TESTSCOPE_REASON | |
-| TOOFEW_PE | |
-| TOOLIT_PE | |
-| UPTO_PE | |
-| USE_MODULES | |
-| VAGUE_PE | |
-| VERB_PE | |
-
-<!--
-</details>
-<details>
-<summary>TODO</summary>
--->
-
 # TODO
 
 ---- BELOW IS JUST A TODO – should disappear once the document is finished ---
 
 Design decisions left to document
 
-- If you need more than four names for an object in a z3 game, give it a parse_name routine.
 - Verbs and actions are divided into groups, which can be enabled or disabled with constants:
   - Basic actions which the library knows how to perform (Take, Drop, Go etc) – always enabled
   - Common actions which don't do anything except display a standard reply – enabled when ACTION_GROUPS >= 1
   - Less common actions which don't do anything except display a standard reply – enabled when ACTION_GROUPS >= 2
-- All words describing directions are synonyms of the Directions object. Calling Directions.parse_name() returns the number of words matched and sets selected_direction_index to the direction# (or 0 for no direction found) and selected_direction to the property# used to store that exit in a room (or 0 for no direction found). Whenever a direction has been found in a player command, these properties have already been set. The programmer can print the name of the currently selected direction with print (name) Directions;
-- When the player is inside an object, in a z5 game, the library will print the name of the object on the statusline, in definite form ("The box"). In a z3 game, the object name string will be printed as-is, typicall like "box". This behavior in z3 games is part of the Z-machine specification. If you want a z3 game to print a different name for when the player is inside the object, you can set the object name string to the desired name, and override it with short_name for all other uses, like this:
-Object box "The box"
- with short_name "box"
- has container openable enterable;
-- Property daemon is an alias for property time_out. This means you can't have a daemon and a timer on the same object. If you want both, put one of them in another object, possibly a dummy object whose only purpose is to hold the timer/daemon.
 - The game author has to define the constant FULL_DIRECTIONS if they want the game to include the directions NE, SE, SW, NW.
-- The Inform standard veneer routine for printing informative messages for all sorts of runtime errors that can occur is replaced with a simpler routine, saving about 1.5 KB. However, the original routine is used when at least one of the constants DEBUG or RUNTIME_ERRORS is defined.
-- Puny, unlike I6 lib, will not figure out when it should be article "an". You need to specify it using the article property every time it should be "an".
 
-</details>
 
