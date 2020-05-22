@@ -22,7 +22,7 @@ _21 May 2020_
 * [Comparison with the Inform Standard Library](#Comparison-with-the-Inform-Standard-Library)
   * [Getting Started](#Getting-Started)
   * [Articles](#Articles)
-  * [Daemon](#Daemon)
+  * [Daemons and timers](#Daemons-and-timers)
   * [Library Messages and Customization](#Library-Messages-and-Customization)
   * [Direction Handling](#Direction-Handling)
   * [Darkness](#Darkness)
@@ -101,6 +101,7 @@ Object Umbrella "umbrella"
 		name 'umbrella',
 		article "an";
 ```
+Another difference is that PunyInform doesn't support the articles (note the s) property. This was only added to the Inform library because it's useful for some languages other than English.
 
 ## Daemons and timers
 
