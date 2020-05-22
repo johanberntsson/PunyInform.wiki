@@ -29,6 +29,7 @@ _21 May 2020_
   * [Scoring](#Scoring)
   * [Parser](#Parser)
 * [Programming Advice](#Programming-Advice)
+  * [Customizing the library](#Customizing-the-library)
   * [Limitations for z3](#Limitations-for-z3)
   * [Properties](#Properties)
 * [List of Routines](#List-of-Routines)
@@ -40,6 +41,7 @@ _21 May 2020_
 * [List of Variables](#List-of-Variables)
 * [List of Attributes](#List-of-Attributes)
 * [List of Constants](#List-of-Constants)
+* [Grammar](#Grammar)
 * [Extensions](#Extensions)
   * [flags](#flags)
   * [cheap_scenery](#cheap_scenery)
@@ -187,6 +189,16 @@ The parser is to a large extent compatible with Inform, for example wn and NextW
 General parse routines are supported with the exception of GRP_REPARSE which isn't supported. The reason for this is that version 3 games cannot retokenise the input from the reconstructed string.
 
 # Programming Advice
+
+## Customizing the library
+
+PunyInform is designed to be as small as possible to run well on old computers, and some features that add to the size have made optional. If you want to enable these features, add a line like "Constant DEBUG_VERBS;" before including globals.h, but keep in mind that it will make the game larger.
+
+The optional parts of PunyLib can be enabled with these constants:
+
+- ALLOW_WRITTEN_NUMBERS: to be able to parse "one", "two" etc as numbers.
+- CUSTOM_ABBREVIATIONS: uses standard abbreviations to make strings more compact. Keep in mind that you need to compile with the "-e" flag to make the compiler use these abbreviations.
+- DEBUG_VERBS: enable some debuggin verbs for game development
 
 ## Limitations for z3
 
@@ -507,6 +519,130 @@ These attributes are used in the Inform standard library and are listed in DM4, 
 | VAGUE_PE | |
 | VERB_PE | |
 
+# Grammar
+
+Here are the standard verbs defined in the library.
+
+| **Verbs** | **Comment** |
+| --- | --- |
+| answer say shout speak | |
+| ask | |
+| attack break crack destroy | |
+| blow | |
+| bother curses darn drat | |
+| burn light | not in PunyInform |
+| buy purchase | not in PunyInform |
+| climb scale | |
+| close cover shut | |
+| consult | not in PunyInform |
+| cut chop prune slice | |
+| dig | |
+| drink sip swallow | |
+| drop discard throw | |
+| eat | |
+| empty | not in PunyInform |
+| enter cross | |
+| examine x | |
+| exit out outside | |
+| fill | |
+| get | |
+| give feed offer pay | |
+| go run walk | |
+| in inside | not in PunyInform |
+| insert | |
+| inventory inv i | |
+| jump hop skip | |
+| kiss embrace hug | |
+| leave | |
+| listen hear | |
+| lock | |
+| look l | |
+| no | not in PunyInform |
+| open uncover undo unwrap | |
+| peel | not in PunyInform |
+| pick | not in PunyInform |
+| pray | not in PunyInform |
+| pry prise prize lever jemmy force | not in PunyInform |
+| pull drag | |
+| push clear move press shift | |
+| put | |
+| read | |
+| remove | |
+| rub clean dust polish scrub | |
+| search | |
+| set adjust | not in PunyInform |
+| shed disrobe doff | not in PunyInform |
+| show display present | |
+| shit damn fuck sod | |
+| sing | not in PunyInform |
+| sit lie | not in PunyInform |
+| sleep nap | not in PunyInform |
+| smell sniff | |
+| sorry | not in PunyInform |
+| squeeze squash | not in PunyInform |
+| stand | |
+| swim dive | not in PunyInform |
+| swing | not in PunyInform |
+| switch | |
+| take carry hold | |
+| taste | not in PunyInform |
+| tell | |
+| think | not in PunyInform |
+| tie attach fasten fix | not in PunyInform |
+| touch feel fondle grope | |
+| transfer | not in PunyInform |
+| turn rotate screw twist unscrew | |
+| wave | not in PunyInform |
+| wear don | |
+| yes y | not in PunyInform |
+| unlock | |
+| wait z | not in PunyInform |
+| wake awake awaken | |
+
+These are the meta verbs defined in the library.
+
+| **Verbs** | **Comment** |
+| --- | --- |
+| brief normal | |
+| verbose long | |
+| superbrief short | |
+| notify | not in PunyInform |
+| pronouns nouns | PunyInform with DEBUG_VERBS |
+| quit q die | |
+| recording | not in PunyInform |
+| replay | not in PunyInform |
+| restart | |
+| restore | |
+| save | |
+| score | |
+| fullscore full | |
+| script transcript | not in PunyInform |
+| noscript unscript | not in PunyInform |
+| verify | not in PunyInform |
+| version | not in PunyInform |
+| objects | not in PunyInform |
+| places | not in PunyInform |
+
+
+These are the debug verbs defined in the library.
+
+| **Verbs** | **Comment** |
+| --- | --- |
+| abstract | not in PunyInform |
+| actions | not in PunyInform |
+| changes | not in PunyInform |
+| gonear | not in PunyInform |
+| goto | not in PunyInform |
+| purloin | not in PunyInform |
+| random | PunyInform with DEBUG_VERBS |
+| routines messages | not in PunyInform |
+| scope | PunyInform with DEBUG_VERBS |
+| showobj | not in PunyInform |
+| showverb | not in PunyInform |
+| timers daemons | not in PunyInform |
+| trace | not in PunyInform |
+| tree | not in PunyInform |
+
 # Extensions
 
 ## flags
@@ -575,4 +711,5 @@ Object RiverBank "River Bank"
             1 'sun' SCN_SUN,
     has light;
 ```
+
 
