@@ -554,14 +554,14 @@ These attributes are used in the Inform standard library and are listed in DM4, 
 
 # Grammar
 
-Here are the standard verbs defined in the library.
+Here are the standard verbs defined in the library. Verbs that have the "extended" comment are not included by default, but can be added by defining OPTIONAL_EXTENDED_VERBSET.
 
 | **Verbs** | **Comment** |
 | --- | --- |
 | answer say shout speak | |
 | ask | |
 | attack break crack destroy | |
-| blow | |
+| blow | extended |
 | bother curses darn drat | |
 | burn light | not in PunyInform |
 | buy purchase | not in PunyInform |
@@ -640,7 +640,7 @@ These are the meta verbs defined in the library.
 | verbose long | |
 | superbrief short | |
 | notify | not in PunyInform |
-| pronouns nouns | PunyInform with DEBUG_VERBS |
+| pronouns nouns | PunyInform with OPTIONAL_DEBUG_VERBS |
 | quit q die | |
 | recording | not in PunyInform |
 | replay | not in PunyInform |
@@ -652,7 +652,7 @@ These are the meta verbs defined in the library.
 | script transcript | not in PunyInform |
 | noscript unscript | not in PunyInform |
 | verify | not in PunyInform |
-| version | not in PunyInform |
+| version | |
 | objects | not in PunyInform |
 | places | not in PunyInform |
 
@@ -667,9 +667,9 @@ These are the debug verbs defined in the library.
 | gonear | not in PunyInform |
 | goto | not in PunyInform |
 | purloin | not in PunyInform |
-| random | PunyInform with DEBUG_VERBS |
+| random | PunyInform with OPTIONAL_DEBUG_VERBS |
 | routines messages | not in PunyInform |
-| scope | PunyInform with DEBUG_VERBS |
+| scope | PunyInform with OPTIONAL_DEBUG_VERBS |
 | showobj | not in PunyInform |
 | showverb | not in PunyInform |
 | timers daemons | not in PunyInform |
