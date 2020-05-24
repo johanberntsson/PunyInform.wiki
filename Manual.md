@@ -209,13 +209,21 @@ The Inform standard veneer routine for printing informative messages for all sor
 
 ## Customizing the library
 
-PunyInform is designed to be as small as possible to run well on old computers, and some features that add to the size have made optional. If you want to enable these features, add a line like "Constant DEBUG_VERBS;" before including globals.h, but keep in mind that it will make the game larger.
+PunyInform is designed to be as small as possible to run well on old computers, and some features that add to the size have made optional. If you want to enable these features, add a line like "Constant OPTIONAL_GUESS_MISSING_NOUN;" before including globals.h, but keep in mind that it will make the game larger.
 
 The optional parts of PunyLib can be enabled with these constants:
 
-- ALLOW_WRITTEN_NUMBERS: to be able to parse "one", "two" etc as numbers.
-- CUSTOM_ABBREVIATIONS: PunyInform uses a set of standard abbreviations to make strings more compact. If you want to provide your own abbreviations, defint this constant. Keep in mind that you need to compile with the "-e" flag to make the compiler use abbreviations.
-- DEBUG_VERBS: enable some debugging verbs for game development
+| **Option ** | **Size** | **Comment** |
+| --- | --- | --- |
+| OPTIONAL_ALLOW_WRITTEN_NUMBERS | | to be able to parse "one", "two" etc as numbers. |
+| OPTIONAL_DEBUG_VERBS | | enable some debugging verbs for game development. These include 'scope', 'random' and 'pronouns'. |
+OPTIONAL_EXTENDED_VERBSET | | add a set of less important, but nice to have, verbs in the grammar. |
+OPTIONAL_GUESS_MISSING_NOUN | 512 bytes | add code to guess missing parts of an incomplete input, such as a door when typing only 'open', and accepting the input with a "(assuming the wooden door)" message. |
+
+Please note that if you compile your game in DEBUG mode with the -D switch to the Inform compiler, then OPTIONAL_DEBUG_VERBS are automatically enabled. But to have access to debug verbs in release mode you need to define OPTIONAL_DEBUG_VERBS manually in your game.
+
+PunyInform can also use a set of standard abbreviations to make strings more compact. If you want to provide your own abbreviations, define the constant CUSTOM_ABBREVIATIONS in your game. Keep in mind that you need to compile with the "-e" flag to make the compiler use abbreviations.
+
 
 ## Limitations for z3
 
