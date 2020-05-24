@@ -1,4 +1,4 @@
-**PunyInform version 1.0 (beta 1)**
+**PunyInform**
 
 <!--
 
@@ -14,7 +14,9 @@ Design decisions left to document (if applicable and needed)
 
 _An Inform library for writing small and fast text adventures._
 
-_21 May 2020_
+Version 1.0 (beta 1), 21 May 2020
+
+Written by: Johan Berntsson, Fredrik Ramsberg, Pablo Martínez and Tomas Öberg
 
 # TABLE OF CONTENTS
 
