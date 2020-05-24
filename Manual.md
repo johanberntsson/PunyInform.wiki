@@ -62,6 +62,13 @@ PunyInform is based on the Inform 6 standard library, developed by Graham Nelson
 
 A PunyInform game can be compiled to z3, z5 or z8, but lacks support for Glulx. To compile games using PunyInform, we recommend the official Inform 6 compiler maintained by David Kinder, at [https://github.com/DavidKinder/Inform6](https://github.com/DavidKinder/Inform6) . We are using version 6.33 for all development work. Newer versions are highly likely to work fine as well.
 
+We want to thank these people for supporting the development of PunyInform
+
+- Graham Nelson: for giving his blessing to our project and the use of the PunyInform name
+- David Kinder and Andrew Plotkin: for improving z3 support in Inform
+- Pablo Martínez: for patches and making the first full-size game in PunyInform
+- Tomas Öberg: for patches and encouragement
+
 # Comparison with the Inform Standard Library
 
 A game written in PunyInform is very similar to a game written with the Inform standard library with the exception of which files to include and where to place code that customize the library. However, there are some major changes that are documented in this section.
@@ -213,7 +220,7 @@ PunyInform is designed to be as small as possible to run well on old computers, 
 
 The optional parts of PunyLib can be enabled with these constants:
 
-| **Option ** | **Size** | **Comment** |
+| **Option** | **Size** | **Comment** |
 | --- | --- | --- |
 | OPTIONAL_ALLOW_WRITTEN_NUMBERS | | to be able to parse "one", "two" etc as numbers. |
 | OPTIONAL_DEBUG_VERBS | | enable some debugging verbs for game development. These include 'scope', 'random' and 'pronouns'. |
