@@ -1,7 +1,12 @@
 **PunyInform**
 
-<!--
+<!-- Creating PDF and DOCX with pandoc (Ubuntu/Debian)
+> sudo apt install texlive-latex-base pandoc texlive-fonts-recommended texlive-latex-extra
+> pandoc -f markdown Manual.md manual.pdf
+> pandoc -f markdown Manual.md manual.docx
+-->
 
+<!--
 Design decisions left to document (if applicable and needed)
 
 - Verbs and actions are divided into groups, which can be enabled or disabled with constants:
@@ -9,7 +14,6 @@ Design decisions left to document (if applicable and needed)
   - Common actions which don't do anything except display a standard reply – enabled when ACTION_GROUPS >= 1
   - Less common actions which don't do anything except display a standard reply – enabled when ACTION_GROUPS >= 2
 - The game author has to define the constant FULL_DIRECTIONS if they want the game to include the directions NE, SE, SW, NW.
-
 -->
 
 _An Inform library for writing small and fast text adventures._
