@@ -29,6 +29,7 @@ Written by: Johan Berntsson, Fredrik Ramsberg, Pablo Martínez and Tomas Öberg
   * [Direction Handling](#Direction-Handling)
   * [Darkness](#Darkness)
   * [Scoring](#Scoring)
+  * [Box Statements and Menus](#Box-Statements-and-Menus)
   * [Parser](#Parser)
 * [Programming Advice](#Programming-Advice)
   * [Customizing the library](#Customizing-the-library)
@@ -203,6 +204,10 @@ is light.
 ## Scoring
 
 Scoring works as in DM4 with the exception of the scored attribute, which isn't supported. Because of this the OBJECT_SCORE library variable isn't used.
+
+## Box Statements and Menus
+
+The box statement is not available in version 3 games, and the usual menu extensions will not work either since version 3 games lack cursor control commands. Instead PunyInform provides extensions that approximate this functionality. See the Extensions section for more detail and how to enable these routines.
 
 ## Parser
 
@@ -558,79 +563,79 @@ Here are the standard verbs defined in the library. Verbs that have the "extende
 
 | **Verbs** | **Comment** |
 | --- | --- |
-| answer say shout speak | |
-| ask | |
-| attack break crack destroy | |
+| answer say shout speak | - |
+| ask | - |
+| attack break crack destroy | - |
 | blow | extended |
-| bother curses darn drat | |
-| burn light | not in PunyInform |
-| buy purchase | not in PunyInform |
-| climb scale | |
-| close cover shut | |
-| consult | not in PunyInform |
-| cut chop prune slice | |
-| dig | |
-| drink sip swallow | |
-| drop discard throw | |
-| eat | |
-| empty | not in PunyInform |
-| enter cross | |
-| examine x | |
-| exit out outside | |
-| fill | |
-| get | |
-| give feed offer pay | |
-| go run walk | |
-| in inside | not in PunyInform |
-| insert | |
-| inventory inv i | |
-| jump hop skip | |
-| kiss embrace hug | |
-| leave | |
-| listen hear | |
-| lock | |
-| look l | |
-| no | not in PunyInform |
-| open uncover undo unwrap | |
-| peel | not in PunyInform |
-| pick | not in PunyInform |
-| pray | not in PunyInform |
-| pry prise prize lever jemmy force | not in PunyInform |
-| pull drag | |
-| push clear move press shift | |
-| put | |
-| read | |
-| remove | |
-| rub clean dust polish scrub | |
-| search | |
-| set adjust | not in PunyInform |
-| shed disrobe doff | not in PunyInform |
-| show display present | |
-| shit damn fuck sod | |
-| sing | not in PunyInform |
-| sit lie | not in PunyInform |
-| sleep nap | not in PunyInform |
-| smell sniff | |
-| sorry | not in PunyInform |
-| squeeze squash | not in PunyInform |
-| stand | |
-| swim dive | not in PunyInform |
-| swing | not in PunyInform |
-| switch | |
-| take carry hold | |
-| taste | not in PunyInform |
-| tell | |
-| think | not in PunyInform |
-| tie attach fasten fix | not in PunyInform |
-| touch feel fondle grope | |
-| transfer | not in PunyInform |
-| turn rotate screw twist unscrew | |
-| wave | not in PunyInform |
-| wear don | |
-| yes y | not in PunyInform |
-| unlock | |
-| wait z | not in PunyInform |
-| wake awake awaken | |
+| bother curses darn drat | extended |
+| burn light | extended, not in PunyInform |
+| buy purchase |  extended, not in PunyInform |
+| climb scale | - |
+| close cover shut | - |
+| consult | extended, not in PunyInform |
+| cut chop prune slice | - |
+| dig | - |
+| drink sip swallow | - |
+| drop discard throw | - |
+| eat | - |
+| empty | extended, not in PunyInform |
+| enter cross | - |
+| examine x | - |
+| exit out outside | - |
+| fill | - |
+| get | - |
+| give feed offer pay | - |
+| go run walk | - |
+| in inside | extended, not in PunyInform |
+| insert | - |
+| inventory inv i | - |
+| jump hop skip | - |
+| kiss embrace hug | - |
+| leave | - |
+| listen hear | - |
+| lock | - |
+| look l | - |
+| no | extended, not in PunyInform |
+| open uncover undo unwrap | - |
+| peel | extended, not in PunyInform |
+| pick | -, not in PunyInform |
+| pray | extended, not in PunyInform |
+| pry prise prize lever jemmy force | extended, not in PunyInform |
+| pull drag | - |
+| push clear move press shift | - |
+| put | - |
+| read | - |
+| remove | - |
+| rub clean dust polish scrub | - |
+| search | - |
+| set adjust | extended, not in PunyInform |
+| shed disrobe doff | -, not in PunyInform |
+| show display present | - |
+| shit damn fuck sod | extended |
+| sing |  extended, not in PunyInform |
+| sit lie | -, not in PunyInform |
+| sleep nap | extended, not in PunyInform |
+| smell sniff | - |
+| sorry | extended, not in PunyInform |
+| squeeze squash | extended, not in PunyInform |
+| stand | - |
+| swim dive | -, not in PunyInform |
+| swing | extended, not in PunyInform |
+| switch | - |
+| take carry hold | - |
+| taste | - not in PunyInform |
+| tell | - |
+| think | extended, not in PunyInform |
+| tie attach fasten fix | - not in PunyInform |
+| touch feel fondle grope | - |
+| transfer | extended, not in PunyInform |
+| turn rotate screw twist unscrew | - |
+| wave | extended, not in PunyInform |
+| wear don | - |
+| yes y | extended, not in PunyInform |
+| unlock | - |
+| wait z | - not in PunyInform |
+| wake awake awaken | extended |
 
 These are the meta verbs defined in the library.
 
@@ -640,7 +645,7 @@ These are the meta verbs defined in the library.
 | verbose long | |
 | superbrief short | |
 | notify | not in PunyInform |
-| pronouns nouns | PunyInform with OPTIONAL_DEBUG_VERBS |
+| pronouns nouns | OPTIONAL_DEBUG_VERBS |
 | quit q die | |
 | recording | not in PunyInform |
 | replay | not in PunyInform |
@@ -667,9 +672,9 @@ These are the debug verbs defined in the library.
 | gonear | not in PunyInform |
 | goto | not in PunyInform |
 | purloin | not in PunyInform |
-| random | PunyInform with OPTIONAL_DEBUG_VERBS |
+| random | OPTIONAL_DEBUG_VERBS |
 | routines messages | not in PunyInform |
-| scope | PunyInform with OPTIONAL_DEBUG_VERBS |
+| scope | OPTIONAL_DEBUG_VERBS |
 | showobj | not in PunyInform |
 | showverb | not in PunyInform |
 | timers daemons | not in PunyInform |
