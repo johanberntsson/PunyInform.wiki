@@ -233,9 +233,9 @@ The optional parts of PunyLib can be enabled with these constants:
 
 | **Option** | **Size** | **Comment** |
 | --- | --- | --- |
-| OPTIONAL_ALLOW_WRITTEN_NUMBERS | | to be able to parse "one", "two" etc as numbers. |
-| OPTIONAL_DEBUG_VERBS | | enable some debugging verbs for game development. These include 'scope', 'random' and 'pronouns'. |
-OPTIONAL_EXTENDED_VERBSET | | add a set of less important, but nice to have, verbs in the grammar. |
+| OPTIONAL_ALLOW_WRITTEN_NUMBERS | 512 bytes | to be able to parse "one", "two" etc as numbers. |
+| OPTIONAL_DEBUG_VERBS | 512 bytes | enable some debugging verbs for game development. These include 'scope', 'random' and 'pronouns'. |
+OPTIONAL_EXTENDED_VERBSET | 2048 bytes | add a set of less important, but nice to have, verbs in the grammar. |
 OPTIONAL_GUESS_MISSING_NOUN | 512 bytes | add code to guess missing parts of an incomplete input, such as a door when typing only 'open', and accepting the input with a "(assuming the wooden door)" message. |
 
 Please note that if you compile your game in DEBUG mode with the -D switch to the Inform compiler, then OPTIONAL_DEBUG_VERBS are automatically enabled. But to have access to debug verbs in release mode you need to define OPTIONAL_DEBUG_VERBS manually in your game.
@@ -563,93 +563,107 @@ These attributes are used in the Inform standard library and are listed in DM4, 
 
 # Grammar
 
-Here are the standard verbs defined in the library. Verbs that have the "extended" comment are not included by default, but can be added by defining OPTIONAL_EXTENDED_VERBSET.
+Here are the standard verbs defined in the library.
 
 | **Verbs** | **Comment** |
 | --- | --- |
-| answer say shout speak | - |
-| ask | - |
-| attack break crack destroy | - |
+| answer say shout speak | base |
+| ask | base |
+| attack break crack destroy | base |
+| climb scale | base |
+| close cover shut | base |
+| cut chop prune slice | base |
+| dig | base |
+| drink sip swallow | base |
+| drop discard throw | base |
+| eat | base |
+| enter cross | base |
+| examine x | base |
+| exit out outside | base |
+| fill | base |
+| get | base |
+| give feed offer pay | base |
+| go run walk | base |
+| insert | base |
+| inventory inv i | base |
+| jump hop skip | base |
+| leave | base |
+| listen hear | base |
+| lock | base |
+| look l | base |
+| open uncover unwrap | base |
+| pick | base |
+| pull drag | base |
+| push clear move press shift | base |
+| put | base |
+| read | base |
+| remove | base |
+| rub clean dust polish scrub | base |
+| search | base |
+| shed disrobe doff | base |
+| show display present | base |
+| sit lie | base |
+| smell sniff | base |
+| stand | base |
+| switch | base |
+| take carry hold | base |
+| tell | base |
+| tie attach fasten fix | base |
+| touch feel fondle grope | base |
+| turn rotate screw twist unscrew | base |
+| unlock | base |
+| wait z | base |
+| wear don | base |
+
+This set of extended Verbs are not included by default, but can be added by defining OPTIONAL_EXTENDED_VERBSET.
+
+| **Verbs** | **Comment** |
+| --- | --- |
 | blow | extended |
 | bother curses darn drat | extended |
-| burn light | extended, not in PunyInform |
-| buy purchase |  extended, not in PunyInform |
-| climb scale | - |
-| close cover shut | - |
-| consult | extended, not in PunyInform |
-| cut chop prune slice | - |
-| dig | - |
-| drink sip swallow | - |
-| drop discard throw | - |
-| eat | - |
-| empty | extended, not in PunyInform |
-| enter cross | - |
-| examine x | - |
-| exit out outside | - |
-| fill | - |
-| get | - |
-| give feed offer pay | - |
-| go run walk | - |
-| in inside | extended, not in PunyInform |
-| insert | - |
-| inventory inv i | - |
-| jump hop skip | - |
-| kiss embrace hug | - |
-| leave | - |
-| listen hear | - |
-| lock | - |
-| look l | - |
-| no | extended, not in PunyInform |
-| open uncover undo unwrap | - |
-| peel | extended, not in PunyInform |
-| pick | -, not in PunyInform |
-| pray | extended, not in PunyInform |
-| pry prise prize lever jemmy force | extended, not in PunyInform |
-| pull drag | - |
-| push clear move press shift | - |
-| put | - |
-| read | - |
-| remove | - |
-| rub clean dust polish scrub | - |
-| search | - |
-| set adjust | extended, not in PunyInform |
-| shed disrobe doff | -, not in PunyInform |
-| show display present | - |
+| burn light | extended |
+| buy purchase |  extended |
+| consult | extended |
+| empty | extended |
+| in inside | extended |
+| kiss embrace hug | extended |
+| no | extended |
+| peel | extended |
+| pray | extended |
+| pry prise prize lever jemmy force | extended |
+| set adjust | extended |
 | shit damn fuck sod | extended |
-| sing |  extended, not in PunyInform |
-| sit lie | -, not in PunyInform |
-| sleep nap | extended, not in PunyInform |
-| smell sniff | - |
-| sorry | extended, not in PunyInform |
-| squeeze squash | extended, not in PunyInform |
-| stand | - |
-| swim dive | -, not in PunyInform |
-| swing | extended, not in PunyInform |
-| switch | - |
-| take carry hold | - |
-| taste | - not in PunyInform |
-| tell | - |
-| think | extended, not in PunyInform |
-| tie attach fasten fix | - not in PunyInform |
-| touch feel fondle grope | - |
-| transfer | extended, not in PunyInform |
-| turn rotate screw twist unscrew | - |
-| wave | extended, not in PunyInform |
-| wear don | - |
-| yes y | extended, not in PunyInform |
-| unlock | - |
-| wait z | - not in PunyInform |
+| sing |  extended |
+| sleep nap | extended |
+| sorry | extended |
+| squeeze squash | extended |
+| swim dive | extended |
+| swing | extended |
+| taste | extended |
+| think | extended |
+| transfer | extended |
 | wake awake awaken | extended |
+| wave | extended |
+| yes y | extended |
 
-These are the meta verbs defined in the library.
+This set of PunyInform debug verbs are not included by default, but can be added by defining OPTIONAL_DEBUG_VERBS
+
+| **Verbs** | **Comment** |
+| --- | --- |
+| pronouns nouns | |
+| random | |
+| scope | |
+
+These are the meta verbs defined in the library. Some are not supported by PunyInform.
 
 | **Verbs** | **Comment** |
 | --- | --- |
 | brief normal | |
-| verbose long | |
-| superbrief short | |
+| fullscore full | |
+| noscript unscript | not in PunyInform |
 | notify | not in PunyInform |
-| pronouns nouns | OPTIONAL_DEBUG_VERBS |
+| objects | not in PunyInform |
+| places | not in PunyInform |
 | quit q die | |
 | recording | not in PunyInform |
 | replay | not in PunyInform |
@@ -657,16 +671,14 @@ These are the meta verbs defined in the library.
 | restore | |
 | save | |
 | score | |
-| fullscore full | |
 | script transcript | not in PunyInform |
-| noscript unscript | not in PunyInform |
+| superbrief short | |
 | verify | not in PunyInform |
+| verbose long | |
 | version | |
-| objects | not in PunyInform |
-| places | not in PunyInform |
 
 
-These are the debug verbs defined in the library.
+These debug verbs defined in the library are not supported by PunyInform.
 
 | **Verbs** | **Comment** |
 | --- | --- |
@@ -676,9 +688,7 @@ These are the debug verbs defined in the library.
 | gonear | not in PunyInform |
 | goto | not in PunyInform |
 | purloin | not in PunyInform |
-| random | OPTIONAL_DEBUG_VERBS |
 | routines messages | not in PunyInform |
-| scope | OPTIONAL_DEBUG_VERBS |
 | showobj | not in PunyInform |
 | showverb | not in PunyInform |
 | timers daemons | not in PunyInform |
