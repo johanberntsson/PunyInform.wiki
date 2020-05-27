@@ -236,6 +236,7 @@ The optional parts of PunyLib can be enabled with these constants:
 | OPTIONAL_ALLOW_WRITTEN_NUMBERS | 300 bytes | to be able to parse "one", "two" etc as numbers. |
 | OPTIONAL_DEBUG_VERBS | 392 bytes | enable some debugging verbs for game development. These include 'scope', 'random' and 'pronouns'. |
 OPTIONAL_EXTENDED_VERBSET | 2032 bytes | add a set of less important, but nice to have, verbs in the grammar. |
+OPTIONAL_FULL_SCORE | 454 bytes | adds the fullscore verb, and support for tasks and the scored attribute as described in DM4. |
 OPTIONAL_GUESS_MISSING_NOUN | 290 bytes | add code to guess missing parts of an incomplete input, such as a door when typing only 'open', and accepting the input with a "(assuming the wooden door)" message. |
 
 Please note that if you compile your game in DEBUG mode with the -D switch to the Inform compiler, then OPTIONAL_DEBUG_VERBS are automatically enabled. But to have access to debug verbs in release mode you need to define OPTIONAL_DEBUG_VERBS manually in your game.
