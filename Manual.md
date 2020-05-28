@@ -792,10 +792,8 @@ For z5+ games, the extension will try to center the quote box on the screen,
 by reading the screen width reported by the interpreter in the header.
 
 For z3, this information is not available. Instead, it can do it two ways:
-1: The game programmer tells the extension to assume the screen has a certain
-     width and the extension uses this information to center the quote box.
-2: The game programmer tells the extension to just indent the quote box a
-     fixed number of characters.
+1. The game programmer tells the extension to assume the screen has a certain width and the extension uses this information to center the quote box.
+2. The game programmer tells the extension to just indent the quote box a fixed number of characters.
 
 To use (1), set the constant QUOTE_V3_SCREEN_WIDTH to the desired width, which 
 has to be > 6.
