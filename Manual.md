@@ -830,7 +830,7 @@ Here is a typical call to `DoMenu`:
 
 ```
 DoMenu("There is information provided on the following:^
-       ^Instructions for playing
+       ^     Instructions for playing
        ^     The history of this game
        ^     Credits^",HelpMenu, HelpInfo);
 ```
