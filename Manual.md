@@ -32,6 +32,7 @@ Written by: Johan Berntsson, Fredrik Ramsberg, Pablo Martínez and Tomas Öberg
   * [Library Messages and Customization](#Library-Messages-and-Customization)
   * [Direction Handling](#Direction-Handling)
   * [Darkness](#Darkness)
+  * [Look](#Look)
   * [Scoring](#Scoring)
   * [Box Statements and Menus](#Box-Statements-and-Menus)
   * [Parser](#Parser)
@@ -204,6 +205,22 @@ PunyInform uses a simplified concept of darkness. Instead of putting the player 
 
 A game using PunyInform should check "darkness" to see if there
 is light.
+
+## Look
+
+Inform 6 still supports using the describe property instead of the description property to show a room description, even though its usage is deprecated. PunyInform doesn't support it.
+
+When deciding how to show objects, these are the rules that apply in PunyInform:
+
+* If the object provides describe, print or run it. If it's a string, or it's a routine and it returns true, the object will not be described any further. Note that this string or routine should start by printing a newline, unless it's a routine which decides not to print anything at all.
+* We will now figure out which the current description property of the object is:
+** If the object is a container or a door, it's when_open or when_closed, depending on its state. 
+** If the object is a switchable object, it's when_on or when_off, depending on its state.
+** Otherwise, it's initial.
+* If the object provides this property AND the object hasnt moved or the property is when_off or when_closed, then print a newline and run or print the string or routine held in the property. 
+* If, according to the above rules, nothing has yet been printed, include the object in the list of objects printed at the end.
+
+Note: Thanks to aliasing, PunyInform uses only 29 common properties, which is 20 less than the Inform 6 library. This is necessary to support compiling to z3. However, this also means the library can't tell if an object provides initial, when_on or when_open - these are in fact all aliases for the same property. For this reason, the printing rules described above must be a little restrictive. In fact, the Inform Designer's Manual, 4th ed. describes rules which are equally restrictive, since Inform 6 used aliasing as well when the DM4 was released, but newer versions of the Inform 6 library are actually smarter than the DM4 says and will look at which properties are provided and act accordingly. For PunyInform, whenever you have problems getting the results you want using when_on, when_open etc, write the logic you like in a describe routine instead. That way you can make it work exactly the way you want.
 
 ## Scoring
 
