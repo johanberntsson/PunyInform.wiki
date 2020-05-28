@@ -252,6 +252,7 @@ The optional parts of PunyLib can be enabled with these constants:
 
 | **Option** | **Size** | **Comment** |
 | --- | --- | --- |
+| OPTIONAL_FULL_DIRECTIONS | 112 bytes | Include directions NW, SW, NE and SE. Including them also makes the parsing process slightly slower, especially in z3 mode. |
 | OPTIONAL_ALLOW_WRITTEN_NUMBERS | 300 bytes | to be able to parse "one", "two" etc as numbers. |
 | OPTIONAL_DEBUG_VERBS | 392 bytes | enable some debugging verbs for game development. These include 'scope', 'random' and 'pronouns'. |
 OPTIONAL_EXTENDED_VERBSET | 2032 bytes | add a set of less important, but nice to have, verbs in the grammar. |
