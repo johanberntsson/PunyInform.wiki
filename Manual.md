@@ -243,10 +243,13 @@ General parse routines are supported with the exception of GRP_REPARSE which isn
 The Inform standard veneer routine for printing informative messages for all sorts of runtime errors that can occur is replaced with a simpler routine in PunyInform, saving about 1.5 KB. However, the original routine is used when at least one of the constants DEBUG or RUNTIME_ERRORS is defined.
 
 
-
 ## Customizing the library
 
-PunyInform is designed to be as small as possible to run well on old computers, and some features that add to the size have made optional. If you want to enable these features, add a line like "Constant OPTIONAL_GUESS_MISSING_NOUN;" before including globals.h, but keep in mind that it will make the game larger.
+PunyInform is designed to be as small as possible to run well on old computers, and some features that add to the size have made optional. If you want to enable these features, add a line like "Constant OPTIONAL_GUESS_MISSING_NOUN;" before including globals.h, but keep in mind that it will make the game larger. You can also change some parameters in the library from their default values to further adjust the library size as needed. Finally you can use abbreviations to reduce the game size further. PunyInform includes a set of standard abbreviations which can be enabled as needed.
+
+These customizations are described in detail in the following sections.
+
+### Optionals
 
 The optional parts of PunyLib can be enabled with these constants:
 
@@ -261,8 +264,23 @@ OPTIONAL_GUESS_MISSING_NOUN | 290 bytes | add code to guess missing parts of an 
 
 Please note that if you compile your game in DEBUG mode with the -D switch to the Inform compiler, then OPTIONAL_DEBUG_VERBS are automatically enabled. But to have access to debug verbs in release mode you need to define OPTIONAL_DEBUG_VERBS manually in your game.
 
-PunyInform can also use a set of standard abbreviations to make strings more compact. If you want to provide your own abbreviations, define the constant CUSTOM_ABBREVIATIONS in your game. Keep in mind that you need to compile with the "-e" flag to make the compiler use abbreviations.
+### Parameters
 
+The parameters listed in the table below can be adjusted in a game by redefining them before globals.h is included.
+
+| **Parameter** | **Default** | **Comment** |
+| --- | --- | --- |
+| MAX_CARRIED | 32 | the max number of items the user can carry at once |
+| MAX_WHICH_OBJECTS | 10 | max number to include in a "which X do you mean?" parser question |
+| MAX_MULTIPLE_OBJECTS | 32 | max number of objects that match "all" in an input such as "get all" |
+| MAX_INPUT_CHARS | 78 | max number of characters in one line of input from the player |
+| MAX_INPUT_WORDS | 20 | max number of words in a parsed sentence |
+| MAX_FLOATING_OBJECTS | 32 | max number of floating objects |
+| MAX_SCOPE | 32 | max number of objects to consider when calculating the scope of the player |
+
+### Abbreviations
+
+PunyInform can also use a set of standard abbreviations to make strings more compact. If you want to provide your own abbreviations, define the constant CUSTOM_ABBREVIATIONS in your game. Keep in mind that you need to compile with the "-e" flag to make the compiler use abbreviations.
 
 ## Limitations for z3
 
