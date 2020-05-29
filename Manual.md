@@ -623,92 +623,92 @@ Here are the standard verbs defined in the library.
 
 | **Verbs** | **Comment** |
 | --- | --- |
-| answer say shout speak | base |
-| ask | base |
-| attack break crack destroy | base |
-| climb scale | base |
-| close cover shut | base |
-| cut chop prune slice | base |
-| dig | base |
-| drink sip swallow | base |
-| drop discard throw | base |
-| eat | base |
-| enter cross | base |
-| examine x | base |
-| exit out outside | base |
-| fill | base |
-| get | base |
-| give feed offer pay | base |
-| go run walk | base |
-| insert | base |
-| inventory inv i | base |
-| jump hop skip | base |
-| leave | base |
-| listen hear | base |
-| lock | base |
-| look l | base |
-| open uncover unwrap | base |
-| pick | base |
-| pull drag | base |
-| push clear move press shift | base |
-| put | base |
-| read | base |
-| remove | base |
-| rub clean dust polish scrub | base |
-| search | base |
-| shed disrobe doff | base |
-| show display present | base |
-| sit lie | base |
-| smell sniff | base |
-| stand | base |
-| switch | base |
-| take carry hold | base |
-| tell | base |
-| tie attach fasten fix | base |
-| touch feel fondle grope | base |
-| turn rotate screw twist unscrew | base |
-| unlock | base |
-| wait z | base |
-| wear don | base |
+| answer say shout speak | |
+| ask | |
+| attack break crack destroy | |
+| climb scale | |
+| close cover shut | |
+| cut chop prune slice | |
+| dig | |
+| drink sip swallow | |
+| drop discard throw | |
+| eat | |
+| enter cross | |
+| examine x | |
+| exit out outside | |
+| fill | |
+| get | |
+| give feed offer pay | |
+| go run walk | |
+| insert | |
+| inventory inv i | |
+| jump hop skip | |
+| leave | |
+| listen hear | |
+| lock | |
+| look l | |
+| open uncover unwrap | |
+| pick | |
+| pull drag | |
+| push clear move press shift | |
+| put | |
+| read | |
+| remove | |
+| rub clean dust polish scrub | |
+| search | |
+| shed disrobe doff | |
+| show display present | |
+| sit lie | |
+| smell sniff | |
+| stand | |
+| switch | |
+| take carry hold | |
+| tell | |
+| tie attach fasten fix | |
+| touch feel fondle grope | |
+| turn rotate screw twist unscrew | |
+| unlock | |
+| wait z | |
+| wear don | |
 
 This set of extended Verbs are not included by default, but can be added by defining OPTIONAL_EXTENDED_VERBSET.
 
 | **Verbs** | **Comment** |
 | --- | --- |
-| blow | extended |
-| bother curses darn drat | extended |
-| burn light | extended |
-| buy purchase |  extended |
-| consult | extended |
-| empty | extended |
-| in inside | extended |
-| kiss embrace hug | extended |
-| no | extended |
-| peel | extended |
-| pray | extended |
-| pry prise prize lever jemmy force | extended |
-| set adjust | extended |
-| shit damn fuck sod | extended |
-| sing |  extended |
-| sleep nap | extended |
-| sorry | extended |
-| squeeze squash | extended |
-| swim dive | extended |
-| swing | extended |
-| taste | extended |
-| think | extended |
-| transfer | extended |
-| wake awake awaken | extended |
-| wave | extended |
-| yes y | extended |
+| blow | OPTIONAL_EXTENDED_VERBSET |
+| bother curses darn drat | OPTIONAL_EXTENDED_VERBSET |
+| burn light | OPTIONAL_EXTENDED_VERBSET |
+| buy purchase |  OPTIONAL_EXTENDED_VERBSET |
+| consult | OPTIONAL_EXTENDED_VERBSET |
+| empty | OPTIONAL_EXTENDED_VERBSET |
+| in inside | OPTIONAL_EXTENDED_VERBSET |
+| kiss embrace hug | OPTIONAL_EXTENDED_VERBSET |
+| no | OPTIONAL_EXTENDED_VERBSET |
+| peel | OPTIONAL_EXTENDED_VERBSET |
+| pray | OPTIONAL_EXTENDED_VERBSET |
+| pry prise prize lever jemmy force | OPTIONAL_EXTENDED_VERBSET |
+| set adjust | OPTIONAL_EXTENDED_VERBSET |
+| shit damn fuck sod | OPTIONAL_EXTENDED_VERBSET |
+| sing |  OPTIONAL_EXTENDED_VERBSET |
+| sleep nap | OPTIONAL_EXTENDED_VERBSET |
+| sorry | OPTIONAL_EXTENDED_VERBSET |
+| squeeze squash | OPTIONAL_EXTENDED_VERBSET |
+| swim dive | OPTIONAL_EXTENDED_VERBSET |
+| swing | OPTIONAL_EXTENDED_VERBSET |
+| taste | OPTIONAL_EXTENDED_VERBSET |
+| think | OPTIONAL_EXTENDED_VERBSET |
+| transfer | OPTIONAL_EXTENDED_VERBSET |
+| wake awake awaken | OPTIONAL_EXTENDED_VERBSET |
+| wave | OPTIONAL_EXTENDED_VERBSET |
+| yes y | OPTIONAL_EXTENDED_VERBSET |
 
 This set of PunyInform debug verbs are not included by default, but can be added by defining OPTIONAL_DEBUG_VERBS
 
 | **Verbs** | **Comment** |
 | --- | --- |
-| pronouns nouns | |
-| random | |
-| scope | |
+| pronouns nouns | OPTIONAL_DEBUG_VERBS |
+| random |  OPTIONAL_DEBUG_VERBS |
+| scope |  OPTIONAL_DEBUG_VERBS |
 
 These are the meta verbs defined in the library. Some are not supported by PunyInform.
 
@@ -716,20 +716,20 @@ These are the meta verbs defined in the library. Some are not supported by PunyI
 | --- | --- |
 | brief normal | |
 | fullscore full | |
-| noscript unscript | not in PunyInform |
-| notify | not in PunyInform |
-| objects | not in PunyInform |
-| places | not in PunyInform |
+| noscript unscript | OPTIONAL_EXTENDED_VERBSET |
+| notify |  |
+| objects | OPTIONAL_EXTENDED_VERBSET |
+| places | OPTIONAL_EXTENDED_VERBSET |
 | quit q die | |
-| recording | not in PunyInform |
-| replay | not in PunyInform |
+| recording | OPTIONAL_EXTENDED_VERBSET |
+| replay | OPTIONAL_EXTENDED_VERBSET |
 | restart | |
 | restore | |
 | save | |
 | score | |
-| script transcript | not in PunyInform |
+| script transcript | OPTIONAL_EXTENDED_VERBSET |
 | superbrief short | |
-| verify | not in PunyInform |
+| verify | OPTIONAL_EXTENDED_VERBSET |
 | verbose long | |
 | version | |
 
