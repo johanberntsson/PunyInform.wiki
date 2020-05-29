@@ -810,6 +810,8 @@ number of characters in the longest line, and then a string per line, and call
 QuoteBox with the array name as the argument.
 
 ```
+Include "ext_quote_box.h";
+
 Array quote_1 --> 5 35
 "When I die, I want to go peacefully"
 "in my sleep like my grandfather."
@@ -824,8 +826,26 @@ Array quote_1 --> 5 35
 
 ## menu
 
-This is an extension to let games show a menu of text options (for instance, when producing instructions which have several topics, or when giving clues). This can be done with the
-`DoMenu` routine, which is very similar to the DoMenu in the standard Inform library. In version 3 mode it will create a simple text version instead because of technical limitations.
+This is an extension to let games show a menu of text options (for instance, when producing instructions which have several topics, or when giving clues). This can be done with the `DoMenu` routine, which is very similar to the DoMenu in the standard Inform library. In version 3 mode it will create a simple text version instead because of technical limitations.
+
+A common way of using `DoMenu` is from a "help" verb, which can be declared like so:
+
+```
+Include "ext_menu.h";
+
+! add HelpItem, HelpMenu and HelpInfo here
+
+[ HelpSub;
+    DoMenu(HelpItems, HelpMenu, HelpInfo);
+];
+
+Verb 'help' * -> Help;
+```
+
+Below is how `DoMenu` was described in the _Inform_ _Designer's Manual, version 3_.
+
+### Extract from DM3
+
 
 Here is a typical call to `DoMenu`:
 
