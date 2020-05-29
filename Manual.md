@@ -229,7 +229,7 @@ Scope in PunyInform is a list of things you can interact with. This includes thi
 
 The routines ScopeCeiling, LoopOverScope, ScopeWithin and TestScope are implemented as described in DM4. Two routines are used to determine if you can touch or see an object in scope:  `ObjectIsUntouchable(obj, actor)` and `ObjectIsInvisible(obj, actor)`. Both functions return true if the `obj` is touchable or visible from the actors point of view. If `actor` is omitted, the player is assumed.
 
-The standard Inform parsers uses a number of internal scope variables that are not used in PunyInform, including `scope_reason`. Code that relies on these variables need to be rewritten. However, `scope_stage` is supported and is used when the scope token is used. so constructs the code fragments below works as described in DM4.
+The standard Inform parsers uses a number of internal scope variables that are not used in PunyInform, including `scope_reason`. Code that relies on these variables need to be rewritten. However, `scope_stage` is supported and is used when the scope token is used. so constructs like the code fragment below works as described in DM4.
 
 ```
 Object questions "questions";
