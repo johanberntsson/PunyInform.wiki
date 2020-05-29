@@ -217,7 +217,7 @@ Note: Thanks to aliasing, PunyInform uses only 29 common properties, which is 20
 
 ## Scoring
 
-Scoring works as in DM4 with the exception of the scored attribute, which isn't supported. Because of this the OBJECT_SCORE library variable isn't used.
+Scoring works as in DM4, but it divided into basic scoring using the `score` and MAX_SCORE variables, and extended scoring which is enabled by defining the `OPTIONAL_FULL_SCORE` global in the game. When `OPTIONAL_FULL_SCORE` is defined, then full scoring is available, with the "full score" command, tasks as described in DM4, and the scored attribute for scoring locations and objects in the game using the `OBJECT_SCORE` library variable.
 
 ## Box Statements and Menus
 
