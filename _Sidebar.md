@@ -4,11 +4,14 @@ TABLE OF CONTENTS
 * [Comparison with the Inform Standard Library](Manual#Comparison-with-the-Inform-Standard-Library)
   * [Getting Started](Manual#Getting-Started)
   * [Articles](Manual#Articles)
-  * [Daemon](Manual#Daemon)
+  * [Daemons and timers](Manual#Daemons-and-timers)
   * [Library Messages and Customization](Manual#Library-Messages-and-Customization)
   * [Direction Handling](Manual#Direction-Handling)
   * [Darkness](Manual#Darkness)
+  * [Look](Manual#Look)
   * [Scoring](Manual#Scoring)
+  * [Box Statements and Menus](Manual#Box-Statements-and-Menus)
+  * [Scope](Manual#Scope)
   * [Parser](Manual#Parser)
 * [Programming Advice](Manual#Programming-Advice)
   * [Customizing the library](Manual#Customizing-the-library)
@@ -27,4 +30,6 @@ TABLE OF CONTENTS
 * [Extensions](Manual#Extensions)
   * [flags](Manual#flags)
   * [cheap_scenery](Manual#cheap_scenery)
-
+  * [quote_box](Manual#quote_box)
+  * [menu](Manual#menu)
+  

@@ -6,19 +6,9 @@
 > pandoc -f markdown Manual.md manual.docx
 -->
 
-<!--
-Design decisions left to document (if applicable and needed)
-
-- Verbs and actions are divided into groups, which can be enabled or disabled with constants:
-  - Basic actions which the library knows how to perform (Take, Drop, Go etc) – always enabled
-  - Common actions which don't do anything except display a standard reply – enabled when ACTION_GROUPS >= 1
-  - Less common actions which don't do anything except display a standard reply – enabled when ACTION_GROUPS >= 2
-- The game author has to define the constant FULL_DIRECTIONS if they want the game to include the directions NE, SE, SW, NW.
--->
-
 _An Inform library for writing small and fast text adventures._
 
-Version 1.0 (beta 1), 21 May 2020
+Version 1.0 (beta 1), 29 May 2020
 
 Written by: Johan Berntsson, Fredrik Ramsberg, Pablo Martínez and Tomas Öberg
 
@@ -35,6 +25,7 @@ Written by: Johan Berntsson, Fredrik Ramsberg, Pablo Martínez and Tomas Öberg
   * [Look](#Look)
   * [Scoring](#Scoring)
   * [Box Statements and Menus](#Box-Statements-and-Menus)
+  * [Scope](#Scope)
   * [Parser](#Parser)
 * [Programming Advice](#Programming-Advice)
   * [Customizing the library](#Customizing-the-library)
@@ -232,6 +223,32 @@ Scoring works as in DM4 with the exception of the scored attribute, which isn't 
 
 The box statement is not available in version 3 games, and the usual menu extensions will not work either since version 3 games lack cursor control commands. Instead PunyInform provides extensions that approximate this functionality. See the Extensions section for more detail and how to enable these routines.
 
+## Scope
+
+Scope in PunyInform is a list of things you can interact with. This includes things you can see in the room description, but can also include abstract concepts such as directions and discussion topics. Two library routines enable you to see what's in scope and what isn't. The first, `TestScope(obj, actor)`, simply returns true or false according to whether or not `obj` is in scope. The second is `LoopOverScope(routine, actor)` and calls the given routine for each object in scope. In each case the `actor` given is optional, and if it's omitted, scope is worked out for the player as usual.
+
+The routines ScopeCeiling, LoopOverScope, ScopeWithin and TestScope are implemented as described in DM4. Two routines are used to determine if you can touch or see an object in scope:  `ObjectIsUntouchable(obj, actor)` and `ObjectIsInvisible(obj, actor)`. Both functions return true if the `obj` is touchable or visible from the actors point of view. If `actor` is omitted, the player is assumed.
+
+The standard Inform parsers uses a number of internal scope variables that are not used in PunyInform, including `scope_reason`. Code that relies on these variables need to be rewritten. However, `scope_stage` is supported and is used when the scope token is used. so constructs the code fragments below works as described in DM4.
+
+```
+Object questions "questions";
+Object -> "apollo"
+  with name 'apollo',
+       description "Apollo is a Greek god.";
+        
+[ QueryTopic;
+  switch (scope_stage) {
+      1: rfalse;
+      2: ScopeWithin(questions); rtrue;
+      3: "At the moment, even the simplest questions confuse you.";
+  }
+];
+
+[ QuerySub; noun.description();];
+Verb 'what' * 'is'/'was' scope=QueryTopic -> Query;
+```
+
 ## Parser
 
 The parser is to a large extent compatible with Inform, for example wn, NextWord() and NextWordStopped() are implemented, and noun/second/inp1/inp2/special_number/parsed_number work the same.
@@ -255,10 +272,10 @@ The optional parts of PunyLib can be enabled with these constants:
 
 | **Option** | **Size** | **Comment** |
 | --- | --- | --- |
-| OPTIONAL_FULL_DIRECTIONS | 112 bytes | Include directions NW, SW, NE and SE. Including them also makes the parsing process slightly slower, especially in z3 mode. |
 | OPTIONAL_ALLOW_WRITTEN_NUMBERS | 300 bytes | to be able to parse "one", "two" etc as numbers. |
 | OPTIONAL_DEBUG_VERBS | 392 bytes | enable some debugging verbs for game development. These include 'scope', 'random' and 'pronouns'. |
 OPTIONAL_EXTENDED_VERBSET | 2032 bytes | add a set of less important, but nice to have, verbs in the grammar. |
+| OPTIONAL_FULL_DIRECTIONS | 112 bytes | Include directions NW, SW, NE and SE. Including them also makes the parsing process slightly slower, especially in z3 mode. |
 OPTIONAL_FULL_SCORE | 454 bytes | adds the fullscore verb, and support for tasks and the scored attribute as described in DM4. |
 OPTIONAL_GUESS_MISSING_NOUN | 290 bytes | add code to guess missing parts of an incomplete input, such as a door when typing only 'open', and accepting the input with a "(assuming the wooden door)" message. |
 
