@@ -145,6 +145,17 @@ blue book: Taken.
 
 Property daemon is an alias for property time_out. This means you can't have a daemon and a timer on the same object. If you want both, put one of them in another object, possibly a dummy object whose only purpose is to hold the timer/daemon.
 
+PunyInform also supports time-based games as described in DM4. To show time in the status line, put `Statusline time;` in the beginning of the source, and add a call to `SetTime` in the `initialise` routine.
+
+```
+Statusline time;
+Include "globals.h";
+Include "puny.h";
+[Initialise;
+    SetTime(65, 5); ! 1:05 am, each turn 5 minutes
+];
+```
+
 ## Library Messages and Customization
 
 All system messages that can be replaced can be found in the file messages.h.
@@ -389,6 +400,7 @@ These library routines are supported by PunyInform, as described in DM4.
 | ParseToken | |
 | PlaceInScope | |
 | PronounNotice | |
+| SetTime | |
 | ScopeWithin | |
 | TestScope | |
 | TryNumber | |
