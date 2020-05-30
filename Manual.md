@@ -136,8 +136,6 @@ Taken.
 > drop book
 Dropped.
 
-take books
-
 > take all books
 red book: Taken.
 blue book: Taken.
