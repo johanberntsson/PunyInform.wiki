@@ -4,6 +4,7 @@ TABLE OF CONTENTS
 * [Comparison with the Inform Standard Library](Manual#Comparison-with-the-Inform-Standard-Library)
   * [Getting Started](Manual#Getting-Started)
   * [Articles](Manual#Articles)
+  * [Plural](Manual#Plural)
   * [Daemons and timers](Manual#Daemons-and-timers)
   * [Library Messages and Customization](Manual#Library-Messages-and-Customization)
   * [Direction Handling](Manual#Direction-Handling)

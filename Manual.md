@@ -18,6 +18,7 @@ Written by: Johan Berntsson, Fredrik Ramsberg, Pablo Martínez and Tomas Öberg
 * [Comparison with the Inform Standard Library](#Comparison-with-the-Inform-Standard-Library)
   * [Getting Started](#Getting-Started)
   * [Articles](#Articles)
+  * [Plural](#Plural)
   * [Daemons and timers](#Daemons-and-timers)
   * [Library Messages and Customization](#Library-Messages-and-Customization)
   * [Direction Handling](#Direction-Handling)
@@ -110,6 +111,37 @@ Object Umbrella "umbrella"
 		article "an";
 ```
 Another difference is that PunyInform doesn't support the articles (note the s) property. This was only added to the Inform library because it's useful for some languages other than English.
+
+## Plural
+
+PunyInform can handle a collection of objects as long as they can be described with full names, but it does not offer support for indistinguishable objects. The library supports `pluralname` and the plural marking on dictiory works with the //p suffix.
+
+For example
+```
+Object -> RedBook "red book"
+    with name 'red' 'book' 'books//p';
+        
+Object -> BlueBook "blue book"
+    with name 'blue' 'book' 'books//p';
+```
+
+can be used like
+
+```
+> take book
+Do you mean the red book, or the blue book? > red
+
+Taken.
+
+> drop book
+Dropped.
+
+take books
+
+> take all books
+red book: Taken.
+blue book: Taken.
+```
 
 ## Daemons and timers
 
