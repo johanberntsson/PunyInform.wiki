@@ -268,7 +268,7 @@ The box statement is not available in version 3 games, and the usual menu extens
 
 Scope in PunyInform is a list of things you can interact with. This includes things you can see in the room description, but can also include abstract concepts such as directions and discussion topics. Two library routines enable you to see what's in scope and what isn't. The first, `TestScope(obj, actor)`, simply returns true or false according to whether or not `obj` is in scope. The second is `LoopOverScope(routine, actor)` and calls the given routine for each object in scope. In each case the `actor` given is optional, and if it's omitted, scope is worked out for the player as usual.
 
-The routines ScopeCeiling, LoopOverScope, ScopeWithin and TestScope are implemented as described in DM4. Two routines are used to determine if you can touch or see an object in scope:  `ObjectIsUntouchable(obj, actor)` and `ObjectIsInvisible(obj, actor)`. Both functions return true if the `obj` is touchable or visible from the actors point of view. If `actor` is omitted, the player is assumed.
+The routines ScopeCeiling, LoopOverScope, ScopeWithin and TestScope are implemented as described in DM4. Two routines are used to determine if you can touch or see an object in scope:  `ObjectIsUntouchable(obj, actor)` and `ObjectIsInvisible(obj, actor)`. Both functions return true if the `obj` is untouchable or invisible from the actor's point of view. If `actor` is omitted, the player is assumed.
 
 The standard Inform parsers uses a number of internal scope variables that are not used in PunyInform, including `scope_reason`. Code that relies on these variables need to be rewritten. However, `scope_stage` is supported and is used when the scope token is used. so constructs like the code fragment below works as described in DM4.
 
@@ -335,6 +335,7 @@ The parameters listed in the table below can be adjusted in a game by redefining
 | MAX_INPUT_WORDS | 20 | max number of words in a parsed sentence |
 | MAX_FLOATING_OBJECTS | 32 | max number of floating objects |
 | MAX_SCOPE | 32 | max number of objects to consider when calculating the scope of the player |
+| RUNTIME_ERRORS | 1 or 2 | Runtime error reporting: 0 = minimum, 1 = report all errors using error codes, 2 = report all errors using error messages. Default is 2 in DEBUG mode, and 1 when not in DEBUG mode. |
 
 ### Abbreviations
 
