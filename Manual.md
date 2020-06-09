@@ -62,7 +62,7 @@ The main goal of PunyInform is to allow for games which are fast and have a smal
 
 PunyInform is based on the Inform 6 standard library, developed by Graham Nelson. In this document DM4 refers to the _Inform_ _Designer's Manual, version 4_, which is availble online at: [http://www.inform-fiction.org/manual/html/index.html](http://www.inform-fiction.org/manual/html/index.html)
 
-A PunyInform game can be compiled to z3, z5 or z8, but lacks support for Glulx. To compile games using PunyInform, we recommend the official Inform 6 compiler maintained by David Kinder, at [https://github.com/DavidKinder/Inform6](https://github.com/DavidKinder/Inform6) . We are using version 6.33 for all development work. Newer versions are highly likely to work fine as well.
+A PunyInform game can be compiled to z3, z5 or z8, but lacks support for Glulx. To compile games using PunyInform, you need the official Inform 6 compiler maintained by David Kinder, at [https://github.com/DavidKinder/Inform6](https://github.com/DavidKinder/Inform6). Please note that if you want to compile to z3 you need version 6.34 or higher.
 
 We want to thank these people for supporting the development of PunyInform
 
@@ -268,7 +268,7 @@ The box statement is not available in version 3 games, and the usual menu extens
 
 Scope in PunyInform is a list of things you can interact with. This includes things you can see in the room description, but can also include abstract concepts such as directions and discussion topics. Two library routines enable you to see what's in scope and what isn't. The first, `TestScope(obj, actor)`, simply returns true or false according to whether or not `obj` is in scope. The second is `LoopOverScope(routine, actor)` and calls the given routine for each object in scope. In each case the `actor` given is optional, and if it's omitted, scope is worked out for the player as usual.
 
-The routines ScopeCeiling, LoopOverScope, ScopeWithin and TestScope are implemented as described in DM4. Two routines are used to determine if you can touch or see an object in scope:  `ObjectIsUntouchable(obj, actor)` and `ObjectIsInvisible(obj, actor)`. Both functions return true if the `obj` is untouchable or invisible from the actor's point of view. If `actor` is omitted, the player is assumed.
+The routines ScopeCeiling, LoopOverScope, ScopeWithin and TestScope are implemented as described in DM4. Two routines are used to determine if you can touch or see an object in scope:  `ObjectIsUntouchable(obj, flag)` and `ObjectIsInvisible(obj, flag)`. Both functions return true if the `obj` is untouchable or invisible from the player's point of view. If `flag` is true, then the routine never writes anything and only returns if the `obj` was touchable/visible or not, but if the `flag` is false then the routine will also write messages like "You can't because ... is in the way." when a problem was found.
 
 The standard Inform parsers uses a number of internal scope variables that are not used in PunyInform, including `scope_reason`. Code that relies on these variables need to be rewritten. However, `scope_stage` is supported and is used when the scope token is used. so constructs like the code fragment below works as described in DM4.
 
