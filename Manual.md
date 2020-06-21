@@ -223,13 +223,14 @@ For each direction, there is also a fake direction object: FAKE_N_OBJ, FAKE_SW_O
 <<Go FAKE_N_OBJ>>;
 <<Push Stone FAKE_NW_OBJ>>;
 ```
-If you want to go in a direction and you know the property number for that direction, you can find the corresponding fake direction object by subtracting n_to from the value and adding FAKE_N_OBJ, like this:
+If you want to go in a direction and you know the property number for that direction, you can find the corresponding fake direction object by calling DirPropToFakeObj():
 
 ```
 dir_prop = ne_to; ! Or any direction you like
-fake_obj = dir_prop - n_to + FAKE_N_OBJ; ! Note: n_to and FAKE_N_OBJ are part of the forumla. Don't change!		
+fake_obj = DirPropToFakeObj(dir_prop);
 <<Go fake_obj>>;
 ```
+There is also an inverse of this function, called FakeObjToDirProp(), which may come in handy in some situations.
 
 Each fake direction object is just a constant. PunyInform recognizes these constants and sets selected_direction and selected_direction_index properly. This is, as far as we can tell, the only use for the fake direction objects.
 
