@@ -481,6 +481,7 @@ These are the properties defined by the library:
 | in_to | |
 | initial | |
 | inside_description | |
+| invent | |
 | life | |
 | n_to | |
 | name | |
@@ -504,7 +505,7 @@ These are the properties defined by the library:
 | when_open | |
 | with_key | |
 
-The properties grammar, invent and list_together, which are supported by the Inform 6 library, are not supported by PunyInform.
+The properties grammar and list_together, which are supported by the Inform 6 library, are not supported by PunyInform.
 
 # List of Variables
 
