@@ -478,13 +478,10 @@ These are the properties defined by the library:
 | door_dir | |
 | e_to | |
 | found_in | |
-| grammar | |
 | in_to | |
 | initial | |
 | inside_description | |
-| invent | |
 | life | |
-| list_together | |
 | n_to | |
 | name | |
 | ne_to | |
@@ -506,6 +503,8 @@ These are the properties defined by the library:
 | when_closed | |
 | when_open | |
 | with_key | |
+
+The properties grammar, invent and list_together, which are supported by the Inform 6 library, are not supported by PunyInform.
 
 # List of Variables
 
