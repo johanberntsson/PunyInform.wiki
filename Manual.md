@@ -346,13 +346,13 @@ PunyInform can also use a set of standard abbreviations to make strings more com
 
 If you want to compile a game to z3 format, this is what you need to keep in mind:
 
-- A game can use no more than 32 attributes and 30 common properties. PunyInform defines 28 attributes and 29 common properties.
+- A game can use no more than 32 attributes and 30 common properties. PunyInform defines 28 attributes and 27 common properties (29 common properties if OPTIONAL_FULL_DIRECTIONS is defined).
 - Arrays in common properties can only hold four values. Arrays in individual properties however, can hold 32 values.
 - When using message passing (like "MyBox.AddWeight(5)" ), no more than one argument may be passed. (In regular Inform, message passing doesn't work at all in z3.)
 - Dynamic object creation and deletion can not be used.
 - If you need more than four names for an object in a z3 game, give it a parse_name routine.
 
-When the player is inside an object, in a z5 game, the library will print the name of the object on the statusline, in definite form ("The box"). In a z3 game, the object name string will be printed as-is, typicall like "box". This behavior in z3 games is part of the Z-machine specification. If you want a z3 game to print a different name for when the player is inside the object, you can set the object name string to the desired name, and override it with short_name for all other uses, like this:
+When the player is inside an object, in a z5 game, the library will print the name of the object on the statusline, in definite form ("The box"). In a z3 game, the object name string will be printed as-is, typically like "box". This behavior in z3 games is part of the Z-machine specification so it's nothing that the game or the library can change. If you want a z3 game to print a different name for when the player is inside the object, you can set the object name string to the desired name, and override it with short_name for all other uses, like this:
 
 ```
 Object box "The box"
@@ -365,7 +365,7 @@ A property can be used to store a 16-bit value, or an array of values. In z5, a 
 
 If a property is declared as additive, the values for an object are concatenated with the values of its class, if any, and put into an array.
 
-A property can either be common or individual. Common properties are a little faster to access and use a little less memory than individual properties. A z5 or z8 game can use a maximum of 62 common properties, while a z3 game can use a maximum of 30 common properties. PunyInform uses 29 common properties, so if you're building a z3 game, you can only add a single common property. The value of a common property can always be read, but it can only be written if it has been included in the object declaration. If you don't include it, there is no memory allocated to store a value. If you read the value of such a property, you just get the default value (typically 0).
+A property can either be common or individual. Common properties are a little faster to access and use a little less memory than individual properties. A z5 or z8 game can use a maximum of 62 common properties, while a z3 game can use a maximum of 30 common properties. PunyInform uses 27 common properties, so if you're building a z3 game, you can only add three common properties. If you specify OPTIONAL_FULL_DIRECTIONS, PunyInform uses 29 common properties. The value of a common property can always be read, but it can only be written if it has been included in the object declaration. If you don't include it, there is no memory allocated to store a value. If you read the value of such a property, you just get the default value (typically 0).
 
 A common property is created by declaring it with
 
