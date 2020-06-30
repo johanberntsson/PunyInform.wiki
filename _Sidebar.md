@@ -33,4 +33,5 @@ TABLE OF CONTENTS
   * [cheap_scenery](Manual#cheap_scenery)
   * [quote_box](Manual#quote_box)
   * [menu](Manual#menu)
+* [Credits](Manual#Credits)
   
