@@ -10,8 +10,6 @@ _An Inform library for writing small and fast text adventures._
 
 Version 1.0 (beta 1), 29 May 2020
 
-Written by: Johan Berntsson, Fredrik Ramsberg, Pablo Martínez and Tomas Öberg
-
 # TABLE OF CONTENTS
 
 * [Introduction](#Introduction)
@@ -47,6 +45,7 @@ Written by: Johan Berntsson, Fredrik Ramsberg, Pablo Martínez and Tomas Öberg
   * [cheap_scenery](#cheap_scenery)
   * [quote_box](#quote_box)
   * [menu](#menu)
+* [Credits](#Credits)
 
 <!--
 <details>
@@ -941,3 +940,7 @@ The second and third argumentsare themselves routines. (Actually the first argum
 
 The second routine, `HelpInfo` above, should simply look at `menu_item` (1 to 3 above) and print the text for that selection. After this returns, normally the game prints "Press [Space] to return to menu" but if the value 2 is returned it doesn’t wait, and if the value 3 is returned it automatically quits the menu as if Q had been pressed. This is useful for juggling submenus about. Menu items can safely launch whole new menus, and it is easy to make a tree of these (which will be needed when it comes to providing hints across any size of game).
 
+# Credits
+
+PunyInform was conceived and designed by Johan Berntsson and Fredrik Ramsberg. Coding by Johan Berntsson, Fredrik Ramsberg, Pablo Martinez and Tomas Öberg. Thanks to Stefan Vogt and Jason Compton for advice, testing and promotion. Thanks to David Kinder and Andrew Plotkin for helping out with compiler issues and sharing their deep knowledge of the compiler. Huge thanks to Graham Nelson for creating the Inform 6 compiler and library in the first place.
+ 
