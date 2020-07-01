@@ -25,6 +25,7 @@ Version 1.0 (beta 1), 1 July 2020
   * [Scoring](#Scoring)
   * [Box Statements and Menus](#Box-Statements-and-Menus)
   * [Scope](#Scope)
+    * [Manual scope](#Manual-scope)
   * [Parser](#Parser)
 * [Programming Advice](#Programming-Advice)
   * [Customizing the library](#Customizing-the-library)
@@ -282,6 +283,27 @@ Object -> "apollo"
 [ QuerySub; noun.description();];
 Verb 'what' * 'is'/'was' scope=QueryTopic -> Query;
 ```
+### Manual scope
+
+Normally, PunyInform updates the scope when a turn starts, before the after routines are run, before the timers and daemons are run, and before each_turn is run. To get the best possible performance, you can switch to manual scope updates. You do this by defining the constant `OPTIONAL_MANUAL_SCOPE`. With manual scope enabled, scope is only updated at the start of each turn AND when the program signals that an update may be needed. You signal this by setting the variable `scope_modified` to `true`. A simple rule is to do this anytime you use `move` or `remove` or you alter any of the attributes `open, transparent, light`. This is already in place in the `PlayerTo` routine as well as in the action routines for Open, Close, Take, Drop etc. Sample usage:
+
+```
+Object Teleporter "teleporter"
+  with
+    name 'teleporter',
+    capacity 1,
+    before [ c;
+      SwitchOn:
+        c = child(self);
+        if(c ~= 0) {
+          move c to SecretChamber;
+          scope_modified = true;
+          print_ret (The) c, " disappears!";
+        }
+    ],
+  has container openable transparent;
+```
+
 
 ## Parser
 
@@ -291,7 +313,7 @@ General parse routines are supported with the exception of GRP_REPARSE which isn
 
 # Programming Advice
 
-The Inform standard veneer routine for printing informative messages for all sorts of runtime errors that can occur is replaced with a simpler routine in PunyInform, saving about 1.5 KB. However, the original routine is used when at least one of the constants DEBUG or RUNTIME_ERRORS is defined.
+The Inform standard veneer routine for printing informative messages for all sorts of runtime errors that can occur is replaced with a simpler routine in PunyInform, saving about 1.5 KB. However, the original routine is used if the constant RUNTIME_ERRORS is set to 2.
 
 
 ## Customizing the library
