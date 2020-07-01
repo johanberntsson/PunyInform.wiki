@@ -328,14 +328,15 @@ The optional parts of PunyLib can be enabled with these constants:
 
 | **Option** | **Size** | **Comment** |
 | --- | --- | --- |
+| DEBUG | 1814 bytes | enable some debugging verbs for game development. These include 'scope', 'random', 'pronouns', 'tree', 'purloin', 'gonear', 'routines', 'actions' and 'timers'/'daemons'. |
 | OPTIONAL_ALLOW_WRITTEN_NUMBERS | 300 bytes | to be able to parse "one", "two" etc as numbers. |
-| OPTIONAL_DEBUG_VERBS | 1742 bytes | enable some debugging verbs for game development. These include 'scope', 'random', 'pronouns', 'tree', 'purloin', 'gonear', 'routines', 'actions' and 'timers'/'daemons'. |
-OPTIONAL_EXTENDED_VERBSET | 2032 bytes | add a set of less important, but nice to have, verbs in the grammar. |
+| OPTIONAL_EXTENDED_VERBSET | 2032 bytes | add a set of less important, but nice to have, verbs in the grammar. |
 | OPTIONAL_FULL_DIRECTIONS | 112 bytes | Include directions NW, SW, NE and SE. Including them also makes the parsing process slightly slower, especially in z3 mode. |
-OPTIONAL_FULL_SCORE | 454 bytes | adds the fullscore verb, and support for tasks and the scored attribute as described in DM4. |
-OPTIONAL_GUESS_MISSING_NOUN | 290 bytes | add code to guess missing parts of an incomplete input, such as a door when typing only 'open', and accepting the input with a "(assuming the wooden door)" message. |
+| OPTIONAL_FULL_SCORE | 454 bytes | adds the fullscore verb, and support for tasks and the scored attribute as described in DM4. |
+| OPTIONAL_GUESS_MISSING_NOUN | 290 bytes | add code to guess missing parts of an incomplete input, such as a door when typing only 'open', and accepting the input with a "(assuming the wooden door)" message. |
+| OPTIONAL_MANUAL_SCOPE | 12 bytes | let the game code say when scope needs to be updated, for better performance. See [Manual scope](#Manual-scope) for instructions on how to use it. |
 
-Please note that if you compile your game in DEBUG mode with the -D switch to the Inform compiler, then OPTIONAL_DEBUG_VERBS are automatically enabled. But to have access to debug verbs in release mode you need to define OPTIONAL_DEBUG_VERBS manually in your game.
+
 
 ### Parameters
 
