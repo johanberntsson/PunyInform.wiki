@@ -616,7 +616,6 @@ These attributes are used in the Inform standard library and are listed in DM4, 
 | **Attribute** | **Comment** |
 | --- | --- |
 | male | not needed, assumed if not female or neuter |
-| scored | |
 
 # List of Constants
 
