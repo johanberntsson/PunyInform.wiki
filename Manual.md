@@ -17,8 +17,6 @@ Version 1.0, 5 July 2020
 
 PunyInform was conceived and designed by Johan Berntsson and Fredrik Ramsberg. Coding by Johan Berntsson, Fredrik Ramsberg, Pablo Martinez and Tomas Öberg. Thanks to Stefan Vogt and Jason Compton for advice, testing and promotion. Thanks to David Kinder and Andrew Plotkin for helping out with compiler issues and sharing their deep knowledge of the compiler. Huge thanks to Graham Nelson for creating the Inform 6 compiler and library in the first place.
  
-\newpage
-
 # TABLE OF CONTENTS
 
 * [Introduction](#introduction)
@@ -64,7 +62,6 @@ PunyInform was conceived and designed by Johan Berntsson and Fredrik Ramsberg. C
 </details>
 -->
 
-\newpage
 # Introduction
 
 PunyInform is a library written in Inform which allows people to create text adventures/interactive fiction using the Z-machine virtual machine.
@@ -75,7 +72,6 @@ PunyInform is based on the Inform 6 standard library, developed by Graham Nelson
 
 A PunyInform game can be compiled to z3, z5 or z8, but lacks support for Glulx. To compile games using PunyInform, you need the official Inform compiler maintained by David Kinder, at [https://github.com/DavidKinder/Inform6](https://github.com/DavidKinder/Inform6). Please note that you need to use the latest version, since PunyInform uses features that were introduced in 6.34 and using earlier versions of the compiler will cause errors.
 
-\newpage
 # Comparison with the Inform Standard Library
 
 A game written in PunyInform is very similar to a game written with the Inform standard library with the exception of which files to include and where to place code that customize the library. However, there are some major changes that are documented in this section.
@@ -330,7 +326,6 @@ The parser is to a large extent compatible with Inform, for example wn, NextWord
 
 General parse routines are supported with the exception of GRP_REPARSE which isn't supported. The reason for this is that version 3 games cannot retokenise the input from the reconstructed string.
 
-\newpage
 # Programming Advice
 The Inform standard veneer routine for printing informative messages for all sorts of runtime errors that can occur is replaced with a simpler routine in PunyInform, saving about 1.5 KB. However, the original routine is used if the constant RUNTIME_ERRORS is set to 2.
 
@@ -410,7 +405,6 @@ To check if an object has a value for a property (to see if it can be written if
 
 If(Dog provides description) …
 
-\newpage
 # Extensions
 
 PunyInform keep the game code size down by only providing the most fundamental functionality by default, but ships with several extensions can easily be added to games that want to use them.
@@ -560,7 +554,6 @@ The second and third argumentsare themselves routines. (Actually the first argum
 
 The second routine, `HelpInfo` above, should simply look at `menu_item` (1 to 3 above) and print the text for that selection. After this returns, normally the game prints "Press [Space] to return to menu" but if the value 2 is returned it doesn’t wait, and if the value 3 is returned it automatically quits the menu as if Q had been pressed. This is useful for juggling submenus about. Menu items can safely launch whole new menus, and it is easy to make a tree of these (which will be needed when it comes to providing hints across any size of game).
 
-\newpage
 # Appendix A: List of Routines
 
 PunyInform defines both public and private routines. The private routines are prefixed with an underscore (for example, _ParsePattern) and should not be used by a game developer. The public routines do not have this prefix, and are for general use. Most of the public routines are same, or very similar, to corresponding routines in DM4, but PunyInform also offers a few extra routines not available in Inform. All public routines are listed below in this section.
@@ -641,7 +634,6 @@ These library entry routines are not supported
 | PrintMsg | |
 | RunTimeError | |
 
-\newpage
 # Appendix B: List of Properties
 
 These are the properties defined by the library:
@@ -690,7 +682,6 @@ These are the properties defined by the library:
 
 The properties grammar and list_together, which are supported by the Inform 6 library, are not supported by PunyInform.
 
-\newpage
 # Appendix C: List of Variables
 
 These variables are the same as in DM4.
@@ -746,7 +737,6 @@ These variables are used in the Inform standard library and are listed in DM4, b
 | the_time | 
 | vague_object | 
 
-\newpage
 # Appendix D: List of Attributes
 
 These attributes are the same as in DM4.
@@ -787,7 +777,6 @@ These attributes are used in the Inform standard library and are listed in DM4, 
 | --- | --- |
 | male | not needed, assumed if not female or neuter |
 
-\newpage
 # Appendix E: List of Constants
 
 These constants are the same as in DM4.
@@ -846,7 +835,6 @@ These attributes are used in the Inform standard library and are listed in DM4, 
 | VAGUE_PE | 
 | VERB_PE | 
 
-\newpage
 # Appendix F: Grammar
 
 Here are the standard verbs defined in the library.
