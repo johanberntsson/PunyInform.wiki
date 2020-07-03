@@ -20,7 +20,6 @@ TABLE OF CONTENTS
   * [Customizing the Library](Manual#customizing-the-library)
   * [Limitations for z3](Manual#limitations-for-z3)
   * [Properties](Manual#properties)
-* [Credits](Manual#credits)
 * [Extensions](Manual#extensions)
   * [flags](Manual#flags)
   * [cheap_scenery](Manual#cheap_scenery)
