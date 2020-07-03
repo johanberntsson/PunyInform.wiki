@@ -1,4 +1,3 @@
-**PunyInform**
 
 <!-- Creating PDF and DOCX with pandoc (Ubuntu/Debian)
 > sudo apt install texlive-latex-base pandoc texlive-fonts-recommended texlive-latex-extra
@@ -7,16 +6,28 @@ where custom.tex left aligns the tables with this line:
 usepackage{longtable}\setlength{\LTleft}{2em}
 -->
 
-_An Inform library for writing small and fast text adventures._
+---
+toc: true
+include-before: |
+    **PunyInform**
 
-Version 1.0, 5 July 2020
+    _An Inform library for writing small and fast text adventures._
 
-&nbsp;
+    Version 1.0, 5 July 2020
 
-&nbsp;
+    &nbsp;
 
-PunyInform was conceived and designed by Johan Berntsson and Fredrik Ramsberg. Coding by Johan Berntsson, Fredrik Ramsberg, Pablo Martinez and Tomas Öberg. Thanks to Stefan Vogt and Jason Compton for advice, testing and promotion. Thanks to David Kinder and Andrew Plotkin for helping out with compiler issues and sharing their deep knowledge of the compiler. Huge thanks to Graham Nelson for creating the Inform 6 compiler and library in the first place.
- 
+    &nbsp;
+
+    PunyInform was conceived and designed by Johan Berntsson and Fredrik Ramsberg. Coding by Johan Berntsson, Fredrik Ramsberg, Pablo Martinez and Tomas Öberg. Thanks to Stefan Vogt and Jason Compton for advice, testing and promotion. Thanks to David Kinder and Andrew Plotkin for helping out with compiler issues and sharing their deep knowledge of the compiler. Huge thanks to Graham Nelson for creating the Inform 6 compiler and library in the first place.
+---
+
+
+
+
+
+
+<!--
 # TABLE OF CONTENTS
 
 * [Introduction](#introduction)
@@ -55,7 +66,7 @@ PunyInform was conceived and designed by Johan Berntsson and Fredrik Ramsberg. C
 * [Appendix D: List of Attributes](#appendix-d-list-of-attributes)
 * [Appendix E: List of Constants](#appendix-e-list-of-constants)
 * [Appendix F: Grammar](#appendix-f-grammar)
-
+-->
 <!--
 <details>
 <summary>Introduction</summary>
