@@ -271,15 +271,15 @@ Scoring works as in DM4, but it divided into basic scoring using the `score` and
 
 ## Box Statements and Menus
 
-The box statement is not available in version 3 games, and the usual menu extensions will not work either since version 3 games lack cursor control commands. Instead PunyInform provides extensions that approximate this functionality. See the Extensions section for more detail and how to enable these routines.
+The box statement is not available in version 3 games, and the usual menu extensions will not work either since version 3 games lack cursor control commands. Instead PunyInform provides an extension that approximates this functionality. See the Extensions section for more detail.
 
 ## Scope
 
 Scope in PunyInform is a list of things you can interact with. This includes things you can see in the room description, but can also include abstract concepts such as directions and discussion topics. Two library routines enable you to see what's in scope and what isn't. The first, `TestScope(obj, actor)`, simply returns true or false according to whether or not `obj` is in scope. The second is `LoopOverScope(routine, actor)` and calls the given routine for each object in scope. In each case the `actor` given is optional, and if it's omitted, scope is worked out for the player as usual.
 
-The routines ScopeCeiling, LoopOverScope, ScopeWithin and TestScope are implemented as described in DM4. Two routines are used to determine if you can touch or see an object in scope:  `ObjectIsUntouchable(obj, flag)` and `ObjectIsInvisible(obj, flag)`. Both functions return true if the `obj` is untouchable or invisible from the player's point of view. If `flag` is true, then the routine never writes anything and only returns if the `obj` was touchable/visible or not, but if the `flag` is false then the routine will also write messages like "You can't because ... is in the way." when a problem was found.
+The routines ScopeCeiling, LoopOverScope, ScopeWithin and TestScope are implemented as described in DM4. Two routines are used to determine if you can touch or see an object:  `ObjectIsUntouchable(obj, flag)` and `ObjectIsInvisible(obj, flag)`. Both functions return true if the `obj` is untouchable or invisible from the player's point of view. If `flag` is true, then the routine never writes anything and only returns true or false to say if the `obj` was untouchable/invisible or not. If `flag` is false, the routine will also write messages like "You can't because ... is in the way." when a problem was found.
 
-The standard Inform parsers uses a number of internal scope variables that are not used in PunyInform, including `scope_reason`. Code that relies on these variables need to be rewritten. However, `scope_stage` is supported and is used when the scope token is used. so constructs like the code fragment below works as described in DM4.
+The standard Inform parser uses a number of internal scope variables that are not used in PunyInform, including `scope_reason`. Code that relies on these variables has to be rewritten. However, `scope_stage` is supported and is used when the scope token is used, so constructs like the code fragment below work as described in DM4.
 
 ```
 Object questions "questions";
@@ -327,11 +327,12 @@ The parser is to a large extent compatible with Inform, for example wn, NextWord
 General parse routines are supported with the exception of GRP_REPARSE which isn't supported. The reason for this is that version 3 games cannot retokenise the input from the reconstructed string.
 
 # Programming Advice
+
 The Inform standard veneer routine for printing informative messages for all sorts of runtime errors that can occur is replaced with a simpler routine in PunyInform, saving about 1.5 KB. However, the original routine is used if the constant RUNTIME_ERRORS is set to 2.
 
 ## Customizing the Library
 
-PunyInform is designed to be as small as possible to run well on old computers, and some features that add to the size have made optional. If you want to enable these features, add a line like "Constant OPTIONAL_GUESS_MISSING_NOUN;" before including globals.h, but keep in mind that it will make the game larger. You can also change some parameters in the library from their default values to further adjust the library size as needed. Finally you can use abbreviations to reduce the game size further. PunyInform includes a set of standard abbreviations which can be enabled as needed.
+PunyInform is designed to be as small as possible to run well on old computers, and some features that add to the size have been made optional. If you want to enable these features, add a line like "Constant OPTIONAL_GUESS_MISSING_NOUN;" before including globals.h, but keep in mind that it will make the game larger. You can also change some parameters in the library from their default values to further adjust the library size as needed. Finally you can use abbreviations to reduce the game size further. PunyInform includes a set of standard abbreviations which can be enabled as needed.
 
 These customizations are described in detail in the following sections.
 
@@ -366,13 +367,13 @@ The parameters listed in the table below can be adjusted in a game by redefining
 
 ### Abbreviations
 
-PunyInform can also use a set of standard abbreviations to make strings more compact. If you want to provide your own abbreviations, define the constant CUSTOM_ABBREVIATIONS in your game. Keep in mind that you need to compile with the "-e" flag to make the compiler use abbreviations.
+PunyInform can use a set of standard abbreviations to make strings more compact. If you want to provide your own abbreviations, define the constant CUSTOM_ABBREVIATIONS in your game. Keep in mind that you need to compile with the "-e" flag to make the compiler use abbreviations.
 
 ## Limitations for z3
 
 If you want to compile a game to z3 format, this is what you need to keep in mind:
 
-- A game can use no more than 32 attributes and 30 common properties. PunyInform defines 28 attributes and 27 common properties (29 common properties if OPTIONAL_FULL_DIRECTIONS is defined).
+- A game can use no more than 32 attributes and 30 common properties. PunyInform defines 28 attributes and 27 common properties (29 common properties if OPTIONAL_FULL_DIRECTIONS is defined, and 29 attributes if OPTIONAL_FULL_SCORE is defined).
 - Arrays in common properties can only hold four values. Arrays in individual properties however, can hold 32 values.
 - When using message passing (like "MyBox.AddWeight(5)" ), no more than one argument may be passed. (In regular Inform, message passing doesn't work at all in z3.)
 - Dynamic object creation and deletion can not be used.
@@ -399,15 +400,19 @@ Property _propertyname_;
 
 To access a property, you write object._propertyname_, like this:
 
+```
 Dog.description = "The dog looks sleepy.";
+```
 
 To check if an object has a value for a property (to see if it can be written if it is a common property or to see if it can be read or written if it is an individual property, use _provides_:
 
+```
 If(Dog provides description) …
+```
 
 # Extensions
 
-PunyInform keep the game code size down by only providing the most fundamental functionality by default, but ships with several extensions can easily be added to games that want to use them.
+PunyInform keeps the library code size down by only providing the most fundamental functionality by default, but ships with several extensions which can easily be added to games.
 
 ## flags
 
