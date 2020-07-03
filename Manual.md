@@ -18,7 +18,8 @@ Version 1.0, 5 July 2020
   * [Getting Started](#getting-started)
   * [Articles](#articles)
   * [Plural](#plural)
-  * [Daemons and timers](#daemons-and-timers)
+  * [Daemons and Timers](#daemons-and-timers)
+  * [Time-based Games](#time-based-games)
   * [Library Messages and Customization](#library-messages-and-customization)
   * [Direction Handling](#direction-handling)
   * [Darkness](#darkness)
@@ -26,10 +27,10 @@ Version 1.0, 5 July 2020
   * [Scoring](#scoring)
   * [Box Statements and Menus](#box-statements-and-menus)
   * [Scope](#scope)
-    * [Manual scope](#manual-scope)
+    * [Manual Scope](#manual-scope)
   * [Parser](#parser)
 * [Programming Advice](#programming-advice)
-  * [Customizing the library](#customizing-the-library)
+  * [Customizing the Library](#customizing-the-library)
   * [Limitations for z3](#limitations-for-z3)
   * [Properties](#properties)
 * [Credits](#credits)
@@ -135,11 +136,13 @@ red book: Taken.
 blue book: Taken.
 ```
 
-## Daemons and timers
+## Daemons and Timers
 
 Property daemon is an alias for property time_out. This means you can't have a daemon and a timer on the same object. If you want both, put one of them in another object, possibly a dummy object whose only purpose is to hold the timer/daemon.
 
-PunyInform also supports time-based games as described in DM4. To show time in the status line, put `Statusline time;` in the beginning of the source, and add a call to `SetTime` in the `initialise` routine.
+## Time-based Games
+
+PunyInform supports time-based games as described in DM4. To show time in the status line, put `Statusline time;` in the beginning of the source, and add a call to `SetTime` in the `initialise` routine.
 
 ```
 Statusline time;
@@ -290,7 +293,7 @@ Object -> "apollo"
 Verb 'what' * 'is'/'was' scope=QueryTopic -> Query;
 ```
 
-### Manual scope
+### Manual Scope
 
 Normally, PunyInform updates the scope when a turn starts, before the after routines are run, before the timers and daemons are run, and before each_turn is run. To get the best possible performance, you can switch to manual scope updates. You do this by defining the constant `OPTIONAL_MANUAL_SCOPE`. With manual scope enabled, scope is only updated at the start of each turn AND when the program signals that an update may be needed. You signal this by setting the variable `scope_modified` to `true`. A simple rule is to do this anytime you use `move` or `remove` or you alter any of the attributes `open, transparent, light`. This is already in place in the `PlayerTo` routine as well as in the action routines for Open, Close, Take, Drop etc. Sample usage:
 
@@ -320,7 +323,7 @@ General parse routines are supported with the exception of GRP_REPARSE which isn
 # Programming Advice
 The Inform standard veneer routine for printing informative messages for all sorts of runtime errors that can occur is replaced with a simpler routine in PunyInform, saving about 1.5 KB. However, the original routine is used if the constant RUNTIME_ERRORS is set to 2.
 
-## Customizing the library
+## Customizing the Library
 
 PunyInform is designed to be as small as possible to run well on old computers, and some features that add to the size have made optional. If you want to enable these features, add a line like "Constant OPTIONAL_GUESS_MISSING_NOUN;" before including globals.h, but keep in mind that it will make the game larger. You can also change some parameters in the library from their default values to further adjust the library size as needed. Finally you can use abbreviations to reduce the game size further. PunyInform includes a set of standard abbreviations which can be enabled as needed.
 
@@ -338,7 +341,7 @@ The optional parts of PunyLib can be enabled with these constants:
 | OPTIONAL_FULL_ DIRECTIONS | 112 bytes | Include directions NW, SW, NE and SE. Including them also makes the parsing process slightly slower, especially in z3 mode. |
 | OPTIONAL_FULL_ SCORE | 454 bytes | adds the fullscore verb, and support for tasks and the scored attribute as described in DM4. |
 | OPTIONAL_GUESS_ MISSING_NOUN | 290 bytes | add code to guess missing parts of an incomplete input, such as a door when typing only 'open', and accepting the input with a "(assuming the wooden door)" message. |
-| OPTIONAL_MANUAL_ SCOPE | 12 bytes | let the game code say when scope needs to be updated, for better performance. See [Manual scope](#Manual-scope) for instructions on how to use it. |
+| OPTIONAL_MANUAL_ SCOPE | 12 bytes | let the game code say when scope needs to be updated, for better performance. See [Manual Scope](#manual-scope) for instructions on how to use it. |
 
 ### Parameters
 
