@@ -6,26 +6,17 @@ where custom.tex left aligns the tables with this line:
 usepackage{longtable}\setlength{\LTleft}{2em}
 -->
 
----
-toc: true
-include-before: |
-    **PunyInform**
+**PunyInform**
 
-    _An Inform library for writing small and fast text adventures._
+_An Inform library for writing small and fast text adventures._
 
-    Version 1.0, 5 July 2020
+Version 1.0, 5 July 2020
 
-    &nbsp;
+&nbsp;
 
-    &nbsp;
+&nbsp;
 
-    PunyInform was conceived and designed by Johan Berntsson and Fredrik Ramsberg. Coding by Johan Berntsson, Fredrik Ramsberg, Pablo Martinez and Tomas Öberg. Thanks to Stefan Vogt and Jason Compton for advice, testing and promotion. Thanks to David Kinder and Andrew Plotkin for helping out with compiler issues and sharing their deep knowledge of the compiler. Huge thanks to Graham Nelson for creating the Inform 6 compiler and library in the first place.
----
-
-
-
-
-
+PunyInform was conceived and designed by Johan Berntsson and Fredrik Ramsberg. Coding by Johan Berntsson, Fredrik Ramsberg, Pablo Martinez and Tomas Öberg. Thanks to Stefan Vogt and Jason Compton for advice, testing and promotion. Thanks to David Kinder and Andrew Plotkin for helping out with compiler issues and sharing their deep knowledge of the compiler. Huge thanks to Graham Nelson for creating the Inform 6 compiler and library in the first place.
 
 <!--
 # TABLE OF CONTENTS
