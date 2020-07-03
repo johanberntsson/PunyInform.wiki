@@ -920,13 +920,19 @@ This set of extended Verbs are not included by default, but can be added by defi
 | wave | OPTIONAL_EXTENDED_VERBSET |
 | yes y | OPTIONAL_EXTENDED_VERBSET |
 
-This set of PunyInform debug verbs are not included by default, but can be added by defining OPTIONAL_DEBUG_VERBS
+This set of PunyInform debug verbs are not included by default, but can be added by defining DEBUG.
 
 | **Verbs** | **Comment** |
 | --- | --- |
-| pronouns nouns | OPTIONAL_DEBUG_VERBS |
-| random |  OPTIONAL_DEBUG_VERBS |
-| scope |  OPTIONAL_DEBUG_VERBS |
+| actions | DEBUG |
+| gonear | DEBUG |
+| pronouns nouns | DEBUG |
+| purloin |  DEBUG |
+| random |  DEBUG |
+| routines messages |  DEBUG |
+| scope |  DEBUG |
+| timers daemons | DEBUG |
+| tree | DEBUG |
 
 These are the meta verbs defined in the library. Some are not supported by PunyInform.
 
@@ -957,15 +963,9 @@ These debug verbs defined in the library are not supported by PunyInform.
 | **Verbs** | **Comment** |
 | --- | --- |
 | abstract | not in PunyInform |
-| actions | not in PunyInform |
 | changes | not in PunyInform |
-| gonear | not in PunyInform |
 | goto | not in PunyInform |
-| purloin | not in PunyInform |
-| routines messages | not in PunyInform |
 | showobj | not in PunyInform |
 | showverb | not in PunyInform |
-| timers daemons | not in PunyInform |
 | trace | not in PunyInform |
-| tree | not in PunyInform |
 
