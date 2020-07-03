@@ -934,7 +934,7 @@ This set of PunyInform debug verbs are not included by default, but can be added
 | timers daemons | DEBUG |
 | tree | DEBUG |
 
-These are the meta verbs defined in the library. Some are not supported by PunyInform.
+These are the meta verbs. Some are only included when OPTIONAL_EXTENDED_VERBSET is defined.
 
 | **Verbs** | **Comment** |
 | --- | --- |
