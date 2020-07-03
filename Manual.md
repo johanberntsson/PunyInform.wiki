@@ -8,13 +8,13 @@ usepackage{longtable}\setlength{\LTleft}{2em}
 
 **PunyInform**
 
-_An Inform library for writing small and fast text adventures._
+_An Inform library for writing compact and fast text adventures._
 
 Version 1.0, 5 July 2020
 
 &nbsp;
 
-PunyInform was conceived and designed by Johan Berntsson and Fredrik Ramsberg. Coding by Johan Berntsson, Fredrik Ramsberg, Pablo Martinez and Tomas Öberg. Thanks to Stefan Vogt and Jason Compton for advice, testing and promotion. Thanks to David Kinder and Andrew Plotkin for helping out with compiler issues and sharing their deep knowledge of the compiler. Huge thanks to Graham Nelson for creating the Inform 6 compiler and library in the first place.
+PunyInform was conceived and designed by Johan Berntsson and Fredrik Ramsberg. Coding by Johan Berntsson, Fredrik Ramsberg, Pablo Martinez and Tomas Öberg. Includes code from the Inform 6 standard library, by Graham Nelson. Thanks to Stefan Vogt and Jason Compton for advice, testing and promotion. Thanks to David Kinder and Andrew Plotkin for helping out with compiler issues and sharing their deep knowledge of the compiler. Huge thanks to Graham Nelson for creating the Inform 6 compiler and library in the first place.
 
 <!--
 # TABLE OF CONTENTS
@@ -64,17 +64,17 @@ PunyInform was conceived and designed by Johan Berntsson and Fredrik Ramsberg. C
 
 # Introduction
 
-PunyInform is a library written in Inform which allows people to create text adventures/interactive fiction using the Z-machine virtual machine.
+PunyInform is a library written in Inform 6 which allows people to create text adventures/interactive fiction using the Z-machine virtual machine.
 
 The main goal of PunyInform is to allow for games which are fast and have a small memory footprint. This should make the games run well on older architectures, such as the 8 bit computers of the 1980s. Our main target is to make it suitable for games on the Commodore 64 using Ozmoo (https://github.com/johanberntsson/ozmoo)
 
-PunyInform is based on the Inform 6 standard library, developed by Graham Nelson. In this document DM4 refers to the _Inform_ _Designer's Manual, version 4_, which is availble online at: [http://www.inform-fiction.org/manual/html/index.html](http://www.inform-fiction.org/manual/html/index.html)
+PunyInform is based on the Inform 6 standard library, developed by Graham Nelson. In this document DM4 refers to the _Inform_ _Designer's Manual, 4th edition_, which is availble online at: [http://www.inform-fiction.org/manual/html/index.html](http://www.inform-fiction.org/manual/html/index.html)
 
-A PunyInform game can be compiled to z3, z5 or z8, but lacks support for Glulx. To compile games using PunyInform, you need the official Inform compiler maintained by David Kinder, at [https://github.com/DavidKinder/Inform6](https://github.com/DavidKinder/Inform6). Please note that you need to use the latest version, since PunyInform uses features that were introduced in 6.34 and using earlier versions of the compiler will cause errors.
+A PunyInform game can be compiled to Z-code version 3, 5 or 8 (z3, z5 or z8), but not Glulx. To compile games using PunyInform, you need the official Inform compiler maintained by David Kinder, at [https://github.com/DavidKinder/Inform6](https://github.com/DavidKinder/Inform6). Binaries can be found at [if-arhcive](http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6Xexecutables.html). Please note that PunyInform uses features that were introduced in 6.34 and using earlier versions of the compiler will cause errors.
 
-# Comparison with the Inform Standard Library
+# Comparison with the Inform 6 Standard Library
 
-A game written in PunyInform is very similar to a game written with the Inform standard library with the exception of which files to include and where to place code that customize the library. However, there are some major changes that are documented in this section.
+A game written in PunyInform is very similar to a game written with the Inform 6 standard library. However, there are some major differences that are documented in this section.
 
 ## Getting Started
 
@@ -94,28 +94,30 @@ The general pattern of a PunyInform game is:
     ! add normal game code here
 
     [Initialise;
+      location = ...
+      "Welcome to the game!";
     ];
 ```
-The library variables Story, Headline, MAX_SCORE, NUMBER_TASKS, TASKS_PROVIDED, AMUSING_PROVIDED, MAX_CARRIED, and SACK_OBJECT should be defined before including globals.h, if needed. These variables are documented in DM4.
+The library variables `Story, Headline, MAX_SCORE, OBJECT_SCORE, ROOM_SCORE, NUMBER_TASKS, TASKS_PROVIDED, AMUSING_PROVIDED, MAX_CARRIED, and SACK_OBJECT` should be defined before including globals.h, if needed. These variables are documented in DM4.
 
-Library customization, such as supplying a library extension point like PrintTask, goes between the globals.h and puny.h inclusions.
+Library customization, such as supplying a library extension point like `PrintTask`, goes between the globals.h and puny.h inclusions.
 
-After the includes you add game code and an Initialise routine, as in other Inform games.
+After the includes you add game code and an `Initialise` routine, as in other Inform games.
 
 ## Articles
 
-PunyInform, unlike the Inform standard library, will not figure out when it should be article "an". You need to specify it using the article property every time it should be "an". Example:
+PunyInform, unlike the Inform standard library, will not figure out when an object should have the indefinite article "an". You need to specify it using the `article` property every time it should be "an". Example:
 ```
 Object Umbrella "umbrella"
 	with
 		name 'umbrella',
 		article "an";
 ```
-Another difference is that PunyInform doesn't support the articles (note the s) property. This was only added to the Inform library because it's useful for some languages other than English.
+Another difference is that PunyInform doesn't support the `articles` (note the s) property. This was only added to the Inform library because it's useful for some languages other than English.
 
 ## Plural
 
-PunyInform can handle a collection of objects as long as they can be described with full names, but it does not offer support for indistinguishable objects. The library supports `pluralname` and the plural marking on dictiory works with the //p suffix.
+PunyInform can handle a collection of objects as long as they can be described with full names, but it does not offer support for indistinguishable objects. The library supports `pluralname` and the plural marking on dictionary words with the `//p` suffix.
 
 For example
 ```
@@ -144,7 +146,7 @@ blue book: Taken.
 
 ## Daemons and Timers
 
-Property daemon is an alias for property time_out. This means you can't have a daemon and a timer on the same object. If you want both, put one of them in another object, possibly a dummy object whose only purpose is to hold the timer/daemon.
+Property `daemon` is an alias for property `time_out`. This means you can't have a daemon and a timer on the same object. If you want both, put one of them in another object, possibly a dummy object whose only purpose is to hold the timer/daemon.
 
 ## Time-based Games
 
@@ -155,7 +157,7 @@ Statusline time;
 Include "globals.h";
 Include "puny.h";
 [Initialise;
-    SetTime(65, 5); ! 1:05 am, each turn 5 minutes
+    SetTime(1 * 60 + 5, 5); ! 1:05 am, each turn 5 minutes
 ];
 ```
 
@@ -163,9 +165,9 @@ Include "puny.h";
 
 All system messages that can be replaced can be found in the file messages.h.
 
-PunyInform uses two form of library messages: static strings and complex messages. A typical static string is "Taken.". If a message has parts that vary, if the same message should be shared by several different message identifiers, or a newline should NOT be printed after the message, the message needs to be a complex message. A complex message has its own piece of code to print it.
+PunyInform uses two form of library messages: static strings and complex messages. A typical static string is `"Taken."`. If a message has parts that vary, if the same message should be shared by several different message identifiers, or a newline should NOT be printed after the message, the message needs to be a complex message. A complex message has its own piece of code to print it.
 
-Each message is defined as either a static string or a complex message in messages.h. If you want to replace a message, you can choose to replace it with a static string or a complex message, regardless of its type in messages.h. You do this by defining constants and possible a LibraryMessages routine before the inclusion of puny.h. 
+Each message is defined as either a static string or a complex message in messages.h. If you want to replace a message, you can choose to replace it with a static string or a complex message, regardless of its type in messages.h. You do this by defining constants and possibly a LibraryMessages routine before the inclusion of puny.h. 
 
 To replace a message with a static string, define a constant with the same name as the message identifier and give it a string value, i.e:
 
@@ -176,13 +178,12 @@ Constant MSG_INSERT_NO_ROOM "It's kinda full already, I'm afraid.";
 To replace a message with a complex message, define a constant with the same name as the message identifier, give it a value >= 1000 and provide a LibraryMessages routine to handle it, i.e:
 
 ```
-Constant MSG_EXAMINE_NOTHING_SPECIAL 1001;
+Constant MSG_EXAMINE_NOTHING_SPECIAL 1000;
 
 [LibraryMessages p_msg p_arg_1;
 	switch(p_msg) {
 	MSG_EXAMINE_NOTHING_SPECIAL:
-		print (The) noun, " looks perfectly normal in every way.";
-		rtrue;
+		print_ret (The) noun, " looks perfectly normal in every way.";
 	}
 	rfalse;
 ];
@@ -192,9 +193,9 @@ The LibraryMessages routine takes two arguments - a message identifier (p_msg) a
 
 ## Direction Handling
 
-The Compass and the twelve direction objects, as described in DM4, are not available in PunyInform. Instead, there is a single object called Directions and two global variables called selected_direction and selected_direction_index. When compiling games for the z3 format, a game can have a maximum of 255 objects. With this in mind, it's good to use a single object for directions instead of 13 objects. 
+The Compass and the twelve direction objects, as described in DM4, are not available in PunyInform. Instead, there is a single object called Directions and two global variables called `selected_direction` and `selected_direction_index`. This helps in keeping the object count down, considering that a z3 game can have no more than 255 objects. 
 
-Whenever the player has typed a direction, noun is Directions and selected_direction contains the property number for the direction the player typed. If the player didn't type a direction, these variables will be 0. The name of the Direction object is always the currently selected direction, or "unknown direction" if no direction is selected. So, to implement a robot which will stop the player from going north or east, one might write a react_before routine like this:
+Whenever the player has typed a direction, noun is `Directions` and `selected_direction` contains the property number for the direction the player typed. If the player didn't type a direction, `selected_direction` is 0. The name of the Direction object is always the currently selected direction, or "unknown direction" if no direction is selected. So, to implement a robot which will stop the player from going north or east, one might write a react_before routine like this:
 
 ```
 Object Robot "Floyd"
@@ -208,7 +209,7 @@ Object Robot "Floyd"
 	has animate;
 ```
 
-selected_direction_index is something you will probably use less often, but it can nevertheless be useful in some cases. You can use it to look up the dictionary words which can be used to refer to that direction, the property number and the name of the direction:
+`selected_direction_index` can be used to look up the dictionary words which refer to that direction, the property number and the name of the direction:
 
 ```
 ! prints the short dictionary word, like 'n//'
@@ -240,34 +241,33 @@ fake_obj = DirPropToFakeObj(dir_prop);
 ```
 There is also an inverse of this function, called FakeObjToDirProp(), which may come in handy in some situations.
 
-Each fake direction object is just a constant. PunyInform recognizes these constants and sets selected_direction and selected_direction_index properly. This is, as far as we can tell, the only use for the fake direction objects.
+Each fake direction object is just a constant. PunyInform recognizes these constants and sets selected_direction and selected_direction_index properly. As far as we can tell, the only use for the fake direction objects is in actions in code as outlined above.
 
 ## Darkness
 
-PunyInform uses a simplified concept of darkness. Instead of putting the player in a special TheDark object when in darkness and keeping real_location updated, as described in DM4, PunyInform keeps a global variable "darkness" and updates the scope accordingly.
+PunyInform handles darkness a bit differently from how the standard library does it. Instead of putting the player in a special TheDark object when in darkness and keeping real_location updated, as described in DM4, PunyInform keeps a global variable "darkness" and updates the scope accordingly.
 
-A game using PunyInform should check "darkness" to see if there
-is light.
+A game using PunyInform can check `darkness` to see if there is light.
 
 ## Look
 
-Inform 6 still supports using the describe property instead of the description property to show a room description, even though its usage is deprecated. PunyInform doesn't support it.
+PunyInform, unlike the standard library, doesn't support using the `describe` property for room descriptions. The `description` property works, of course.
 
 When deciding how to show objects, these are the rules that apply in PunyInform:
 
-* If the object provides describe, print or run it. If it's a string, or it's a routine and it returns true, the object will not be described any further. Note that this string or routine should start by printing a newline, unless it's a routine which decides not to print anything at all.
+* If the object provides `describe`, print or run it. If it's a string, or it's a routine and it returns true, the object will not be described any further. Note that this string or routine should start by printing a newline, unless it's a routine which decides not to print anything at all.
 * We will now figure out which the current description property of the object is:
-  * If the object is a container or a door, it's when_open or when_closed, depending on its state. 
-  * If the object is a switchable object, it's when_on or when_off, depending on its state.
-  * Otherwise, it's initial.
-* If the object provides this property AND the object hasnt moved or the property is when_off or when_closed, then print a newline and run or print the string or routine held in the property. 
+  * If the object is a container or a door, it's `when_open` or `when_closed`, depending on its state. 
+  * If the object is a switchable object, it's `when_on` or `when_off`, depending on its state.
+  * Otherwise, it's `initial`.
+* If the object provides this property AND the object hasnt moved or the property is `when_off` or `when_closed`, then print a newline and run or print the string or routine held in the property. 
 * If, according to the above rules, nothing has yet been printed, include the object in the list of objects printed at the end.
 
-Note: Thanks to aliasing, PunyInform uses only 29 common properties, which is 20 less than the Inform 6 library. This is necessary to support compiling to z3. However, this also means the library can't tell if an object provides initial, when_on or when_open - these are in fact all aliases for the same property. For this reason, the printing rules described above must be a little restrictive. In fact, the Inform Designer's Manual, 4th ed. describes rules which are equally restrictive, since Inform 6 used aliasing as well when the DM4 was released, but newer versions of the Inform 6 library are actually smarter than the DM4 says and will look at which properties are provided and act accordingly. For PunyInform, whenever you have problems getting the results you want using when_on, when_open etc, write the logic you like in a describe routine instead. That way you can make it work exactly the way you want.
+Note: Thanks to aliasing, PunyInform uses only 29 common properties, which is 20 less than the Inform 6 library. This is necessary to support compiling to z3. However, this also means the library can't tell if an object provides `initial`, `when_on` or `when_open` - these are in fact all aliases for the same property. For this reason, the printing rules described above must be a little restrictive. In fact, the Inform Designer's Manual, 4th ed. describes rules which are equally restrictive, since Inform 6 used aliasing as well when the DM4 was released, but newer versions of the Inform 6 library are actually smarter than the DM4 says and will look at which properties are provided and act accordingly. For PunyInform, whenever you have problems getting the results you want using `when_on`, `when_open` etc, write the logic you like in a `describe` routine instead. That way you can make it work exactly the way you want.
 
 ## Scoring
 
-Scoring works as in DM4, but it divided into basic scoring using the `score` and MAX_SCORE variables, and extended scoring which is enabled by defining the `OPTIONAL_FULL_SCORE` global in the game. When `OPTIONAL_FULL_SCORE` is defined, then full scoring is available, with the "full score" command, tasks as described in DM4, and the scored attribute for scoring locations and objects in the game using the `OBJECT_SCORE` library variable.
+Scoring works as in DM4, but it divided into basic scoring using the `score` and MAX_SCORE variables, and extended scoring which is enabled by defining the `OPTIONAL_FULL_SCORE` global in the game. When `OPTIONAL_FULL_SCORE` is defined, then full scoring is available, with the "full score" command, tasks as described in DM4, and the scored attribute for scoring objects and locations in the game using the `OBJECT_SCORE` and `ROOM_SCORE` constants.
 
 ## Box Statements and Menus
 
