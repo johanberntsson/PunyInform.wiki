@@ -416,7 +416,7 @@ PunyInform keeps the library code size down by only providing the most fundament
 
 ## flags
 
-Flags is a mechanism for keeping track of story progression. If you choose to use flags, four procedures with a total size of about 165 bytes are added to the story file. Also, an eight byte array is added to dynamic memory, plus one byte for every eight flags. All in all this is a very efficient way of keeping track of progress.
+Flags is a mechanism for keeping track of story progression. If you choose to use flags, four procedures with a total size of about 165 bytes are added to the story file. Also, an eight byte array is added to static memory, and one byte is added to dynamic memory for every eight flags. All in all this is a very memory-efficient way of keeping track of progress.
 
 If you want to use flags, after including globals.h, set the constant FLAG_COUNT to the number of flags you need, and then include ext_flags.h.
 
@@ -430,12 +430,12 @@ You then specify a constant for each flag, like this:
 
 You get the idea – you give each flag a symbolic name so it's somewhat obvious what it does. Note that the first flag is flag #0, not flag #1.
 
-Setting a flag on or off means calling the routing SetFlag(flag#) or ClearFlag(flag#)
+Setting a flag on or off means calling the routine SetFlag(flag#) or ClearFlag(flag#)
 
 To indicate that the player has saved the cat, call SetFlag(F_SAVED_CAT), and to turn off that flag, call ClearFlag(F_SAVED_CAT).
 
 Testing a flag is accomplished by calling FlagIsSet or FlagIsClear. So if you have a piece of code that should only be run if the parrot has been fed, you would enclose it in an
-if(FlagIsSet(F_FED_PARROT)) { ... }; statement.
+`if(FlagIsSet(F_FED_PARROT)) { ... };` statement.
 
 Naturally, you can test if a flag is clear by calling FlagIsClear instead.
 
@@ -450,6 +450,8 @@ If you want to use the same description for a scenery object in several location
 Before including this extension, you can also define a string or routine called SceneryReply. If you do, it will be used whenever the player does something to a scenery object other than examining it. If it is a string, it is printed. If it is a routine it is called. If the routine prints something, it should return true, otherwise false.
 
 If constant DEBUG is defined, the extension will complain about programming mistakes it finds in the cheap_scenery data in rooms. Without DEBUG, it will keep silent.
+
+Note: If you include this extension, you must either declare `cheap_scenery`as a common property, or use it as an individual property in at least one object, or you will get a compilation error (No such constant as "cheap_scenery").
 
 Example usage:
 
@@ -539,7 +541,7 @@ Include "ext_menu.h";
 Verb 'help' * -> Help;
 ```
 
-Below is how `DoMenu` was described in the _Inform_ _Designer's Manual, version 3_.
+Below is how `DoMenu` was described in the _Inform_ _Designer's Manual, 3rd edition_.
 
 ### Extract from DM3
 
@@ -555,13 +557,13 @@ DoMenu("There is information provided on the following:^
 
 Note the layout, and especially the carriage returns.
 
-The second and third argumentsare themselves routines. (Actually the first argument can also be a routine to print a string instead of the string itself, which might be useful for adaptive hints.) The `HelpMenu` routine is supposed to look at the variable `menu_item`. In the case when this is zero, it should return the number of entries in the menu (3 in the example). In any case it should set `item_name` to the title for the page of information for that item; and `item_width` to half its length in characters (this is used to centre titles on the screen). In the case of item 0, the title should be that for the whole menu.
+The second and third arguments are themselves routines. (Actually the first argument can also be a routine to print a string instead of the string itself, which might be useful for adaptive hints.) The `HelpMenu` routine is supposed to look at the variable `menu_item`. In the case when this is zero, it should return the number of entries in the menu (3 in the example). In any case it should set `item_name` to the title for the page of information for that item; and `item_width` to half its length in characters (this is used to centre titles on the screen). In the case of item 0, the title should be that for the whole menu.
 
 The second routine, `HelpInfo` above, should simply look at `menu_item` (1 to 3 above) and print the text for that selection. After this returns, normally the game prints "Press [Space] to return to menu" but if the value 2 is returned it doesn’t wait, and if the value 3 is returned it automatically quits the menu as if Q had been pressed. This is useful for juggling submenus about. Menu items can safely launch whole new menus, and it is easy to make a tree of these (which will be needed when it comes to providing hints across any size of game).
 
 # Appendix A: List of Routines
 
-PunyInform defines both public and private routines. The private routines are prefixed with an underscore (for example, _ParsePattern) and should not be used by a game developer. The public routines do not have this prefix, and are for general use. Most of the public routines are same, or very similar, to corresponding routines in DM4, but PunyInform also offers a few extra routines not available in Inform. All public routines are listed below in this section.
+PunyInform defines both public and private routines. The private routines are prefixed with an underscore (for example, _ParsePattern) and should not be used by a game developer. The public routines do not have this prefix, and are for general use. Most of the public routines work the same, or in a very similar manner, to corresponding routines in DM4, but PunyInform also offers a few extra routines not available in Inform. All public routines are listed below in this section.
 
 ## Library Routines
 
@@ -592,7 +594,7 @@ These library routines are supported by PunyInform, as described in DM4.
 
 ## Library Entry Routines
 
-This library entry routines are supported by PunyInform, as described in the DM4.
+These library entry routines are supported by PunyInform, as described in the DM4.
 
 | **Entry Routine** | **Comment** |
 | --- | --- |
@@ -626,7 +628,7 @@ These library entry routines are not supported
 | --- | --- |
 | PrintOrRun | |
 | RunRoutines | |
-| CTheyreorThats | |
+| CTheyreorThats | Print directive |
 | ItorThem | Print directive |
 | IsOrAre | Print directive |
 
@@ -671,11 +673,9 @@ These are the properties defined by the library:
 | orders | 
 | out_to | 
 | parse_name | 
-| plural | 
 | react_after | 
 | s_to | 
 | se_to | 
-| short_name_indef | 
 | short_name | 
 | sw_to | 
 | time_left | 
@@ -685,7 +685,7 @@ These are the properties defined by the library:
 | when_open | 
 | with_key | 
 
-The properties grammar and list_together, which are supported by the Inform 6 library, are not supported by PunyInform.
+The properties articles, grammar, list_together, plural and short_name_indef, which are supported by the Inform 6 library, are not supported by PunyInform.
 
 # Appendix C: List of Variables
 
@@ -695,7 +695,6 @@ These variables are the same as in DM4.
 | --- |
 | action | 
 | actor | 
-| articles | 
 | consult_from | 
 | consult_words | 
 | deadflag | 
@@ -736,7 +735,7 @@ These variables are used in the Inform standard library and are listed in DM4, b
 | notify_mode | 
 | parser_one | 
 | parser_two | 
-| read_location | 
+| real_location | 
 | scope_reason | 
 | standard_interpreter | 
 | the_time | 
@@ -799,6 +798,8 @@ These constants are the same as in DM4.
 | MAX_SCORE | 
 | MAX_TIMERS | 
 | NUMBER_TASKS | 
+| OBJECT_SCORE | 
+| ROOM_SCORE | 
 | SACK_OBJECT | 
 | Story | 
 | TASKS_PROVIDED | 
@@ -823,11 +824,9 @@ These attributes are used in the Inform standard library and are listed in DM4, 
 | NOTHELD_PE | 
 | NOTHING_PE | 
 | NUMBER_PE | 
-| OBJECT_SCORE | 
 | PARSING_REASON | 
 | REACT_AFTER_REASON | 
 | REACT_BEFORE_REASON | 
-| ROOM_SCORE | 
 | SCENERY_PE | 
 | SCOPE_TT | 
 | STUCK_PE | 
@@ -894,7 +893,7 @@ Here are the standard verbs defined in the library.
 | wait z | 
 | wear don | 
 
-This set of extended Verbs are not included by default, but can be added by defining OPTIONAL_EXTENDED_VERBSET.
+This set of extended verbs are not included by default, but can be added by defining OPTIONAL_EXTENDED_VERBSET.
 
 | **Verbs** | **Comment** |
 | --- | --- |
@@ -939,6 +938,17 @@ This set of PunyInform debug verbs are not included by default, but can be added
 | timers daemons | DEBUG |
 | tree | DEBUG |
 
+These debug verbs defined in the library are not supported by PunyInform.
+
+| **Verbs** | **Comment** |
+| --- | --- |
+| abstract | not in PunyInform |
+| changes | not in PunyInform |
+| goto | not in PunyInform |
+| showobj | not in PunyInform |
+| showverb | not in PunyInform |
+| trace | not in PunyInform |
+
 These are the meta verbs. Some are only included when OPTIONAL_EXTENDED_VERBSET is defined.
 
 | **Verbs** | **Comment** |
@@ -962,15 +972,4 @@ These are the meta verbs. Some are only included when OPTIONAL_EXTENDED_VERBSET 
 | verbose long | |
 | version | |
 
-
-These debug verbs defined in the library are not supported by PunyInform.
-
-| **Verbs** | **Comment** |
-| --- | --- |
-| abstract | not in PunyInform |
-| changes | not in PunyInform |
-| goto | not in PunyInform |
-| showobj | not in PunyInform |
-| showverb | not in PunyInform |
-| trace | not in PunyInform |
 
