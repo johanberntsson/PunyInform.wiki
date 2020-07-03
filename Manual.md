@@ -2,51 +2,52 @@
 
 <!-- Creating PDF and DOCX with pandoc (Ubuntu/Debian)
 > sudo apt install texlive-latex-base pandoc texlive-fonts-recommended texlive-latex-extra
-> pandoc -f markdown Manual.md manual.pdf
-> pandoc -f markdown Manual.md manual.docx
+> pandoc --from=markdown+multiline_tables -H custom.tex Manual.md -o manual.pdf
+where custom.tex left aligns the tables with this line:
+usepackage{longtable}\setlength{\LTleft}{2em}
 -->
 
 _An Inform library for writing small and fast text adventures._
 
-Version 1.0 (beta 1), 1 July 2020
+Version 1.0, 5 July 2020
 
 # TABLE OF CONTENTS
 
-* [Introduction](#Introduction)
-* [Comparison with the Inform Standard Library](#Comparison-with-the-Inform-Standard-Library)
-  * [Getting Started](#Getting-Started)
-  * [Articles](#Articles)
-  * [Plural](#Plural)
-  * [Daemons and timers](#Daemons-and-timers)
-  * [Library Messages and Customization](#Library-Messages-and-Customization)
-  * [Direction Handling](#Direction-Handling)
-  * [Darkness](#Darkness)
-  * [Look](#Look)
-  * [Scoring](#Scoring)
-  * [Box Statements and Menus](#Box-Statements-and-Menus)
-  * [Scope](#Scope)
-    * [Manual scope](#Manual-scope)
-  * [Parser](#Parser)
-* [Programming Advice](#Programming-Advice)
-  * [Customizing the library](#Customizing-the-library)
-  * [Limitations for z3](#Limitations-for-z3)
-  * [Properties](#Properties)
-* [List of Routines](#List-of-Routines)
-  * [Library Routines](#Library-Routines)
-  * [Library Entry Routines](#Library-Entry-Routines)
-  * [Additional Public Routines](#Additional-Public-Routines)
-  * [PunyInform Public Routines](#PunyInform-Public-Routines)
-* [List of Properties](#List-of-Properties)
-* [List of Variables](#List-of-Variables)
-* [List of Attributes](#List-of-Attributes)
-* [List of Constants](#List-of-Constants)
-* [Grammar](#Grammar)
-* [Extensions](#Extensions)
+* [Introduction](#introduction)
+* [Comparison with the Inform Standard Library](#comparison-with-the-inform-standard-library)
+  * [Getting Started](#getting-started)
+  * [Articles](#articles)
+  * [Plural](#plural)
+  * [Daemons and timers](#daemons-and-timers)
+  * [Library Messages and Customization](#library-messages-and-customization)
+  * [Direction Handling](#direction-handling)
+  * [Darkness](#darkness)
+  * [Look](#look)
+  * [Scoring](#scoring)
+  * [Box Statements and Menus](#box-statements-and-menus)
+  * [Scope](#scope)
+    * [Manual scope](#manual-scope)
+  * [Parser](#parser)
+* [Programming Advice](#programming-advice)
+  * [Customizing the library](#customizing-the-library)
+  * [Limitations for z3](#limitations-for-z3)
+  * [Properties](#properties)
+* [Credits](#credits)
+* [Extensions](#extensions)
   * [flags](#flags)
   * [cheap_scenery](#cheap_scenery)
   * [quote_box](#quote_box)
   * [menu](#menu)
-* [Credits](#Credits)
+* [Appendix A: List of Routines](#appendix-a-list-of-routines)
+  * [Library Routines](#library-routines)
+  * [Library Entry Routines](#library-entry-routines)
+  * [Additional Public Routines](#additional-public-routines)
+  * [PunyInform Public Routines](#punyinform-public-routines)
+* [Appendix B: List of Properties](#appendix-b-list-of-properties)
+* [Appendix C: List of Variables](#appendix-c-list-of-variables)
+* [Appendix D: List of Attributes](#appendix-d-list-of-attributes)
+* [Appendix E: List of Constants](#appendix-e-list-of-constants)
+* [Appendix F: Grammar](#appendix-f-grammar)
 
 <!--
 <details>
@@ -192,7 +193,8 @@ Object Robot "Floyd"
 		react_before [;
 			Go:
 				if(selected_direction == n_to or e_to) 
-					"~My mother always told me to avoid going ", (name) Directions, ".~, says Floyd.";
+					"~My mother always told me to avoid going ",
+					(name) Directions, ".~, says Floyd.";
 		],
 	has animate;
 ```
@@ -200,10 +202,14 @@ Object Robot "Floyd"
 selected_direction_index is something you will probably use less often, but it can nevertheless be useful in some cases. You can use it to look up the dictionary words which can be used to refer to that direction, the property number and the name of the direction:
 
 ```
-print (address) abbr_direction_array-->selected_direction_index; ! prints the short dictionary word, like 'n//'
-print (address) full_direction_array-->selected_direction_index; ! prints the long dictionary word, like 'north'
-print direction_properties_array-->selected_direction_index; ! prints the property number, like 7
-print (string) direction_name_array-->selected_direction_index; ! prints the direction name, like "north"
+! prints the short dictionary word, like 'n//'
+print (address) abbr_direction_array-->selected_direction_index;
+! prints the long dictionary word, like 'north'
+print (address) full_direction_array-->selected_direction_index;
+! prints the property number, like 7
+print direction_properties_array-->selected_direction_index;
+! prints the direction name, like "north"
+print (string) direction_name_array-->selected_direction_index;
 ```
 
 Each of these arrays is a table, so all of them have the number of directions as element 0. This is useful if you're writing a library extension and want to iterate over all directions in a safe manner.
@@ -283,6 +289,7 @@ Object -> "apollo"
 [ QuerySub; noun.description();];
 Verb 'what' * 'is'/'was' scope=QueryTopic -> Query;
 ```
+
 ### Manual scope
 
 Normally, PunyInform updates the scope when a turn starts, before the after routines are run, before the timers and daemons are run, and before each_turn is run. To get the best possible performance, you can switch to manual scope updates. You do this by defining the constant `OPTIONAL_MANUAL_SCOPE`. With manual scope enabled, scope is only updated at the start of each turn AND when the program signals that an update may be needed. You signal this by setting the variable `scope_modified` to `true`. A simple rule is to do this anytime you use `move` or `remove` or you alter any of the attributes `open, transparent, light`. This is already in place in the `PlayerTo` routine as well as in the action routines for Open, Close, Take, Drop etc. Sample usage:
@@ -304,7 +311,6 @@ Object Teleporter "teleporter"
   has container openable transparent;
 ```
 
-
 ## Parser
 
 The parser is to a large extent compatible with Inform, for example wn, NextWord() and NextWordStopped() are implemented, and noun/second/inp1/inp2/special_number/parsed_number work the same.
@@ -312,9 +318,7 @@ The parser is to a large extent compatible with Inform, for example wn, NextWord
 General parse routines are supported with the exception of GRP_REPARSE which isn't supported. The reason for this is that version 3 games cannot retokenise the input from the reconstructed string.
 
 # Programming Advice
-
 The Inform standard veneer routine for printing informative messages for all sorts of runtime errors that can occur is replaced with a simpler routine in PunyInform, saving about 1.5 KB. However, the original routine is used if the constant RUNTIME_ERRORS is set to 2.
-
 
 ## Customizing the library
 
@@ -327,23 +331,21 @@ These customizations are described in detail in the following sections.
 The optional parts of PunyLib can be enabled with these constants:
 
 | **Option** | **Size** | **Comment** |
-| --- | --- | --- |
+| --- | -- | ---- |
 | DEBUG | 1814 bytes | enable some debugging verbs for game development. These include 'scope', 'random', 'pronouns', 'tree', 'purloin', 'gonear', 'routines', 'actions' and 'timers'/'daemons'. |
-| OPTIONAL_ALLOW_WRITTEN_NUMBERS | 300 bytes | to be able to parse "one", "two" etc as numbers. |
-| OPTIONAL_EXTENDED_VERBSET | 2032 bytes | add a set of less important, but nice to have, verbs in the grammar. |
-| OPTIONAL_FULL_DIRECTIONS | 112 bytes | Include directions NW, SW, NE and SE. Including them also makes the parsing process slightly slower, especially in z3 mode. |
-| OPTIONAL_FULL_SCORE | 454 bytes | adds the fullscore verb, and support for tasks and the scored attribute as described in DM4. |
-| OPTIONAL_GUESS_MISSING_NOUN | 290 bytes | add code to guess missing parts of an incomplete input, such as a door when typing only 'open', and accepting the input with a "(assuming the wooden door)" message. |
-| OPTIONAL_MANUAL_SCOPE | 12 bytes | let the game code say when scope needs to be updated, for better performance. See [Manual scope](#Manual-scope) for instructions on how to use it. |
-
-
+| OPTIONAL_ALLOW_ WRITTEN_NUMBERS | 300 bytes | to be able to parse "one", "two" etc as numbers. |
+| OPTIONAL_ EXTENDED_ VERBSET | 2032 bytes | add a set of less important, but nice to have, verbs in the grammar. |
+| OPTIONAL_FULL_ DIRECTIONS | 112 bytes | Include directions NW, SW, NE and SE. Including them also makes the parsing process slightly slower, especially in z3 mode. |
+| OPTIONAL_FULL_ SCORE | 454 bytes | adds the fullscore verb, and support for tasks and the scored attribute as described in DM4. |
+| OPTIONAL_GUESS_ MISSING_NOUN | 290 bytes | add code to guess missing parts of an incomplete input, such as a door when typing only 'open', and accepting the input with a "(assuming the wooden door)" message. |
+| OPTIONAL_MANUAL_ SCOPE | 12 bytes | let the game code say when scope needs to be updated, for better performance. See [Manual scope](#Manual-scope) for instructions on how to use it. |
 
 ### Parameters
 
 The parameters listed in the table below can be adjusted in a game by redefining them before globals.h is included.
 
 | **Parameter** | **Default** | **Comment** |
-| --- | --- | --- |
+| --- | - | --- |
 | MAX_CARRIED | 32 | the max number of items the user can carry at once |
 | MAX_WHICH_OBJECTS | 10 | max number to include in a "which X do you mean?" parser question |
 | MAX_MULTIPLE_OBJECTS | 32 | max number of objects that match "all" in an input such as "get all" |
@@ -394,422 +396,14 @@ To check if an object has a value for a property (to see if it can be written if
 
 If(Dog provides description) …
 
-# List of Routines
+# Credits
 
-PunyInform defines both public and private routines. The private routines are prefixed with an underscore (for example, _ParsePattern) and should not be used by a game developer. The public routines do not have this prefix, and are for general use. Most of the public routines are same, or very similar, to corresponding routines in DM4, but PunyInform also offers a few extra routines not available in Inform. All public routines are listed below in this section.
-
-## Library Routines
-
-These library routines are supported by PunyInform, as described in DM4.
-
-| **Library Routine** | **Comment** |
-| --- | --- |
-| CommonAncestor | |
-| DrawStatusLine | Not available in version 3 games |
-| IndirectlyContains | |
-| InScope | |
-| LoopOverScope | |
-| NextWord | |
-| NextWordStopped | |
-| NumberWord | |
-| ObjectIsUntouchable | |
-| PlayerTo | |
-| ParseToken | |
-| PlaceInScope | |
-| PronounNotice | |
-| SetTime | |
-| ScopeWithin | |
-| TestScope | |
-| TryNumber | |
-| WordAddress | |
-| WordLength | |
-| YesOrNo | |
-
-## Library Entry Routines
-
-This library entry routines are supported by PunyInform, as described in the DM4.
-
-| **Entry Routine** | **Comment** |
-| --- | --- |
-| AfterLife | |
-| AfterPrompt | |
-| Amusing | |
-| BeforeParsing | |
-| DarkToDark | |
-| DeathMessage | |
-| GamePostRoutine | |
-| GamePreRoutine | |
-| InScope | The et_flag isn't supported. |
-| LookRoutine | |
-| NewRoom | |
-| ParseNumber | |
-| PrintTaskName | |
-| PrintVerb | |
-| TimePasses | |
-| UnknownVerb | |
-
-These library entry routines are not supported
-
-| **Entry Routine** | **Comment** |
-| --- | --- |
-| ChooseObjects | The parser internals differ too much |
-| ParserError | The parser internals differ too much |
-
-## Additional Public Routines
-
-| **Routine Name** | **Comment** |
-| --- | --- |
-| PrintOrRun | |
-| RunRoutines | |
-| CTheyreorThats | |
-| ItorThem | Print directive |
-| IsOrAre | Print directive |
-
-## PunyInform Public Routines
-
-| **Routine Name** | **Comment** |
-| --- | --- |
-| OnOff | Print directive |
-| ObjectIsInvisible | Similar to ObjectIsUntouchalbe (DM4) |
-| PrintMsg | |
-| RunTimeError | |
-
-# List of Properties
-
-These are the properties defined by the library:
-
-| **Property** | **Comment** |
-| --- | --- |
-| add_to_scope | |
-| after | |
-| article | |
-| before | |
-| cant_go | |
-| capacity | |
-| d_to | |
-| daemon | |
-| describe | |
-| description | |
-| door_dir | |
-| e_to | |
-| found_in | |
-| in_to | |
-| initial | |
-| inside_description | |
-| invent | |
-| life | |
-| n_to | |
-| name | |
-| ne_to | |
-| number | |
-| nw_to | |
-| orders | |
-| out_to | |
-| parse_name | |
-| plural | |
-| react_after | |
-| s_to | |
-| se_to | |
-| short_name_indef | |
-| short_name | |
-| sw_to | |
-| time_left | |
-| u_to | |
-| w_to | |
-| when_closed | |
-| when_open | |
-| with_key | |
-
-The properties grammar and list_together, which are supported by the Inform 6 library, are not supported by PunyInform.
-
-# List of Variables
-
-These variables are the same as in DM4.
-
-| **Variable** | **Comment** |
-| --- | --- |
-| action | |
-| actor | |
-| articles | |
-| consult_from | |
-| consult_words | |
-| deadflag | |
-| herobj | |
-| himobj | |
-| inp1 | |
-| inp2 | |
-| itobj | |
-| keep_silent | |
-| location | |
-| lookmode | |
-| parsed_number | |
-| parser_action | |
-| scope_stage | |
-| score | |
-| second | |
-| special_number | |
-| verb_word | |
-| verb_wordnum | |
-| wn | |
-
-These variables are PunyInform only.
-
-| **Variable** | **Comment** |
-| --- | --- |
-| darkness | |
-
-These variables are used in the Inform standard library and are listed in DM4, but are not used in PunyInform.
-
-| **Variable** | **Comment** |
-| --- | --- |
-| c_style | |
-| et_flag | |
-| inventory_stage | |
-| listing_together | |
-| lm_n | |
-| lm_o | |
-| notify_mode | |
-| parser_one | |
-| parser_two | |
-| read_location | |
-| scope_reason | |
-| standard_interpreter | |
-| the_time | |
-| vague_object | |
-
-# List of Attributes
-
-These attributes are the same as in DM4.
-
-| **Attribute** | **Comment** |
-| --- | --- |
-| absent | |
-| animate | |
-| clothing | |
-| concealed | |
-| container | |
-| door | |
-| edible | |
-| enterable | |
-| female | |
-| general | |
-| light | |
-| lockable | |
-| moved | |
-| neuter | |
-| on | |
-| open | |
-| openable | |
-| pluralname | |
-| proper | |
-| scenery | |
-| static | |
-| supporter | |
-| talkable | |
-| transparent | |
-| visited | |
-| workflag | |
-| worn | |
-
-These attributes are used in the Inform standard library and are listed in DM4, but are not used in PunyInform.
-
-| **Attribute** | **Comment** |
-| --- | --- |
-| male | not needed, assumed if not female or neuter |
-
-# List of Constants
-
-These constants are the same as in DM4.
-
-| **Constant Name** | **Comment** |
-| --- | --- |
-| AMUSING_PROVIDED | |
-| GPR_FAIL | |
-| GPR_MULTIPLE | |
-| GPR_NUMBER | |
-| GPR_PREPOSITION | |
-| GPR_REPARSE | |
-| Headline | |
-| MAX_CARRIED | |
-| MAX_SCORE | |
-| MAX_TIMERS | |
-| NUMBER_TASKS | |
-| SACK_OBJECT | |
-| Story | |
-| TASKS_PROVIDED | |
-
-These attributes are used in the Inform standard library and are listed in DM4, but are not used in PunyInform. Most of them are parser specific for the standard lib, and the PunyInform parser works differently.
-
-| **Constant Name** | **Comment** |
-| --- | --- |
-| ANIMA_PE | |
-| ASKSCOPE_PE | |
-| CANTSEE_PE | |
-| DEATH_MENTION_UNDO | |
-| EACHTURN_REASON | |
-| ELEMENTARY_TT | |
-| EXCEPT_PE | |
-| ITGONE_PE | |
-| JUNKAFTER_PE | |
-| LOOPOVERSCOPE_REASON | |
-| MMULTI_PE | |
-| MULTI_PE | |
-| NO_PLACES | |
-| NOTHELD_PE | |
-| NOTHING_PE | |
-| NUMBER_PE | |
-| OBJECT_SCORE | |
-| PARSING_REASON | |
-| REACT_AFTER_REASON | |
-| REACT_BEFORE_REASON | |
-| ROOM_SCORE | |
-| SCENERY_PE | |
-| SCOPE_TT | |
-| STUCK_PE | |
-| TALKING_REASON | |
-| TESTSCOPE_REASON | |
-| TOOFEW_PE | |
-| TOOLIT_PE | |
-| UPTO_PE | |
-| USE_MODULES | |
-| VAGUE_PE | |
-| VERB_PE | |
-
-# Grammar
-
-Here are the standard verbs defined in the library.
-
-| **Verbs** | **Comment** |
-| --- | --- |
-| answer say shout speak | |
-| ask | |
-| attack break crack destroy | |
-| climb scale | |
-| close cover shut | |
-| cut chop prune slice | |
-| dig | |
-| drink sip swallow | |
-| drop discard throw | |
-| eat | |
-| enter cross | |
-| examine x | |
-| exit out outside | |
-| fill | |
-| get | |
-| give feed offer pay | |
-| go run walk | |
-| insert | |
-| inventory inv i | |
-| jump hop skip | |
-| leave | |
-| listen hear | |
-| lock | |
-| look l | |
-| open uncover unwrap | |
-| pick | |
-| pull drag | |
-| push clear move press shift | |
-| put | |
-| read | |
-| remove | |
-| rub clean dust polish scrub | |
-| search | |
-| shed disrobe doff | |
-| show display present | |
-| sit lie | |
-| smell sniff | |
-| stand | |
-| switch | |
-| take carry hold | |
-| tell | |
-| tie attach fasten fix | |
-| touch feel fondle grope | |
-| turn rotate screw twist unscrew | |
-| unlock | |
-| wait z | |
-| wear don | |
-
-This set of extended Verbs are not included by default, but can be added by defining OPTIONAL_EXTENDED_VERBSET.
-
-| **Verbs** | **Comment** |
-| --- | --- |
-| blow | OPTIONAL_EXTENDED_VERBSET |
-| bother curses darn drat | OPTIONAL_EXTENDED_VERBSET |
-| burn light | OPTIONAL_EXTENDED_VERBSET |
-| buy purchase |  OPTIONAL_EXTENDED_VERBSET |
-| consult | OPTIONAL_EXTENDED_VERBSET |
-| empty | OPTIONAL_EXTENDED_VERBSET |
-| in inside | OPTIONAL_EXTENDED_VERBSET |
-| kiss embrace hug | OPTIONAL_EXTENDED_VERBSET |
-| no | OPTIONAL_EXTENDED_VERBSET |
-| peel | OPTIONAL_EXTENDED_VERBSET |
-| pray | OPTIONAL_EXTENDED_VERBSET |
-| pry prise prize lever jemmy force | OPTIONAL_EXTENDED_VERBSET |
-| set adjust | OPTIONAL_EXTENDED_VERBSET |
-| shit damn fuck sod | OPTIONAL_EXTENDED_VERBSET |
-| sing |  OPTIONAL_EXTENDED_VERBSET |
-| sleep nap | OPTIONAL_EXTENDED_VERBSET |
-| sorry | OPTIONAL_EXTENDED_VERBSET |
-| squeeze squash | OPTIONAL_EXTENDED_VERBSET |
-| swim dive | OPTIONAL_EXTENDED_VERBSET |
-| swing | OPTIONAL_EXTENDED_VERBSET |
-| taste | OPTIONAL_EXTENDED_VERBSET |
-| think | OPTIONAL_EXTENDED_VERBSET |
-| transfer | OPTIONAL_EXTENDED_VERBSET |
-| wake awake awaken | OPTIONAL_EXTENDED_VERBSET |
-| wave | OPTIONAL_EXTENDED_VERBSET |
-| yes y | OPTIONAL_EXTENDED_VERBSET |
-
-This set of PunyInform debug verbs are not included by default, but can be added by defining OPTIONAL_DEBUG_VERBS
-
-| **Verbs** | **Comment** |
-| --- | --- |
-| pronouns nouns | OPTIONAL_DEBUG_VERBS |
-| random |  OPTIONAL_DEBUG_VERBS |
-| scope |  OPTIONAL_DEBUG_VERBS |
-
-These are the meta verbs defined in the library. Some are not supported by PunyInform.
-
-| **Verbs** | **Comment** |
-| --- | --- |
-| brief normal | |
-| fullscore full | |
-| noscript unscript | OPTIONAL_EXTENDED_VERBSET |
-| notify |  |
-| objects | OPTIONAL_EXTENDED_VERBSET |
-| places | OPTIONAL_EXTENDED_VERBSET |
-| quit q die | |
-| recording | OPTIONAL_EXTENDED_VERBSET |
-| replay | OPTIONAL_EXTENDED_VERBSET |
-| restart | |
-| restore | |
-| save | |
-| score | |
-| script transcript | OPTIONAL_EXTENDED_VERBSET |
-| superbrief short | |
-| verify | OPTIONAL_EXTENDED_VERBSET |
-| verbose long | |
-| version | |
-
-
-These debug verbs defined in the library are not supported by PunyInform.
-
-| **Verbs** | **Comment** |
-| --- | --- |
-| abstract | not in PunyInform |
-| actions | not in PunyInform |
-| changes | not in PunyInform |
-| gonear | not in PunyInform |
-| goto | not in PunyInform |
-| purloin | not in PunyInform |
-| routines messages | not in PunyInform |
-| showobj | not in PunyInform |
-| showverb | not in PunyInform |
-| timers daemons | not in PunyInform |
-| trace | not in PunyInform |
-| tree | not in PunyInform |
+PunyInform was conceived and designed by Johan Berntsson and Fredrik Ramsberg. Coding by Johan Berntsson, Fredrik Ramsberg, Pablo Martinez and Tomas Öberg. Thanks to Stefan Vogt and Jason Compton for advice, testing and promotion. Thanks to David Kinder and Andrew Plotkin for helping out with compiler issues and sharing their deep knowledge of the compiler. Huge thanks to Graham Nelson for creating the Inform 6 compiler and library in the first place.
+ 
 
 # Extensions
+
+PunyInform keep the game code size down by only providing the most fundamental functionality by default, but ships with several extensions can easily be added to games that want to use them.
 
 ## flags
 
@@ -860,19 +454,20 @@ default:
 
 Include "ext_cheap_scenery.h";
 
-Constant SCN_WATER = "The water is so beautiful this time of year, all clear and glittering.";
+Constant SCN_WATER = "The water is so beautiful this time of year,
+                      all clear and glittering.";
 
 [SCN_SUN;
    deadflag = 1;
-   "As you stare right into the sun, you feel a burning sensation in your eyes.
-   After a while, all goes black. With no eyesight, you have little hope of
-   completing your investigations.";
+   "As you stare right into the sun, you feel a burning sensation
+   in your eyes. After a while, all goes black. With no eyesight,
+   you have little hope of completing your investigations.";
 ];
 
 Object RiverBank "River Bank"
     with
-        description "The river is quite wide here. The sun reflects in the blue water, the birds are
-                     flying high up above.",
+        description "The river is quite wide here. The sun reflects
+        in the blue water, the birds are flying high up above.",
         cheap_scenery
             'blue' 'water' SCN_WATER
             'bird' 'birds' "They seem so careless."
@@ -955,7 +550,418 @@ The second and third argumentsare themselves routines. (Actually the first argum
 
 The second routine, `HelpInfo` above, should simply look at `menu_item` (1 to 3 above) and print the text for that selection. After this returns, normally the game prints "Press [Space] to return to menu" but if the value 2 is returned it doesn’t wait, and if the value 3 is returned it automatically quits the menu as if Q had been pressed. This is useful for juggling submenus about. Menu items can safely launch whole new menus, and it is easy to make a tree of these (which will be needed when it comes to providing hints across any size of game).
 
-# Credits
+# Appendix A: List of Routines
 
-PunyInform was conceived and designed by Johan Berntsson and Fredrik Ramsberg. Coding by Johan Berntsson, Fredrik Ramsberg, Pablo Martinez and Tomas Öberg. Thanks to Stefan Vogt and Jason Compton for advice, testing and promotion. Thanks to David Kinder and Andrew Plotkin for helping out with compiler issues and sharing their deep knowledge of the compiler. Huge thanks to Graham Nelson for creating the Inform 6 compiler and library in the first place.
- 
+PunyInform defines both public and private routines. The private routines are prefixed with an underscore (for example, _ParsePattern) and should not be used by a game developer. The public routines do not have this prefix, and are for general use. Most of the public routines are same, or very similar, to corresponding routines in DM4, but PunyInform also offers a few extra routines not available in Inform. All public routines are listed below in this section.
+
+## Library Routines
+
+These library routines are supported by PunyInform, as described in DM4.
+
+| **Library Routine** | **Comment** |
+| --- | --- |
+| CommonAncestor | |
+| DrawStatusLine | Not available in version 3 games |
+| IndirectlyContains | |
+| InScope | |
+| LoopOverScope | |
+| NextWord | |
+| NextWordStopped | |
+| NumberWord | |
+| ObjectIsUntouchable | |
+| PlayerTo | |
+| ParseToken | |
+| PlaceInScope | |
+| PronounNotice | |
+| SetTime | |
+| ScopeWithin | |
+| TestScope | |
+| TryNumber | |
+| WordAddress | |
+| WordLength | |
+| YesOrNo | |
+
+## Library Entry Routines
+
+This library entry routines are supported by PunyInform, as described in the DM4.
+
+| **Entry Routine** | **Comment** |
+| --- | --- |
+| AfterLife | |
+| AfterPrompt | |
+| Amusing | |
+| BeforeParsing | |
+| DarkToDark | |
+| DeathMessage | |
+| GamePostRoutine | |
+| GamePreRoutine | |
+| InScope | The et_flag isn't supported. |
+| LookRoutine | |
+| NewRoom | |
+| ParseNumber | |
+| PrintTaskName | |
+| PrintVerb | |
+| TimePasses | |
+| UnknownVerb | |
+
+These library entry routines are not supported
+
+| **Entry Routine** | **Comment** |
+| --- | --- |
+| ChooseObjects | The parser internals differ too much |
+| ParserError | The parser internals differ too much |
+
+## Additional Public Routines
+
+| **Routine Name** | **Comment** |
+| --- | --- |
+| PrintOrRun | |
+| RunRoutines | |
+| CTheyreorThats | |
+| ItorThem | Print directive |
+| IsOrAre | Print directive |
+
+## PunyInform Public Routines
+
+| **Routine Name** | **Comment** |
+| --- | --- |
+| OnOff | Print directive |
+| ObjectIsInvisible | Similar to ObjectIsUntouchalbe (DM4) |
+| PrintMsg | |
+| RunTimeError | |
+
+# Appendix B: List of Properties
+
+These are the properties defined by the library:
+
+| **Property** | 
+| --- |
+| add_to_scope | 
+| after | 
+| article | 
+| before | 
+| cant_go | 
+| capacity | 
+| d_to | 
+| daemon | 
+| describe | 
+| description | 
+| door_dir | 
+| e_to | 
+| found_in | 
+| in_to | 
+| initial | 
+| inside_description | 
+| invent | 
+| life | 
+| n_to | 
+| name | 
+| ne_to | 
+| number | 
+| nw_to | 
+| orders | 
+| out_to | 
+| parse_name | 
+| plural | 
+| react_after | 
+| s_to | 
+| se_to | 
+| short_name_indef | 
+| short_name | 
+| sw_to | 
+| time_left | 
+| u_to | 
+| w_to | 
+| when_closed | 
+| when_open | 
+| with_key | 
+
+The properties grammar and list_together, which are supported by the Inform 6 library, are not supported by PunyInform.
+
+# Appendix C: List of Variables
+
+These variables are the same as in DM4.
+
+| **Variable** |
+| --- |
+| action | 
+| actor | 
+| articles | 
+| consult_from | 
+| consult_words | 
+| deadflag | 
+| herobj | 
+| himobj | 
+| inp1 | 
+| inp2 | 
+| itobj | 
+| keep_silent | 
+| location | 
+| lookmode | 
+| parsed_number | 
+| parser_action | 
+| scope_stage | 
+| score | 
+| second | 
+| special_number | 
+| verb_word | 
+| verb_wordnum | 
+| wn | 
+
+These variables are PunyInform only.
+
+| **Variable** |
+| --- | 
+| darkness | 
+
+These variables are used in the Inform standard library and are listed in DM4, but are not used in PunyInform.
+
+| **Variable** | 
+| --- | 
+| c_style | 
+| et_flag | 
+| inventory_stage | 
+| listing_together | 
+| lm_n | 
+| lm_o |
+| notify_mode | 
+| parser_one | 
+| parser_two | 
+| read_location | 
+| scope_reason | 
+| standard_interpreter | 
+| the_time | 
+| vague_object | 
+
+# Appendix D: List of Attributes
+
+These attributes are the same as in DM4.
+
+| **Attribute** | 
+| --- | 
+| absent | 
+| animate | 
+| clothing | 
+| concealed | 
+| container | 
+| door | 
+| edible | 
+| enterable | 
+| female | 
+| general | 
+| light | 
+| lockable | 
+| moved | 
+| neuter | 
+| on | 
+| open | 
+| openable | 
+| pluralname | 
+| proper | 
+| scenery | 
+| static | 
+| supporter | 
+| talkable | 
+| transparent | 
+| visited | 
+| workflag | 
+| worn | 
+
+These attributes are used in the Inform standard library and are listed in DM4, but are not used in PunyInform.
+
+| **Attribute** | **Comment** |
+| --- | --- |
+| male | not needed, assumed if not female or neuter |
+
+# Appendix E: List of Constants
+
+These constants are the same as in DM4.
+
+| **Constant Name** |
+| --- |
+| AMUSING_PROVIDED | 
+| GPR_FAIL | 
+| GPR_MULTIPLE | 
+| GPR_NUMBER | 
+| GPR_PREPOSITION | 
+| GPR_REPARSE | 
+| Headline | 
+| MAX_CARRIED | 
+| MAX_SCORE | 
+| MAX_TIMERS | 
+| NUMBER_TASKS | 
+| SACK_OBJECT | 
+| Story | 
+| TASKS_PROVIDED | 
+
+These attributes are used in the Inform standard library and are listed in DM4, but are not used in PunyInform. Most of them are parser specific for the standard lib, and the PunyInform parser works differently.
+
+| **Constant Name** |
+| --- | 
+| ANIMA_PE | 
+| ASKSCOPE_PE | 
+| CANTSEE_PE | 
+| DEATH_MENTION_UNDO | 
+| EACHTURN_REASON | 
+| ELEMENTARY_TT | 
+| EXCEPT_PE | 
+| ITGONE_PE | 
+| JUNKAFTER_PE | 
+| LOOPOVERSCOPE_REASON | 
+| MMULTI_PE | 
+| MULTI_PE | 
+| NO_PLACES | 
+| NOTHELD_PE | 
+| NOTHING_PE | 
+| NUMBER_PE | 
+| OBJECT_SCORE | 
+| PARSING_REASON | 
+| REACT_AFTER_REASON | 
+| REACT_BEFORE_REASON | 
+| ROOM_SCORE | 
+| SCENERY_PE | 
+| SCOPE_TT | 
+| STUCK_PE | 
+| TALKING_REASON | 
+| TESTSCOPE_REASON | 
+| TOOFEW_PE | 
+| TOOLIT_PE | 
+| UPTO_PE | 
+| USE_MODULES | 
+| VAGUE_PE | 
+| VERB_PE | 
+
+# Appendix F: Grammar
+
+Here are the standard verbs defined in the library.
+
+| **Verbs** | 
+| --- |
+| answer say shout speak | 
+| ask | 
+| attack break crack destroy | 
+| climb scale | 
+| close cover shut | 
+| cut chop prune slice | 
+| dig | 
+| drink sip swallow | 
+| drop discard throw | 
+| eat | 
+| enter cross | 
+| examine x | 
+| exit out outside | 
+| fill | 
+| get | 
+| give feed offer pay | 
+| go run walk | 
+| insert | 
+| inventory inv i | 
+| jump hop skip | 
+| leave | 
+| listen hear | 
+| lock | 
+| look l | 
+| open uncover unwrap | 
+| pick | 
+| pull drag | 
+| push clear move press shift | 
+| put | 
+| read | 
+| remove | 
+| rub clean dust polish scrub | 
+| search | 
+| shed disrobe doff | 
+| show display present | 
+| sit lie | 
+| smell sniff | 
+| stand | 
+| switch | 
+| take carry hold | 
+| tell | 
+| tie attach fasten fix | 
+| touch feel fondle grope | 
+| turn rotate screw twist unscrew | 
+| unlock | 
+| wait z | 
+| wear don | 
+
+This set of extended Verbs are not included by default, but can be added by defining OPTIONAL_EXTENDED_VERBSET.
+
+| **Verbs** | **Comment** |
+| --- | --- |
+| blow | OPTIONAL_EXTENDED_VERBSET |
+| bother curses darn drat | OPTIONAL_EXTENDED_VERBSET |
+| burn light | OPTIONAL_EXTENDED_VERBSET |
+| buy purchase |  OPTIONAL_EXTENDED_VERBSET |
+| consult | OPTIONAL_EXTENDED_VERBSET |
+| empty | OPTIONAL_EXTENDED_VERBSET |
+| in inside | OPTIONAL_EXTENDED_VERBSET |
+| kiss embrace hug | OPTIONAL_EXTENDED_VERBSET |
+| no | OPTIONAL_EXTENDED_VERBSET |
+| peel | OPTIONAL_EXTENDED_VERBSET |
+| pray | OPTIONAL_EXTENDED_VERBSET |
+| pry prise prize lever jemmy force | OPTIONAL_EXTENDED_VERBSET |
+| set adjust | OPTIONAL_EXTENDED_VERBSET |
+| shit damn fuck sod | OPTIONAL_EXTENDED_VERBSET |
+| sing |  OPTIONAL_EXTENDED_VERBSET |
+| sleep nap | OPTIONAL_EXTENDED_VERBSET |
+| sorry | OPTIONAL_EXTENDED_VERBSET |
+| squeeze squash | OPTIONAL_EXTENDED_VERBSET |
+| swim dive | OPTIONAL_EXTENDED_VERBSET |
+| swing | OPTIONAL_EXTENDED_VERBSET |
+| taste | OPTIONAL_EXTENDED_VERBSET |
+| think | OPTIONAL_EXTENDED_VERBSET |
+| transfer | OPTIONAL_EXTENDED_VERBSET |
+| wake awake awaken | OPTIONAL_EXTENDED_VERBSET |
+| wave | OPTIONAL_EXTENDED_VERBSET |
+| yes y | OPTIONAL_EXTENDED_VERBSET |
+
+This set of PunyInform debug verbs are not included by default, but can be added by defining OPTIONAL_DEBUG_VERBS
+
+| **Verbs** | **Comment** |
+| --- | --- |
+| pronouns nouns | OPTIONAL_DEBUG_VERBS |
+| random |  OPTIONAL_DEBUG_VERBS |
+| scope |  OPTIONAL_DEBUG_VERBS |
+
+These are the meta verbs defined in the library. Some are not supported by PunyInform.
+
+| **Verbs** | **Comment** |
+| --- | --- |
+| brief normal | |
+| fullscore full | |
+| noscript unscript | OPTIONAL_EXTENDED_VERBSET |
+| notify |  |
+| objects | OPTIONAL_EXTENDED_VERBSET |
+| places | OPTIONAL_EXTENDED_VERBSET |
+| quit q die | |
+| recording | OPTIONAL_EXTENDED_VERBSET |
+| replay | OPTIONAL_EXTENDED_VERBSET |
+| restart | |
+| restore | |
+| save | |
+| score | |
+| script transcript | OPTIONAL_EXTENDED_VERBSET |
+| superbrief short | |
+| verify | OPTIONAL_EXTENDED_VERBSET |
+| verbose long | |
+| version | |
+
+
+These debug verbs defined in the library are not supported by PunyInform.
+
+| **Verbs** | **Comment** |
+| --- | --- |
+| abstract | not in PunyInform |
+| actions | not in PunyInform |
+| changes | not in PunyInform |
+| gonear | not in PunyInform |
+| goto | not in PunyInform |
+| purloin | not in PunyInform |
+| routines messages | not in PunyInform |
+| showobj | not in PunyInform |
+| showverb | not in PunyInform |
+| timers daemons | not in PunyInform |
+| trace | not in PunyInform |
+| tree | not in PunyInform |
+
