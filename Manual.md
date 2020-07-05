@@ -612,7 +612,8 @@ These library entry routines are supported by PunyInform, as described in the DM
 | LookRoutine | |
 | NewRoom | |
 | ParseNumber | |
-| PrintTaskName | |
+| PrintRank | OPTIONAL_FULL_SCORE |
+| PrintTaskName | OPTIONAL_FULL_SCORE |
 | PrintVerb | |
 | TimePasses | |
 | UnknownVerb | |
