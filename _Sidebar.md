@@ -9,7 +9,6 @@ TABLE OF CONTENTS
   * [Time-based Games](Manual#time-based-games)
   * [Library Messages and Customization](Manual#library-messages-and-customization)
   * [Direction Handling](Manual#direction-handling)
-  * [Darkness](Manual#darkness)
   * [Look](Manual#look)
   * [Scoring](Manual#scoring)
   * [Box Statements and Menus](Manual#box-statements-and-menus)
