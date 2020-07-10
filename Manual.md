@@ -28,7 +28,6 @@ PunyInform was conceived and designed by Johan Berntsson and Fredrik Ramsberg. C
   * [Time-based Games](#time-based-games)
   * [Library Messages and Customization](#library-messages-and-customization)
   * [Direction Handling](#direction-handling)
-  * [Darkness](#darkness)
   * [Look](#look)
   * [Scoring](#scoring)
   * [Box Statements and Menus](#box-statements-and-menus)
@@ -246,12 +245,6 @@ fake_obj = DirPropToFakeObj(dir_prop);
 There is also an inverse of this function, called FakeObjToDirProp(), which may come in handy in some situations.
 
 Each fake direction object is just a constant. PunyInform recognizes these constants and sets selected_direction and selected_direction_index properly. As far as we can tell, the only use for the fake direction objects is in actions in code as outlined above.
-
-## Darkness
-
-PunyInform handles darkness a bit differently from how the standard library does it. Instead of putting the player in a special TheDark object when in darkness and keeping real_location updated, as described in DM4, PunyInform keeps a global variable "darkness" and updates the scope accordingly.
-
-A game using PunyInform can check `darkness` to see if there is light.
 
 ## Look
 
