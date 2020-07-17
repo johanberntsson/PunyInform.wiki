@@ -176,12 +176,12 @@ To replace a message with a static string, define a constant with the same name 
 Constant MSG_INSERT_NO_ROOM "It's kinda full already, I'm afraid.";
 ```
 
-To replace a message with a complex message, define a constant with the same name as the message identifier, give it a value in the range 1000-1300 and provide a LibraryMessages routine to handle it, i.e:
+To replace a message with a complex message, define a constant with the same name as the message identifier, give it a value in the range 1000-1299 and provide a LibraryMessages routine to handle it, i.e:
 
 ```
 Constant MSG_EXAMINE_NOTHING_SPECIAL 1000;
 
-[LibraryMessages p_msg p_arg_1;
+[LibraryMessages p_msg p_arg_1 p_arg_2;
 	switch(p_msg) {
 	MSG_EXAMINE_NOTHING_SPECIAL:
 		print_ret (The) noun, " looks perfectly normal in every way.";
@@ -190,7 +190,7 @@ Constant MSG_EXAMINE_NOTHING_SPECIAL 1000;
 ];
 ```
 
-The LibraryMessages routine takes two arguments - a message identifier (p_msg) and an optional argument which a few messages use (p_arg_1). Make sure the routine returns true after printing a message, and false if it didn't print anything. 
+The LibraryMessages routine takes three arguments - a message identifier (p_msg) and two optional arguments  (p_arg_1 and p_arg_2) which a few messages use. Make sure the routine returns true after printing a message, and false if it didn't print anything. 
 
 IMPORTANT: If you have defined a constant to replace a certain error message with a complex message, you _have to_ print a message and return true for this message. The reason is that the library will, if at all possible, drop the original message, so it won't be able to print it. 
 
