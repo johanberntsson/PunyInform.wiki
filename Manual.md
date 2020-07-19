@@ -758,6 +758,7 @@ These attributes are the same as in DM4.
 | general | 
 | light | 
 | lockable | 
+| locked | 
 | moved | 
 | neuter | 
 | on | 
