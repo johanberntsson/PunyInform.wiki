@@ -656,6 +656,7 @@ These are the properties defined by the library:
 | describe | 
 | description | 
 | door_dir | 
+| door_to | 
 | e_to | 
 | found_in | 
 | in_to | 
