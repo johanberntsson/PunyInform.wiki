@@ -657,6 +657,7 @@ These are the properties defined by the library:
 | description | 
 | door_dir | 
 | door_to | 
+| each_turn | 
 | e_to | 
 | found_in | 
 | in_to | 
@@ -673,14 +674,18 @@ These are the properties defined by the library:
 | out_to | 
 | parse_name | 
 | react_after | 
+| react_before | 
 | s_to | 
 | se_to | 
 | short_name | 
 | sw_to | 
 | time_left | 
+| time_out | 
 | u_to | 
 | w_to | 
 | when_closed | 
+| when_off | 
+| when_on | 
 | when_open | 
 | with_key | 
 
@@ -769,6 +774,7 @@ These attributes are the same as in DM4.
 | scenery | 
 | static | 
 | supporter | 
+| switchable | 
 | talkable | 
 | transparent | 
 | visited | 
