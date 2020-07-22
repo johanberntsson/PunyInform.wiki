@@ -3,6 +3,7 @@ TABLE OF CONTENTS
 * [Introduction](Manual#introduction)
 * [Comparison with the Inform Standard Library](Manual#comparison-with-the-inform-standard-library)
   * [Getting Started](Manual#getting-started)
+  * [Actions](Manual#actions)
   * [Articles](Manual#articles)
   * [Plural](Manual#plural)
   * [Daemons and Timers](Manual#daemons-and-timers)
