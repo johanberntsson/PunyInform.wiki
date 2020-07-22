@@ -105,6 +105,14 @@ Library customization, such as supplying a library extension point like `PrintTa
 
 After the includes you add game code and an `Initialise` routine, as in other Inform games.
 
+## Actions
+
+PunyInform has most of the actions that the standard library has, but they are divided into three groups. The basic group of actions is part of the core library. Then there is a group of actions which can be enabled by defining the constant OPTIONAL_EXTENDED_VERBSET and a finally there's a group of meta actions which can be enabled by defining OPTIONAL_EXTENDED_METAVERBS. 
+
+### The basic actions
+
+Normal actions: ##Answer, ##Ask
+
 ## Articles
 
 PunyInform, unlike the Inform standard library, will not figure out when an object should have the indefinite article "an". You need to specify it using the `article` property every time it should be "an". Example:
