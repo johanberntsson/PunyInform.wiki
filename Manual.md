@@ -400,6 +400,7 @@ If you want to compile a game to z3 format, this is what you need to keep in min
 - When using message passing (like "MyBox.AddWeight(5)" ), no more than one argument may be passed. (In regular Inform, message passing doesn't work at all in z3.)
 - Dynamic object creation and deletion can not be used.
 - If you need more than four names for an object in a z3 game, give it a parse_name routine.
+- The room name printed on the statusline is always the object name string. It can't be overridden with short_name in a class or in the same object. Read below for a possible workaround.
 
 When the player is inside an object, in a z5 game, the library will print the name of the object on the statusline, in definite form ("The box"). In a z3 game, the object name string will be printed as-is, typically like "box". This behavior in z3 games is part of the Z-machine specification so it's nothing that the game or the library can change. If you want a z3 game to print a different name for when the player is inside the object, you can set the object name string to the desired name, and override it with short_name for all other uses, like this:
 
