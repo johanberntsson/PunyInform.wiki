@@ -710,6 +710,7 @@ These variables are the same as in DM4.
 | keep_silent | 
 | location | 
 | lookmode | 
+| num_words | 
 | parsed_number | 
 | parser_action | 
 | scope_stage | 
