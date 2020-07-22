@@ -107,11 +107,27 @@ After the includes you add game code and an `Initialise` routine, as in other In
 
 ## Actions
 
-PunyInform has most of the actions that the standard library has, but they are divided into three groups. The basic group of actions is part of the core library. Then there is a group of actions which can be enabled by defining the constant OPTIONAL_EXTENDED_VERBSET and a finally there's a group of meta actions which can be enabled by defining OPTIONAL_EXTENDED_METAVERBS. 
+PunyInform has most of the actions that the standard library has, but they are divided into four sets. The basic set of actions is part of the core library. Then there is a set of normal actions which can be enabled by defining the constant OPTIONAL_EXTENDED_VERBSET and a set of meta actions which can be enabled by defining OPTIONAL_EXTENDED_METAVERBS. Finally, just as in the standard library, there is a set of debug verbs, which can be enabled by defining the symbol DEBUG.
 
 ### The basic actions
 
-Normal actions: ##Answer, ##Ask
+Normal actions: Answer, Ask, AskTo, AskFor, Attack, Close, Consult, Cut, Dig, Disrobe, Drink, Drop, Eat, Enter, Examine, Exit, Fill, GetOff, Give, Go, Inv, Insert, Jump, JumpOver, Listen, Lock, Look, Open, Pull, Push, PushDir, PutOn, Remove, Rub, Search, Show, Smell, SwitchOff, SwitchOn, Take, Tie, Tell, ThrowAt, Touch, Transfer, Turn, Unlock, Wait, Wear.
+
+Meta actions: Again, FullScore, LookModeNormal, LookModeLong, LookModeShort, NotifyOn, NotifyOff, Oops, OopsCorrection, Quit, Restart, Restore, Save, Score, Version.
+
+### OPTIONAL_EXTENDED_VERBSET actions
+
+Normal actions: Blow, Burn, Buy, Empty, EmptyT, GoIn, Kiss, Mild, No, Pray, Set, SetTo, Sing, Sleep, Sorry, Strong, Squeeze, Swim, Swing, Taste, Think, Wake, WakeOther, Wave, WaveHands, Yes.
+
+### OPTIONAL_EXTENDED_METAVERBS actions
+
+Meta actions: CommandsOn, CommandsOff, CommandsRead, Places, Objects, ScriptOn, ScriptOff, Verify.
+
+Note: Places and Objects can be disabled by defining the constant NO_PLACES.
+
+### DEBUG actions
+
+Meta actions: ActionsOn, ActionsOff, GoNear, Pronouns, Purloin, RandomSeed, RoutinesOn, RoutinesOff, Scope, TimersOn, TimersOff, Tree.
 
 ## Articles
 
