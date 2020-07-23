@@ -31,8 +31,8 @@ TABLE OF CONTENTS
   * [Additional Public Routines](Manual#additional-public-routines)
   * [PunyInform Public Routines](Manual#punyinform-public-routines)
 * [Appendix B: List of Properties](Manual#appendix-b-list-of-properties)
-* [Appendix C: List of Variables](Manual#appendix-c-list-of-variables)
-* [Appendix D: List of Attributes](Manual#appendix-d-list-of-attributes)
+* [Appendix C: List of Attributes](Manual#appendix-c-list-of-attributes)
+* [Appendix D: List of Variables](Manual#appendix-d-list-of-variables)
 * [Appendix E: List of Constants](Manual#appendix-e-list-of-constants)
 * [Appendix F: Grammar](Manual#appendix-f-grammar)
 
