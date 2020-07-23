@@ -50,8 +50,8 @@ PunyInform was conceived and designed by Johan Berntsson and Fredrik Ramsberg. C
   * [Additional Public Routines](#additional-public-routines)
   * [PunyInform Public Routines](#punyinform-public-routines)
 * [Appendix B: List of Properties](#appendix-b-list-of-properties)
-* [Appendix C: List of Variables](#appendix-c-list-of-variables)
-* [Appendix D: List of Attributes](#appendix-d-list-of-attributes)
+* [Appendix C: List of Attributes](#appendix-c-list-of-attributes)
+* [Appendix D: List of Variables](#appendix-d-list-of-variables)
 * [Appendix E: List of Constants](#appendix-e-list-of-constants)
 * [Appendix F: Grammar](#appendix-f-grammar)
 -->
@@ -418,7 +418,7 @@ A property can be used to store a 16-bit value, or an array of values. In z5, a 
 
 If a property is declared as additive, the values for an object are concatenated with the values of its class, if any, and put into an array.
 
-A property can either be common or individual. Common properties are a little faster to access and use a little less memory than individual properties. A z5 or z8 game can use a maximum of 62 common properties, while a z3 game can use a maximum of 30 common properties. PunyInform uses 27 common properties, so if you're building a z3 game, you can only add three common properties. If you specify OPTIONAL_FULL_DIRECTIONS, PunyInform uses 29 common properties. The value of a common property can always be read, but it can only be written if it has been included in the object declaration. If you don't include it, there is no memory allocated to store a value. If you read the value of such a property, you just get the default value (typically 0).
+A property can either be common or individual. Common properties are a little faster to access and use a little less memory than individual properties. A z5 or z8 game can use a maximum of 62 common properties, while a z3 game can use a maximum of 30 common properties. PunyInform uses 27 common properties, so if you're building a z3 game, you can only add three common properties. If you specify OPTIONAL_FULL_DIRECTIONS, PunyInform uses 28 common properties. The value of a common property can always be read, but it can only be written if it has been included in the object declaration. If you don't include it, there is no memory allocated to store a value. If you read the value of such a property, you just get the default value (typically 0).
 
 A common property is created by declaring it with
 
@@ -720,7 +720,49 @@ These are the properties defined by the library:
 
 The properties articles, grammar, list_together, plural and short_name_indef, which are supported by the Inform 6 library, are not supported by PunyInform.
 
-# Appendix C: List of Variables
+# Appendix C: List of Attributes
+
+These attributes are the same as in DM4.
+
+| **Attribute** | 
+| --- | 
+| absent | 
+| animate | 
+| clothing | 
+| concealed | 
+| container | 
+| door | 
+| edible | 
+| enterable | 
+| female | 
+| general | 
+| light | 
+| lockable | 
+| locked | 
+| moved | 
+| neuter | 
+| on | 
+| open | 
+| openable | 
+| pluralname | 
+| proper | 
+| scenery | 
+| static | 
+| supporter | 
+| switchable | 
+| talkable | 
+| transparent | 
+| visited | 
+| workflag | 
+| worn | 
+
+These attributes are used in the Inform standard library and are listed in DM4, but are not used in PunyInform.
+
+| **Attribute** | **Comment** |
+| --- | --- |
+| male | not needed, assumed if not female or neuter |
+
+# Appendix D: List of Variables
 
 These variables are the same as in DM4.
 
@@ -774,48 +816,6 @@ These variables are used in the Inform standard library and are listed in DM4, b
 | standard_interpreter | 
 | the_time | 
 | vague_object | 
-
-# Appendix D: List of Attributes
-
-These attributes are the same as in DM4.
-
-| **Attribute** | 
-| --- | 
-| absent | 
-| animate | 
-| clothing | 
-| concealed | 
-| container | 
-| door | 
-| edible | 
-| enterable | 
-| female | 
-| general | 
-| light | 
-| lockable | 
-| locked | 
-| moved | 
-| neuter | 
-| on | 
-| open | 
-| openable | 
-| pluralname | 
-| proper | 
-| scenery | 
-| static | 
-| supporter | 
-| switchable | 
-| talkable | 
-| transparent | 
-| visited | 
-| workflag | 
-| worn | 
-
-These attributes are used in the Inform standard library and are listed in DM4, but are not used in PunyInform.
-
-| **Attribute** | **Comment** |
-| --- | --- |
-| male | not needed, assumed if not female or neuter |
 
 # Appendix E: List of Constants
 
