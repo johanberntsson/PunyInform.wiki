@@ -284,7 +284,7 @@ When deciding how to show objects, these are the rules that apply in PunyInform:
 * If the object provides this property AND the object hasnt moved or the property is `when_off` or `when_closed`, then print a newline and run or print the string or routine held in the property. 
 * If, according to the above rules, nothing has yet been printed, include the object in the list of objects printed at the end.
 
-Note: Thanks to aliasing, PunyInform uses only 29 common properties, which is 20 less than the Inform 6 library. This is necessary to support compiling to z3. However, this also means the library can't tell if an object provides `initial`, `when_on` or `when_open` - these are in fact all aliases for the same property. For this reason, the printing rules described above must be a little restrictive. In fact, the Inform Designer's Manual, 4th ed. describes rules which are equally restrictive, since Inform 6 used aliasing as well when the DM4 was released, but newer versions of the Inform 6 library are actually smarter than the DM4 says and will look at which properties are provided and act accordingly. For PunyInform, whenever you have problems getting the results you want using `when_on`, `when_open` etc, write the logic you like in a `describe` routine instead. That way you can make it work exactly the way you want.
+Note: Thanks to aliasing, PunyInform uses only 28 common properties, which is 20 less than the Inform 6 library. This is necessary to support compiling to z3. However, this also means the library can't tell if an object provides `initial`, `when_on` or `when_open` - these are in fact all aliases for the same property. For this reason, the printing rules described above must be a little restrictive. In fact, the Inform Designer's Manual, 4th ed. describes rules which are equally restrictive, since Inform 6 used aliasing as well when the DM4 was released, but newer versions of the Inform 6 library are actually smarter than the DM4 says and will look at which properties are provided and act accordingly. For PunyInform, whenever you have problems getting the results you want using `when_on`, `when_open` etc, write the logic you like in a `describe` routine instead. That way you can make it work exactly the way you want.
 
 ## Scoring
 
@@ -367,7 +367,7 @@ The optional parts of PunyLib can be enabled with these constants:
 | OPTIONAL_ALLOW_ WRITTEN_NUMBERS | 300 bytes | to be able to parse "one", "two" etc as numbers. |
 | OPTIONAL_ EXTENDED_ METAVERBS | 940 bytes | add a set of less important, but nice to have, meta verbs to the grammar. |
 | OPTIONAL_ EXTENDED_ VERBSET | 2152 bytes | add a set of less important, but nice to have, verbs to the grammar. |
-| OPTIONAL_FULL_ DIRECTIONS | 112 bytes | Include directions NW, SW, NE and SE. Including them also makes the parsing process slightly slower in z3 mode, and uses two more common properties. |
+| OPTIONAL_FULL_ DIRECTIONS | 112 bytes | Include directions NW, SW, NE and SE. Including them also makes the parsing process slightly slower in z3 mode, and uses one more common property. |
 | OPTIONAL_FULL_ SCORE | 454 bytes | adds the fullscore verb, and support for tasks and the scored attribute as described in DM4. |
 | OPTIONAL_GUESS_ MISSING_NOUN | 290 bytes | add code to guess missing parts of an incomplete input, such as a door when typing only 'open', and accepting the input with a "(assuming the wooden door)" message. |
 | OPTIONAL_MANUAL_ SCOPE | 12 bytes | let the game code say when scope needs to be updated, for better performance. See [Manual Scope](#manual-scope) for instructions on how to use it. |
@@ -395,12 +395,15 @@ PunyInform can use a set of standard abbreviations to make strings more compact.
 
 If you want to compile a game to z3 format, this is what you need to keep in mind:
 
-- A game can use no more than 32 attributes and 30 common properties. PunyInform defines 28 attributes and 27 common properties (29 common properties if OPTIONAL_FULL_DIRECTIONS is defined, and 29 attributes if OPTIONAL_FULL_SCORE is defined).
+- A game can use no more than 30 common properties. PunyInform defines 27 common properties (28 if OPTIONAL_FULL_DIRECTIONS is defined).
+- A game can use no more than 32 attributes. PunyInform defines 28 attributes (29 if OPTIONAL_FULL_SCORE is defined).
 - Arrays in common properties can only hold four values. Arrays in individual properties however, can hold 32 values.
 - When using message passing (like "MyBox.AddWeight(5)" ), no more than one argument may be passed. (In regular Inform, message passing doesn't work at all in z3.)
 - Dynamic object creation and deletion can not be used.
-- If you need more than four names for an object in a z3 game, give it a parse_name routine.
+- If you need more than four names for an object in a z3 game, give it a parse_name routine. 
 - The room name printed on the statusline is always the object name string. It can't be overridden with short_name in a class or in the same object. Read below for a possible workaround.
+
+IMPORTANT: Currently, there is a bug in the compiler which corrupts objects which have common property arrays of length > 4 in z3 games.
 
 When the player is inside an object, in a z5 game, the library will print the name of the object on the statusline, in definite form ("The box"). In a z3 game, the object name string will be printed as-is, typically like "box". This behavior in z3 games is part of the Z-machine specification so it's nothing that the game or the library can change. If you want a z3 game to print a different name for when the player is inside the object, you can set the object name string to the desired name, and override it with short_name for all other uses, like this:
 
