@@ -222,7 +222,7 @@ IMPORTANT: If you have defined a constant to replace a certain error message wit
 
 The Compass and the twelve direction objects, as described in DM4, are not available in PunyInform. Instead, there is a single object called Directions and two global variables called `selected_direction` and `selected_direction_index`. This helps in keeping the object count down, considering that a z3 game can have no more than 255 objects. 
 
-Whenever the player has typed a direction, noun is `Directions` and `selected_direction` contains the property number for the direction the player typed. If the player didn't type a direction, `selected_direction` is 0. The name of the Direction object is always the currently selected direction, or "unknown direction" if no direction is selected. So, to implement a robot which will stop the player from going north or east, one might write a react_before routine like this:
+Whenever the player has typed a direction, noun is `Directions` and `selected_direction` contains the property number for the direction the player typed. If the player didn't type a direction, `selected_direction` is 0. The name of the Direction object is always the currently selected direction, or "direction" if no direction is selected. So, to implement a robot which will stop the player from going north or east, one might write a react_before routine like this:
 
 ```
 Object Robot "Floyd"
@@ -249,7 +249,7 @@ print direction_properties_array-->selected_direction_index;
 print (string) direction_name_array-->selected_direction_index;
 ```
 
-Each of these arrays is a table, so all of them have the number of directions as element 0. This is useful if you're writing a library extension and want to iterate over all directions in a safe manner.
+Each of these arrays is a table, so all of them have the number of directions as element 0. The number of directions is also held in the constant DIRECTION_COUNT. This is useful if you're writing a library extension and want to iterate over all directions in a safe manner. Please note that the directions are stored in element 1 .. DIRECTION_COUNT in these arrays.
 
 ### Fake direction objects.
 
