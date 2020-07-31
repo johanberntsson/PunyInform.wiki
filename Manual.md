@@ -218,6 +218,25 @@ The LibraryMessages routine takes three arguments - a message identifier (p_msg)
 
 IMPORTANT: If you have defined a constant to replace a certain error message with a complex message, you _have to_ print a message and return true for this message. The reason is that the library will, if at all possible, drop the original message, so it won't be able to print it. 
 
+## Printing the contents of an object
+
+The standard library provides the routine `WriteListFrom()`. PunyInform provides `PrintContents()` instead. While not quite as versatile as WriteListFrom, it's meant to be easy to use, easy to remember how to use, and powerful enough to cover the needs for most situations. This is how it works:
+
+```
+PrintContents(p_first_text, p_obj, p_check_workflag); ! Print what's in/on p_obj recursively.
+  p_first_text: A string containing a message to be printed before printing the first item in/on p_obj. Can 
+    also be 0 to not print a text, or a routine, which will then be called with p_obj as an argument.
+  p_obj: The container/supporter/person whose contents we want to list.
+  p_check_workflag: If true, only list objects which have the workflag set (this rule only applies on the
+    top level.
+  Return value: true if any items were printed, false if not.
+```
+
+Typical usage:
+```
+if(PrintContents("On the table you can see ", OakTable)) print ".";
+```
+
 ## Direction Handling
 
 The Compass and the twelve direction objects, as described in DM4, are not available in PunyInform. Instead, there is a single object called Directions and two global variables called `selected_direction` and `selected_direction_index`. This helps in keeping the object count down, considering that a z3 game can have no more than 255 objects. 
