@@ -223,13 +223,21 @@ IMPORTANT: If you have defined a constant to replace a certain error message wit
 The standard library provides the routine `WriteListFrom()`. PunyInform provides `PrintContents()` instead. While not quite as versatile as WriteListFrom, it's meant to be easy to use, easy to remember how to use, and powerful enough to cover the needs for most situations. This is how it works:
 
 ```
-PrintContents(p_first_text, p_obj, p_check_workflag); ! Print what's in/on p_obj recursively.
-  p_first_text: A string containing a message to be printed before printing the first item in/on p_obj. Can 
-    also be 0 to not print a text, or a routine, which will then be called with p_obj as an argument.
-  p_obj: The container/supporter/person whose contents we want to list.
-  p_check_workflag: If true, only list objects which have the workflag set (this rule only applies on the
-    top level.
-  Return value: true if any items were printed, false if not.
+PrintContents(p_first_text, p_obj, p_check_workflag); 
+Print what's in/on p_obj recursively.
+
+p_first_text:
+     A string containing a message to be printed before printing
+     the first item in/on p_obj. Can also be 0 to not print a
+     text, or a routine, which will then be called with p_obj as
+     an argument.
+p_obj: 
+     The container/supporter/person whose contents we want to list.
+p_check_workflag:
+     If true, only list objects which have the workflag set (this
+     rule only applies on the top level.
+Return value:
+     true if any items were printed, false if not.
 ```
 
 Typical usage:
