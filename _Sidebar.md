@@ -9,6 +9,7 @@ TABLE OF CONTENTS
   * [Daemons and Timers](Manual#daemons-and-timers)
   * [Time-based Games](Manual#time-based-games)
   * [Library Messages and Customization](Manual#library-messages-and-customization)
+  * [Printing the Contents of an Object](Manual#printing-the-contents-of-an-object)
   * [Direction Handling](Manual#direction-handling)
   * [Look](Manual#look)
   * [Scoring](Manual#scoring)
