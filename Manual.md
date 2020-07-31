@@ -218,7 +218,7 @@ The LibraryMessages routine takes three arguments - a message identifier (p_msg)
 
 IMPORTANT: If you have defined a constant to replace a certain error message with a complex message, you _have to_ print a message and return true for this message. The reason is that the library will, if at all possible, drop the original message, so it won't be able to print it. 
 
-## Printing the contents of an object
+## Printing the Contents of an Object
 
 The standard library provides the routine `WriteListFrom()`. PunyInform provides `PrintContents()` instead. While not quite as versatile as WriteListFrom, it's meant to be easy to use, easy to remember how to use, and powerful enough to cover the needs for most situations. This is how it works:
 
