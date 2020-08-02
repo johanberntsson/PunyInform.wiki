@@ -84,6 +84,8 @@ You can use the minimal.inf file, supplied with PunyInform, as a starting point 
 The general pattern of a PunyInform game is:
 
 ```
+    Constant INITIAL_LOCATION_VALUE = ...;
+
     ! define library globals here
 
     Include "globals.h";
@@ -95,11 +97,10 @@ The general pattern of a PunyInform game is:
     ! add normal game code here
 
     [Initialise;
-      location = ...
       "Welcome to the game!";
     ];
 ```
-The library variables `Story, Headline, MAX_SCORE, OBJECT_SCORE, ROOM_SCORE, NUMBER_TASKS, TASKS_PROVIDED, AMUSING_PROVIDED, MAX_CARRIED, and SACK_OBJECT` should be defined before including globals.h, if needed. These variables are documented in DM4.
+The library constants `Story, Headline, MAX_SCORE, OBJECT_SCORE, ROOM_SCORE, NUMBER_TASKS, TASKS_PROVIDED, AMUSING_PROVIDED, MAX_CARRIED, and SACK_OBJECT` should be defined before including globals.h, if needed. These variables are documented in DM4.
 
 Library customization, such as supplying a library extension point like `PrintTask`, goes between the globals.h and puny.h inclusions.
 
@@ -624,6 +625,7 @@ These library routines are supported by PunyInform, as described in DM4.
 
 | **Library Routine** | **Comment** |
 | --- | --- |
+| Banner | |
 | CommonAncestor | |
 | DrawStatusLine | Not available in version 3 games |
 | IndirectlyContains | |
@@ -692,6 +694,7 @@ These library entry routines are not supported
 | --- | --- |
 | OnOff | Print directive |
 | ObjectIsInvisible | Similar to ObjectIsUntouchalbe (DM4) |
+| PrintContents | |
 | PrintMsg | |
 | RunTimeError | |
 
@@ -804,6 +807,7 @@ These variables are the same as in DM4.
 | himobj | 
 | inp1 | 
 | inp2 | 
+| inventory_stage | 
 | itobj | 
 | keep_silent | 
 | location | 
@@ -811,6 +815,7 @@ These variables are the same as in DM4.
 | num_words | 
 | parsed_number | 
 | parser_action | 
+| real_location | 
 | scope_stage | 
 | score | 
 | second | 
@@ -831,14 +836,12 @@ These variables are used in the Inform standard library and are listed in DM4, b
 | --- | 
 | c_style | 
 | et_flag | 
-| inventory_stage | 
 | listing_together | 
 | lm_n | 
 | lm_o |
 | notify_mode | 
 | parser_one | 
 | parser_two | 
-| real_location | 
 | scope_reason | 
 | standard_interpreter | 
 | the_time | 
@@ -1012,26 +1015,26 @@ These debug verbs defined in the library are not supported by PunyInform.
 | showverb | not in PunyInform |
 | trace | not in PunyInform |
 
-These are the meta verbs. Some are only included when OPTIONAL_EXTENDED_VERBSET is defined.
+These are the meta verbs. Some are only included when OPTIONAL_EXTENDED_METAVERBS is defined.
 
 | **Verbs** | **Comment** |
 | --- | --- |
 | brief normal | |
 | fullscore full | |
-| noscript unscript | OPTIONAL_EXTENDED_VERBSET |
+| noscript unscript | OPTIONAL_EXTENDED_METAVERBS |
 | notify |  |
-| objects | OPTIONAL_EXTENDED_VERBSET |
-| places | OPTIONAL_EXTENDED_VERBSET |
+| objects | OPTIONAL_EXTENDED_METAVERBS |
+| places | OPTIONAL_EXTENDED_METAVERBS |
 | quit q die | |
-| recording | OPTIONAL_EXTENDED_VERBSET |
-| replay | OPTIONAL_EXTENDED_VERBSET |
+| recording | OPTIONAL_EXTENDED_METAVERBS |
+| replay | OPTIONAL_EXTENDED_METAVERBS |
 | restart | |
 | restore | |
 | save | |
 | score | |
-| script transcript | OPTIONAL_EXTENDED_VERBSET |
+| script transcript | OPTIONAL_EXTENDED_METAVERBS |
 | superbrief short | |
-| verify | OPTIONAL_EXTENDED_VERBSET |
+| verify | OPTIONAL_EXTENDED_METAVERBS |
 | verbose long | |
 | version | |
 
