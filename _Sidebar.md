@@ -28,7 +28,7 @@ TABLE OF CONTENTS
   * [menu](Manual#menu)
 * [Appendix A: List of Routines](Manual#appendix-a-list-of-routines)
   * [Library Routines](Manual#library-routines)
-  * [Library Entry Routines](Manual#library-entry-routines)
+  * [Entry Point Routines](Manual#entry-point-routines)
   * [Additional Public Routines](Manual#additional-public-routines)
   * [PunyInform Public Routines](Manual#punyinform-public-routines)
 * [Appendix B: List of Properties](Manual#appendix-b-list-of-properties)
