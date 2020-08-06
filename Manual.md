@@ -46,7 +46,7 @@ PunyInform was conceived and designed by Johan Berntsson and Fredrik Ramsberg. C
   * [menu](#menu)
 * [Appendix A: List of Routines](#appendix-a-list-of-routines)
   * [Library Routines](#library-routines)
-  * [Library Entry Routines](#library-entry-routines)
+  * [Entry Point Routines](#entry-point-routines)
   * [Additional Public Routines](#additional-public-routines)
   * [PunyInform Public Routines](#punyinform-public-routines)
 * [Appendix B: List of Properties](#appendix-b-list-of-properties)
@@ -647,11 +647,11 @@ These library routines are supported by PunyInform, as described in DM4.
 | WordLength | |
 | YesOrNo | |
 
-## Library Entry Routines
+## Entry Point Routines
 
-These library entry routines are supported by PunyInform, as described in the DM4.
+These entry point routines are supported by PunyInform, as described in the DM4.
 
-| **Entry Routine** | **Comment** |
+| **Entry Point Routine** | **Comment** |
 | --- | --- |
 | AfterLife | |
 | AfterPrompt | |
@@ -671,11 +671,12 @@ These library entry routines are supported by PunyInform, as described in the DM
 | TimePasses | |
 | UnknownVerb | |
 
-These library entry routines are not supported
+These entry point routines are not supported
 
-| **Entry Routine** | **Comment** |
+| **Entry Point Routine** | **Comment** |
 | --- | --- |
 | ChooseObjects | The parser internals differ too much |
+| ParseNoun | |
 | ParserError | The parser internals differ too much |
 
 ## Additional Public Routines
