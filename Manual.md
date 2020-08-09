@@ -10,7 +10,7 @@ usepackage{longtable}\setlength{\LTleft}{2em}
 
 _An Inform library for writing compact and fast text adventures._
 
-Version 1.4, 2 August 2020
+Version 1.5, 9 August 2020
 
 &nbsp;
 
@@ -750,6 +750,8 @@ These are the properties defined by the library:
 | with_key | 
 
 The properties articles, grammar, list_together, plural and short_name_indef, which are supported by the Inform 6 library, are not supported by PunyInform.
+
+The with_key property can also hold a routine. The routine should return false or the object id of the key that fits the lock. When this routine is called, `second` holds the object currently being considered as a key. This can be used to allow multiple keys fit a lock. 
 
 # Appendix C: List of Attributes
 
