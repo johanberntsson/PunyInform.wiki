@@ -215,9 +215,9 @@ Constant MSG_EXAMINE_NOTHING_SPECIAL 1000;
 ];
 ```
 
-The LibraryMessages routine takes three arguments - a message identifier (p_msg) and two optional arguments  (p_arg_1 and p_arg_2) which a few messages use. Make sure the routine returns true after printing a message, and false if it didn't print anything. 
+The LibraryMessages routine takes three arguments - a message identifier (p_msg) and two optional arguments  (p_arg_1 and p_arg_2) which a few messages use. The return value of this routine is unimportant. 
 
-IMPORTANT: If you have defined a constant to replace a certain error message with a complex message, you _have to_ print a message and return true for this message. The reason is that the library will, if at all possible, drop the original message, so it won't be able to print it. 
+IMPORTANT: If you have defined a constant to replace a certain error message with a complex message, you _have to_ print something for this message.
 
 ## Printing the Contents of an Object
 
