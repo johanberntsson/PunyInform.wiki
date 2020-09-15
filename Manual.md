@@ -86,9 +86,11 @@ The general pattern of a PunyInform game is:
 ```
     Constant INITIAL_LOCATION_VALUE = ...;
 
-    ! define library globals here
+    ! define library constants here
 
     Include "globals.h";
+
+    ! define your own global variables here
 
     ! add extension routines and other library customizations here
 
@@ -100,7 +102,7 @@ The general pattern of a PunyInform game is:
       "Welcome to the game!";
     ];
 ```
-The library constants `Story, Headline, MAX_SCORE, OBJECT_SCORE, ROOM_SCORE, NUMBER_TASKS, TASKS_PROVIDED, AMUSING_PROVIDED, MAX_CARRIED, and SACK_OBJECT` should be defined before including globals.h, if needed. These variables are documented in DM4.
+All library constants, including `Story, Headline, MAX_SCORE, OBJECT_SCORE, ROOM_SCORE, NUMBER_TASKS, TASKS_PROVIDED, AMUSING_PROVIDED, MAX_CARRIED` and `SACK_OBJECT` should be defined before including globals.h, if needed. The roles of these constants are documented in DM4.
 
 Library customization, such as supplying a library extension point like `PrintTask`, goes between the globals.h and puny.h inclusions.
 
