@@ -696,7 +696,7 @@ These entry point routines are not supported
 | **Routine Name** | **Comment** |
 | --- | --- |
 | OnOff | Print directive |
-| ObjectIsInvisible | Similar to ObjectIsUntouchalbe (DM4) |
+| ObjectIsInvisible | Similar to ObjectIsUntouchable (DM4) |
 | PrintContents | |
 | PrintMsg | |
 | RunTimeError | |
@@ -795,7 +795,7 @@ These attributes are used in the Inform standard library and are listed in DM4, 
 
 | **Attribute** | **Comment** |
 | --- | --- |
-| male | not needed, assumed if not female or neuter |
+| male | not needed, assumed if an object is animate and it is not female or neuter |
 
 # Appendix D: List of Variables
 
@@ -833,7 +833,6 @@ These variables are PunyInform only.
 
 | **Variable** |
 | --- | 
-| darkness | 
 
 These variables are used in the Inform standard library and are listed in DM4, but are not used in PunyInform.
 
@@ -875,7 +874,7 @@ These constants are the same as in DM4.
 | Story | 
 | TASKS_PROVIDED | 
 
-These attributes are used in the Inform standard library and are listed in DM4, but are not used in PunyInform. Most of them are parser specific for the standard lib, and the PunyInform parser works differently.
+These constants are used in the Inform standard library and are listed in DM4, but are not used in PunyInform. Most of them are parser specific for the standard lib, and the PunyInform parser works differently.
 
 | **Constant Name** |
 | --- | 
@@ -1020,7 +1019,7 @@ These debug verbs defined in the library are not supported by PunyInform.
 | showverb | not in PunyInform |
 | trace | not in PunyInform |
 
-These are the meta verbs. Some are only included when OPTIONAL_EXTENDED_METAVERBS is defined.
+These are the meta verbs. Some are only included when OPTIONAL_EXTENDED_METAVERBS is defined, and some are not defined if NO_PLACES is defined.
 
 | **Verbs** | **Comment** |
 | --- | --- |
@@ -1028,8 +1027,8 @@ These are the meta verbs. Some are only included when OPTIONAL_EXTENDED_METAVERB
 | fullscore full | |
 | noscript unscript | OPTIONAL_EXTENDED_METAVERBS |
 | notify |  |
-| objects | OPTIONAL_EXTENDED_METAVERBS |
-| places | OPTIONAL_EXTENDED_METAVERBS |
+| objects | OPTIONAL_EXTENDED_METAVERBS and not NO_PLACES |
+| places | OPTIONAL_EXTENDED_METAVERBS and not NO_PLACES |
 | quit q die | |
 | recording | OPTIONAL_EXTENDED_METAVERBS |
 | replay | OPTIONAL_EXTENDED_METAVERBS |
