@@ -385,14 +385,28 @@ The Inform standard veneer routine for printing informative messages for all sor
 
 ## Debugging
 
-By defining the constant DEBUG (or adding -D to the inform 6 compiler commandline), the game is compiled in debug mode. This means a number of meta verbs are available for inspecting the game world and examining which routines and actions are executed. These include:
+By defining the constant DEBUG (or adding -D to the inform 6 compiler commandline), the game is compiled in debug mode. This means a number of meta verbs are available for inspecting the game world and examining which routines and actions are executed. These are the debug verbs supplied:
 
 *TREE* : Show the object tree for the current location.
-
 *TREE [object]* : Show the object tree for this object.
 
 *GONEAR [object]* : Teleport to the location of the object.
 
+*SCOPE [actor]* : List the objects which are currently in scope for the actor. Actor defaults to player.
+
+*PRONOUNS* : List what he, she, it and them are currently referring to.
+
+*RANDOM [number]* : Seed the pseudo-random number generator, to make randomization predictable. Number defaults to 100.
+
+*PURLOIN [object]* : Teleport the object into your inventory, no matter where it is.
+
+*ROUTINES [on/off]* : Show which routines are being executed.
+
+*ACTIONS [on/off]* : Show which actions are being invoked.
+
+*TIMERS [on/off]* : Show which timers and daemons are being executed.
+
+Please note: Debug mode uses some convenient features of the Z-machine which are not supported on all of the old Z-code interpreters which Infocom made. Please do your debugging on modern interpreters like Frotz, Bocfel, Ozmoo etc. After all Debug mode is meant for debugging your Inform code, not for debugging Z-code interpreters. 
 
 ## Customizing the Library
 
