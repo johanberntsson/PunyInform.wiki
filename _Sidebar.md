@@ -19,6 +19,8 @@ TABLE OF CONTENTS
   * [Parser](Manual#parser)
 * [Programming Advice](Manual#programming-advice)
   * [Customizing the Library](Manual#customizing-the-library)
+  * [Error Messages](Manual#error-messages)
+  * [Debugging](Manual#debugging)
   * [Limitations for z3](Manual#limitations-for-z3)
   * [Properties](Manual#properties)
 * [Extensions](Manual#extensions)
