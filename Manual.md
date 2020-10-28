@@ -379,7 +379,20 @@ General parse routines are supported with the exception of GRP_REPARSE which isn
 
 # Programming Advice
 
+## Error messages
+
 The Inform standard veneer routine for printing informative messages for all sorts of runtime errors that can occur is replaced with a simpler routine in PunyInform, saving about 1.5 KB. However, the original routine is used if the constant RUNTIME_ERRORS is set to 2.
+
+## Debugging
+
+By defining the constant DEBUG (or adding -D to the inform 6 compiler commandline), the game is compiled in debug mode. This means a number of meta verbs are available for inspecting the game world and examining which routines and actions are executed. These include:
+
+*TREE* : Show the object tree for the current location.
+
+*TREE [object]* : Show the object tree for this object.
+
+*GONEAR [object]* : Teleport to the location of the object.
+
 
 ## Customizing the Library
 
