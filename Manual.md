@@ -300,6 +300,16 @@ There is also an inverse of this function, called FakeObjToDirProp(), which may 
 
 Each fake direction object is just a constant. PunyInform recognizes these constants and sets selected_direction and selected_direction_index properly. As far as we can tell, the only use for the fake direction objects is in actions in code as outlined above.
 
+### Disabling directions
+
+If you (perhaps temporarily) don't want the game to recognize any directions, you can set the global variable normal_directions_enabled to false.
+
+### Ship directions
+
+If you define the constant OPTIONAL_SHIP_DIRECTIONS, the parser will recognize 'fore' and 'f' as synonyms for north, 'aft' and 'a' as synonyms for south, 'port' and 'p' as synonyms for west, and 'starboard' and 'sb' as synonyms for east.
+
+If you (temporarily) don't want the game to recognize ship directions, you can set the global variable ship_directions_enabled to false.
+
 ## Look
 
 PunyInform, unlike the standard library, doesn't support using the `describe` property for room descriptions. The `description` property works, of course.
