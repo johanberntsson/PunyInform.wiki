@@ -322,6 +322,7 @@ When deciding how to show objects, these are the rules that apply in PunyInform:
   * Otherwise, it's `initial`.
 * If the object provides this property AND the object hasnt moved or the property is `when_off` or `when_closed`, then print a newline and run or print the string or routine held in the property. 
 * If, according to the above rules, nothing has yet been printed, include the object in the list of objects printed at the end.
+* If OPTIONAL_PRINT_SCENERY_CONTENTS has been defined, print what can be seen in/on containers and supporters which have the scenery or concelaed attribute.
 
 Note: Thanks to aliasing, PunyInform uses only 28 common properties, which is 20 less than the Inform 6 library. This is necessary to support compiling to z3. However, this also means the library can't tell if an object provides `initial`, `when_on` or `when_open` - these are in fact all aliases for the same property. For this reason, the printing rules described above must be a little restrictive. In fact, the Inform Designer's Manual, 4th ed. describes rules which are equally restrictive, since Inform 6 used aliasing as well when the DM4 was released, but newer versions of the Inform 6 library are actually smarter than the DM4 says and will look at which properties are provided and act accordingly. For PunyInform, whenever you have problems getting the results you want using `when_on`, `when_open` etc, write the logic you like in a `describe` routine instead. That way you can make it work exactly the way you want.
 
@@ -437,6 +438,7 @@ The optional parts of PunyLib can be enabled with these constants:
 | OPTIONAL_FULL_ SCORE | 454 bytes | adds the fullscore verb, and support for tasks and the scored attribute as described in DM4. |
 | OPTIONAL_GUESS_ MISSING_NOUN | 290 bytes | add code to guess missing parts of an incomplete input, such as a door when typing only 'open', and accepting the input with a "(assuming the wooden door)" message. |
 | OPTIONAL_MANUAL_ SCOPE | 12 bytes | let the game code say when scope needs to be updated, for better performance. See [Manual Scope](#manual-scope) for instructions on how to use it. |
+| OPTIONAL_PRINT_ SCENERY_CONTENTS | 80 bytes | Have Look show what is in/on containers and supporters which have the scenery or concealed attribute. |
 | OPTIONAL_SHIP_ DIRECTIONS | 116 bytes | Add fore, aft, port and starboard as directions. See [Ship Directions](#ship-directions) for instructions on how to use it. |
 
 ### Parameters
