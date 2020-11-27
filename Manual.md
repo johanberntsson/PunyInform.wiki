@@ -509,31 +509,6 @@ If(Dog provides description) …
 
 PunyInform keeps the library code size down by only providing the most fundamental functionality by default, but ships with several extensions which can easily be added to games.
 
-## flags
-
-Flags is a mechanism for keeping track of story progression. If you choose to use flags, four procedures with a total size of about 165 bytes are added to the story file. Also, an eight byte array is added to static memory, and one byte is added to dynamic memory for every eight flags. All in all this is a very memory-efficient way of keeping track of progress.
-
-If you want to use flags, after including globals.h, set the constant FLAG_COUNT to the number of flags you need, and then include ext_flags.h.
-
-You then specify a constant for each flag, like this:
-
-```
-    Constant F_FED_PARROT 0; ! Has the parrot been fed?
-    Constant F_TICKET_OK 1; ! Has Hildegard booked her plane tickets?
-    Constant F_SAVED_CAT 2; ! Has the player saved the cat in the tree?
-```
-
-You get the idea – you give each flag a symbolic name so it's somewhat obvious what it does. Note that the first flag is flag #0, not flag #1.
-
-Setting a flag on or off means calling the routine SetFlag(flag#) or ClearFlag(flag#)
-
-To indicate that the player has saved the cat, call SetFlag(F_SAVED_CAT), and to turn off that flag, call ClearFlag(F_SAVED_CAT).
-
-Testing a flag is accomplished by calling FlagIsSet or FlagIsClear. So if you have a piece of code that should only be run if the parrot has been fed, you would enclose it in an
-`if(FlagIsSet(F_FED_PARROT)) { ... };` statement.
-
-Naturally, you can test if a flag is clear by calling FlagIsClear instead.
-
 ## cheap_scenery
 
 This library extension provides a way to implement simple scenery objects which can only be examined, using just a single object for the entire game. This helps keep both the object count and the dynamic memory usage down. For z3 games, which can only hold a total of 255 objects, this is even more important. To use it, include ext_cheap_scenery.h after globals.h. Then add a property called cheap_scenery to the locations where you want to add cheap scenery objects. You can add up to ten cheap scenery objects to one location in this way. For each scenery object, specify, in this order, one adjective, one noun, and one description string or a routine to print one. Instead of an adjective, you may give a synonym to the noun. If no adjective or synonym is needed, use the value 1 in that position.
@@ -581,42 +556,30 @@ Object RiverBank "River Bank"
     has light;
 ```
 
-## quote_box
+## flags
 
-This is an extension to let games show a simple quote box.
-For z5+ games, the extension will try to center the quote box on the screen,
-by reading the screen width reported by the interpreter in the header.
+Flags is a mechanism for keeping track of story progression. If you choose to use flags, four procedures with a total size of about 165 bytes are added to the story file. Also, an eight byte array is added to static memory, and one byte is added to dynamic memory for every eight flags. All in all this is a very memory-efficient way of keeping track of progress.
 
-For z3, this information is not available. Instead, it can do it two ways:
-1. The game programmer tells the extension to assume the screen has a certain width and the extension uses this information to center the quote box.
-2. The game programmer tells the extension to just indent the quote box a fixed number of characters.
+If you want to use flags, after including globals.h, set the constant FLAG_COUNT to the number of flags you need, and then include ext_flags.h.
 
-To use (1), set the constant QUOTE_V3_SCREEN_WIDTH to the desired width, which 
-has to be > 6.
-
-To use (2), set the constant QUOTE_V3_SCREEN_WIDTH to the desired number of
-characters to indent by, which must be in the range 0-6.
-
-By default, method (2) will be used, with 2 characters of indentation.
-
-To display a quote box, create a word array holding the number of lines, the
-number of characters in the longest line, and then a string per line, and call
-QuoteBox with the array name as the argument.
+You then specify a constant for each flag, like this:
 
 ```
-Include "ext_quote_box.h";
-
-Array quote_1 --> 5 35
-"When I die, I want to go peacefully"
-"in my sleep like my grandfather."
-"Not screaming in terror, like the" 
-"passengers in his car."
-"               -- Jack Handey";
-!
-[AnyRoutine;
-  QuoteBox(quote_1);
-];
+    Constant F_FED_PARROT 0; ! Has the parrot been fed?
+    Constant F_TICKET_OK 1; ! Has Hildegard booked her plane tickets?
+    Constant F_SAVED_CAT 2; ! Has the player saved the cat in the tree?
 ```
+
+You get the idea – you give each flag a symbolic name so it's somewhat obvious what it does. Note that the first flag is flag #0, not flag #1.
+
+Setting a flag on or off means calling the routine SetFlag(flag#) or ClearFlag(flag#)
+
+To indicate that the player has saved the cat, call SetFlag(F_SAVED_CAT), and to turn off that flag, call ClearFlag(F_SAVED_CAT).
+
+Testing a flag is accomplished by calling FlagIsSet or FlagIsClear. So if you have a piece of code that should only be run if the parrot has been fed, you would enclose it in an
+`if(FlagIsSet(F_FED_PARROT)) { ... };` statement.
+
+Naturally, you can test if a flag is clear by calling FlagIsClear instead.
 
 ## menu
 
@@ -655,6 +618,71 @@ Note the layout, and especially the carriage returns.
 The second and third arguments are themselves routines. (Actually the first argument can also be a routine to print a string instead of the string itself, which might be useful for adaptive hints.) The `HelpMenu` routine is supposed to look at the variable `menu_item`. In the case when this is zero, it should return the number of entries in the menu (3 in the example). In any case it should set `item_name` to the title for the page of information for that item; and `item_width` to half its length in characters (this is used to centre titles on the screen). In the case of item 0, the title should be that for the whole menu.
 
 The second routine, `HelpInfo` above, should simply look at `menu_item` (1 to 3 above) and print the text for that selection. After this returns, normally the game prints "Press [Space] to return to menu" but if the value 2 is returned it doesn’t wait, and if the value 3 is returned it automatically quits the menu as if Q had been pressed. This is useful for juggling submenus about. Menu items can safely launch whole new menus, and it is easy to make a tree of these (which will be needed when it comes to providing hints across any size of game).
+
+## quote_box
+
+This is an extension to let games show a simple quote box.
+For z5+ games, the extension will try to center the quote box on the screen,
+by reading the screen width reported by the interpreter in the header.
+
+For z3, this information is not available. Instead, it can do it two ways:
+1. The game programmer tells the extension to assume the screen has a certain width and the extension uses this information to center the quote box.
+2. The game programmer tells the extension to just indent the quote box a fixed number of characters.
+
+To use (1), set the constant QUOTE_V3_SCREEN_WIDTH to the desired width, which 
+has to be > 6.
+
+To use (2), set the constant QUOTE_V3_SCREEN_WIDTH to the desired number of
+characters to indent by, which must be in the range 0-6.
+
+By default, method (2) will be used, with 2 characters of indentation.
+
+To display a quote box, create a word array holding the number of lines, the
+number of characters in the longest line, and then a string per line, and call
+QuoteBox with the array name as the argument.
+
+```
+Include "ext_quote_box.h";
+
+Array quote_1 --> 5 35
+"When I die, I want to go peacefully"
+"in my sleep like my grandfather."
+"Not screaming in terror, like the" 
+"passengers in his car."
+"               -- Jack Handey";
+!
+[AnyRoutine;
+  QuoteBox(quote_1);
+];
+```
+
+## waittime
+
+This extension gives players an extended Wait command, which can be used to wait a certain number of turns, minutes or hours, or to wait until a certain time of day is reached.
+
+In a game showing time on the statusline, the player can use commands such as:
+
+>wait for 5 minutes
+>wait 1 hour
+>wait until 1:20
+>wait till three o'clock
+>wait till quarter to five
+>wait till 5 am
+>wait 3 turns/moves
+
+A turn or a move may be the same as a minute, depending on the time scale (how many minutes the clock is advanced per turn, or how many moves it takes before the clock is advanced one minute). 
+
+Note: Using words for numbers requires OPTIONAL_ALLOW_WRITTEN_NUMBERS.
+
+While the player is waiting, the global variable waittime_waiting has the value true. A daemon or each_turn routine may show an event which could make the player want to abort the waiting and spring to action. If this happens, set waittime_waiting to false.
+
+If game time is suddenly changed, typically using a SetTime() call, it is a good idea to abort any ongoing waiting.
+
+This extension also includes the parse routine `parsetime` to parse times of day, like "1:20", "quarter to five", "3:10 pm" etc, which can also be used for other verbs which need this, like setting a watch or clock. The parsed time (in minutes after midnight) comes in `noun` or `second`.
+
+In a game showing score/turns on the statusline, the commands to wait for a certain number of turns, minutes or hours still work. A minute is considered the same as a turn. The command to wait until a certain time of day is not available, and neither is the parsetime routine.
+
+This extension must be included after including "puny.h". Before including it, you may define the constants MAX_WAIT_MINUES and MAX_WAIT_MOVES to say how long the player is allowed to wait for using a single command.
 
 # Appendix A: List of Routines
 
