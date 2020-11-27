@@ -85,6 +85,9 @@ The general pattern of a PunyInform game is:
 
 ```
     Constant INITIAL_LOCATION_VALUE = ...;
+    
+    ! Change "score" to "time" if you want time on the statusline
+    Constant STATUSLINE_SCORE; Statusline score;
 
     ! define library constants here
 
@@ -176,9 +179,11 @@ blue book: Taken.
 
 Property `daemon` is an alias for property `time_out`. This means you can't have a daemon and a timer on the same object. If you want both, put one of them in another object, possibly a dummy object whose only purpose is to hold the timer/daemon.
 
-## Time-based Games
+## Score/Turns vs Time in the statusline
 
-PunyInform supports time-based games as described in DM4. To show time in the status line, put `Statusline time;` in the beginning of the source, and add a call to `SetTime` in the `initialise` routine.
+To show score and turns in the status line, put `Constant STATUSLINE_SCORE; Statusline score;` in the beginning of the source
+
+PunyInform also supports time-based games as described in DM4. To show time in the status line, put `Constant STATUSLINE_TIME; Statusline time;` in the beginning of the source, and add a call to `SetTime` in the `initialise` routine.
 
 ```
 Statusline time;
