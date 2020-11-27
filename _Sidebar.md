@@ -7,7 +7,7 @@ TABLE OF CONTENTS
   * [Articles](Manual#articles)
   * [Plural](Manual#plural)
   * [Daemons and Timers](Manual#daemons-and-timers)
-  * [Score/Turns vs Time in the Statusline](Manual#score-turns-vs-time-in-the-statusline)
+  * [Score/Turns vs Time in the Statusline](Manual#scoreturns-vs-time-in-the-statusline)
   * [Library Messages and Customization](Manual#library-messages-and-customization)
   * [Printing the Contents of an Object](Manual#printing-the-contents-of-an-object)
   * [Direction Handling](Manual#direction-handling)
