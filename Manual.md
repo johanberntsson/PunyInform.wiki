@@ -522,7 +522,7 @@ Note: If you want to use this library extension in a Z-code version 3 game, you 
 
 If you want to use the same description for a scenery object in several locations, declare a constant to hold that string, and refer to the constant in each location.
 
-Before including this extension, you can also define a string or routine called SceneryReply. If you do, it will be used whenever the player does something to a scenery object other than examining it. If it is a string, it is printed. If it is a routine it is called. If the routine prints something, it should return true, otherwise false.
+Before including this extension, you can also define a string or routine called SceneryReply. If you do, it will be used whenever the player does something to a scenery object other than examining it. If it is a string, it is printed. If it is a routine it is called. If the routine prints something, it should return true, otherwise false. The routine is called with two parameters - the words which are listed in the cheap_scenery property as referring to the object that was matched. Note that this may not be exactly what the player typed, i.e. the player may have typed "examine water" but the words listen in the property are 'blue' 'water'. In this case, the first parameter will be 'blue' and the second 'water'.
 
 If constant DEBUG is defined, the extension will complain about programming mistakes it finds in the cheap_scenery data in rooms. Without DEBUG, it will keep silent.
 
@@ -531,8 +531,9 @@ Note: If you include this extension, you must either declare `cheap_scenery`as a
 Example usage:
 
 ```
-[SceneryReply;
+[SceneryReply word 1 word2;
 Push:
+    if(word1 == 'blue' && word2 == 'water') "If you mean you want to swim, just say so!";
     "Now how would you do that?";
 default:
     rfalse;
