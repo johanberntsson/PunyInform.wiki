@@ -443,6 +443,7 @@ The optional parts of PunyLib can be enabled with these constants:
 | OPTIONAL_FULL_ SCORE | 454 bytes | adds the fullscore verb, and support for tasks and the scored attribute as described in DM4. |
 | OPTIONAL_GUESS_ MISSING_NOUN | 290 bytes | add code to guess missing parts of an incomplete input, such as a door when typing only 'open', and accepting the input with a "(assuming the wooden door)" message. |
 | OPTIONAL_MANUAL_ SCOPE | 12 bytes | let the game code say when scope needs to be updated, for better performance. See [Manual Scope](#manual-scope) for instructions on how to use it. |
+| OPTIONAL_NO_ DARKNESS | -340 bytes | skip support for light and darkness - there is always light everywhere. Unlike the other optionals, this one makes the game smaller. |
 | OPTIONAL_PRINT_ SCENERY_CONTENTS | 80 bytes | Have Look show what is in/on containers and supporters which have the scenery or concealed attribute. |
 | OPTIONAL_SHIP_ DIRECTIONS | 116 bytes | Add fore, aft, port and starboard as directions. See [Ship Directions](#ship-directions) for instructions on how to use it. |
 
@@ -470,7 +471,7 @@ PunyInform can use a set of standard abbreviations to make strings more compact.
 If you want to compile a game to z3 format, this is what you need to keep in mind:
 
 - A game can use no more than 30 common properties. PunyInform defines 27 common properties (28 if OPTIONAL_FULL_DIRECTIONS is defined).
-- A game can use no more than 32 attributes. PunyInform defines 28 attributes (29 if OPTIONAL_FULL_SCORE is defined).
+- A game can use no more than 32 attributes. PunyInform defines 28 attributes (+1 if OPTIONAL_FULL_SCORE is defined, -1 if OPTIONAL_NO_DARKNESS is defined).
 - Arrays in common properties can only hold four values. Arrays in individual properties however, can hold 32 values.
 - When using message passing (like "MyBox.AddWeight(5)" ), no more than one argument may be passed. (In regular Inform, message passing doesn't work at all in z3.)
 - Dynamic object creation and deletion can not be used.
@@ -844,7 +845,7 @@ These attributes are the same as in DM4.
 | enterable | 
 | female | 
 | general | 
-| light | 
+| light* | 
 | lockable | 
 | locked | 
 | moved | 
@@ -863,6 +864,8 @@ These attributes are the same as in DM4.
 | visited | 
 | workflag | 
 | worn | 
+
+* = light is not defined if OPTIONAL_NO_DARKNESS is defined.
 
 These attributes are used in the Inform standard library and are listed in DM4, but are not used in PunyInform.
 
