@@ -443,7 +443,7 @@ The optional parts of PunyLib can be enabled with these constants:
 | OPTIONAL_FULL_ SCORE | 454 bytes | adds the fullscore verb, and support for tasks and the scored attribute as described in DM4. |
 | OPTIONAL_GUESS_ MISSING_NOUN | 290 bytes | add code to guess missing parts of an incomplete input, such as a door when typing only 'open', and accepting the input with a "(assuming the wooden door)" message. |
 | OPTIONAL_MANUAL_ SCOPE | 12 bytes | let the game code say when scope needs to be updated, for better performance. See [Manual Scope](#manual-scope) for instructions on how to use it. |
-| OPTIONAL_NO_ DARKNESS | -340 bytes | skip support for light and darkness - there is always light everywhere. Unlike the other optionals, this one makes the game smaller. |
+| OPTIONAL_NO_ DARKNESS | -360 bytes | skip support for light and darkness - there is always light everywhere. Unlike the other optionals, this one makes the game smaller. |
 | OPTIONAL_PRINT_ SCENERY_CONTENTS | 80 bytes | Have Look show what is in/on containers and supporters which have the scenery or concealed attribute. |
 | OPTIONAL_SHIP_ DIRECTIONS | 116 bytes | Add fore, aft, port and starboard as directions. See [Ship Directions](#ship-directions) for instructions on how to use it. |
 
