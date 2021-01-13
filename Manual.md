@@ -179,14 +179,18 @@ blue book: Taken.
 
 Property `daemon` is an alias for property `time_out`. This means you can't have a daemon and a timer on the same object. If you want both, put one of them in another object, possibly a dummy object whose only purpose is to hold the timer/daemon.
 
+If you need your daemons/timers to execute in a certain order, you can define the constant OPTIONAL_ORDERED_TIMERS and then set the property timer_order to any number for some or all objects with daemons/timers. A lower number means the daemon/timer will execute earlier. The default value is 100. Note that this number should not be changed while a daemon or timer is running.
+
 ## Score/Turns vs Time in the statusline
 
-To show score and turns in the status line, put `Constant STATUSLINE_SCORE; Statusline score;` in the beginning of the source
+Unless you start replacing routines (and avoid the z3 format) a PunyInform game always shows a statusline. You can select between two different types of statusline: 
 
-PunyInform also supports time-based games as described in DM4. To show time in the status line, put `Constant STATUSLINE_TIME; Statusline time;` in the beginning of the source, and add a call to `SetTime` in the `initialise` routine.
+* To show score and turns in the status line, put `Constant STATUSLINE_SCORE; Statusline score;` in the beginning of the source.
+
+* To show time in the status line, put `Constant STATUSLINE_TIME; Statusline time;` in the beginning of the source, and add a call to `SetTime` in the `initialise` routine (See example below).
 
 ```
-Statusline time;
+Constant STATUSLINE_TIME; Statusline time;
 Include "globals.h";
 Include "puny.h";
 [Initialise;
@@ -200,7 +204,9 @@ All system messages that can be replaced can be found in the file messages.h.
 
 PunyInform uses two form of library messages: static strings and complex messages. A typical static string is `"Taken."`. If a message has parts that vary, if the same message should be shared by several different message identifiers, or a newline should NOT be printed after the message, the message needs to be a complex message. A complex message has its own piece of code to print it.
 
-Each message is defined as either a static string or a complex message in messages.h. If you want to replace a message, you can choose to replace it with a static string or a complex message, regardless of its type in messages.h. You do this by defining constants and possibly a LibraryMessages routine before the inclusion of puny.h. 
+Each message is defined as either a static string or a complex message in messages.h. You replace a message by defining constants and possibly a LibraryMessages routine before the inclusion of puny.h. 
+
+*NOTE*: A static string message can be replaced by a static string or a complex message, but a complex message can only be replaced by a complex message.
 
 To replace a message with a static string, define a constant with the same name as the message identifier and give it a string value, i.e:
 
@@ -444,6 +450,7 @@ The optional parts of PunyLib can be enabled with these constants:
 | OPTIONAL_GUESS_ MISSING_NOUN | 290 bytes | add code to guess missing parts of an incomplete input, such as a door when typing only 'open', and accepting the input with a "(assuming the wooden door)" message. |
 | OPTIONAL_MANUAL_ SCOPE | 12 bytes | let the game code say when scope needs to be updated, for better performance. See [Manual Scope](#manual-scope) for instructions on how to use it. |
 | OPTIONAL_NO_ DARKNESS | -360 bytes | skip support for light and darkness - there is always light everywhere. Unlike the other optionals, this one makes the game smaller. |
+| OPTIONAL_ORDERED_ TIMERS | 104 bytes | lets you assign an order number (property timer_order, default = 100) to each timer or daemon, defining the order of execution - low numbers execute early. |
 | OPTIONAL_PRINT_ SCENERY_CONTENTS | 80 bytes | Have Look show what is in/on containers and supporters which have the scenery or concealed attribute. |
 | OPTIONAL_SHIP_ DIRECTIONS | 116 bytes | Add fore, aft, port and starboard as directions. See [Ship Directions](#ship-directions) for instructions on how to use it. |
 
