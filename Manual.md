@@ -202,7 +202,7 @@ Include "puny.h";
 
 All system messages that can be replaced can be found in the file messages.h.
 
-PunyInform uses two form of library messages: static strings and complex messages. A typical static string is `"Taken."`. If a message has parts that vary, if the same message should be shared by several different message identifiers, or a newline should NOT be printed after the message, the message needs to be a complex message. A complex message has its own piece of code to print it.
+PunyInform uses two forms of library messages: static strings and complex messages. A typical static string is `"Taken."`. If a message has parts that vary, if the same message should be shared by several different message identifiers, or a newline should NOT be printed after the message, the message needs to be a complex message. A complex message has its own piece of code to print it.
 
 Each message is defined as either a static string or a complex message in messages.h. You replace a message by defining constants and possibly a LibraryMessages routine before the inclusion of puny.h. 
 
@@ -512,7 +512,7 @@ To access a property, you write object._propertyname_, like this:
 Dog.description = "The dog looks sleepy.";
 ```
 
-To check if an object has a value for a property (to see if it can be written if it is a common property or to see if it can be read or written if it is an individual property, use _provides_:
+To check if an object has a value for a property (to see if it can be written if it is a common property or to see if it can be read or written if it is an individual property), use _provides_:
 
 ```
 If(Dog provides description) …
