@@ -1,4 +1,3 @@
-
 <!-- Creating PDF and DOCX with pandoc (Ubuntu/Debian)
 > sudo apt install texlive-latex-base pandoc texlive-fonts-recommended texlive-latex-extra
 > pandoc --from=markdown+multiline_tables -H custom.tex Manual.md -o manual.pdf
@@ -10,56 +9,11 @@ usepackage{longtable}\setlength{\LTleft}{2em}
 
 _An Inform library for writing compact and fast text adventures._
 
-Version 1.8, 27 November 2020
+Version 1.9, prerelease/draft
 
 &nbsp;
 
 PunyInform was conceived and designed by Johan Berntsson and Fredrik Ramsberg. Coding by Johan Berntsson, Fredrik Ramsberg, Pablo Martinez and Tomas Öberg. Includes code from the Inform 6 standard library, by Graham Nelson. Thanks to Stefan Vogt, Jason Compton, John Wilson, Hugo Labrande, Richard Fairweather, Adam Sommerfield, auraes and Hannesss for issue reporting, advice, testing, code contributions and promotion. Thanks to David Kinder and Andrew Plotkin for helping out with compiler issues and sharing their deep knowledge of the compiler. Huge thanks to Graham Nelson for creating the Inform 6 compiler and library in the first place.
-
-<!--
-# TABLE OF CONTENTS
-
-* [Introduction](#introduction)
-* [Comparison with the Inform Standard Library](#comparison-with-the-inform-standard-library)
-  * [Getting Started](#getting-started)
-  * [Articles](#articles)
-  * [Plural](#plural)
-  * [Daemons and Timers](#daemons-and-timers)
-  * [Time-based Games](#time-based-games)
-  * [Library Messages and Customization](#library-messages-and-customization)
-  * [Direction Handling](#direction-handling)
-  * [Look](#look)
-  * [Scoring](#scoring)
-  * [Box Statements and Menus](#box-statements-and-menus)
-  * [Scope](#scope)
-    * [Manual Scope](#manual-scope)
-  * [Parser](#parser)
-* [Programming Advice](#programming-advice)
-  * [Customizing the Library](#customizing-the-library)
-  * [Limitations for z3](#limitations-for-z3)
-  * [Properties](#properties)
-* [Credits](#credits)
-* [Extensions](#extensions)
-  * [flags](#flags)
-  * [cheap_scenery](#cheap_scenery)
-  * [quote_box](#quote_box)
-  * [menu](#menu)
-* [Appendix A: List of Routines](#appendix-a-list-of-routines)
-  * [Library Routines](#library-routines)
-  * [Entry Point Routines](#entry-point-routines)
-  * [Additional Public Routines](#additional-public-routines)
-  * [PunyInform Public Routines](#punyinform-public-routines)
-* [Appendix B: List of Properties](#appendix-b-list-of-properties)
-* [Appendix C: List of Attributes](#appendix-c-list-of-attributes)
-* [Appendix D: List of Variables](#appendix-d-list-of-variables)
-* [Appendix E: List of Constants](#appendix-e-list-of-constants)
-* [Appendix F: Grammar](#appendix-f-grammar)
--->
-<!--
-<details>
-<summary>Introduction</summary>
-</details>
--->
 
 # Introduction
 
