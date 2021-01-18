@@ -129,6 +129,47 @@ red book: Taken.
 blue book: Taken.
 ```
 
+## Doors
+
+PunyInform supports defining doors just the way it's described in DM4. In addition to this, PunyInform supports an more convenient way to define a door. To enable it, define the constant OPTIONAL_SIMPLE_DOORS. This means two new mechanims come into play:
+
+* If the door object has an array value for found_in, it can leave out the door_to property. Instead, the library will assume that if the player is in the first location in the found_in array the door leads to the second location in the array and vice versa. If there's a third and fourth entry in the array, the door is assumed to lead from the third location to the fourth location and vice versa. Placing a door in more than two locations may be useful if there are several doors that looks the same and which open and close at the same time. Of course, a single door can't represent two different doors in the same room.
+
+* If the door object has an array value for found_in, it can also have an array value for door_dir. The first entry in door_dir corresponds to the first entry in found_in etc. Use parenthesis around the values to avoid compiler warnings.
+
+In any single door object, you can use both of these mechanisms, either one of them, or none.
+
+Example of a regular door in PunyInform:
+
+```
+Object -> BlueDoor "blue door"
+	with
+		name 'blue' 'door',
+		door_to [;
+			if(self in Hallway) return Office;
+			return Hallway;
+		],
+		door_dir [;
+			if(self in Hallway) return n_to;
+			return s_to;
+		],
+		found_in Hallway Office,
+	has static door openable;
+```
+
+And this is how to define the same door using OPTIONAL_SIMPLE_DOORS:
+
+```
+Object -> BlueDoor "blue door"
+	with
+		name 'blue' 'door',
+		door_dir (n_to) (s_to),
+		found_in Hallway Office,
+	has static door openable;
+```
+
+Note: OPTIONAL_SIMPLE_DOORS adds 148 bytes to the library size, but it saves 22 bytes per door which uses both of the features. So if you use these features for at least seven doors, it actually saves space.
+
 ## Daemons and Timers
 
 Property `daemon` is an alias for property `time_out`. This means you can't have a daemon and a timer on the same object. If you want both, put one of them in another object, possibly a dummy object whose only purpose is to hold the timer/daemon.
@@ -417,6 +458,7 @@ The optional parts of PunyLib can be enabled with these constants:
 | OPTIONAL_NO_ DARKNESS | -360 bytes | skip support for light and darkness - there is always light everywhere. Unlike the other optionals, this one makes the game smaller. |
 | OPTIONAL_ORDERED_ TIMERS | 104 bytes | lets you assign an order number (property timer_order, default = 100) to each timer or daemon, defining the order of execution - low numbers execute early. |
 | OPTIONAL_PRINT_ SCENERY_CONTENTS | 80 bytes | Have Look show what is in/on containers and supporters which have the scenery or concealed attribute. |
+| OPTIONAL_SIMPLE_ DOORS | 148 bytes | Allow for a simpler way of defining doors. This also ends up saving space if you have more than six doors that use this mechanism. See [Doors](#doors) for instructions on how to use it. |
 | OPTIONAL_SHIP_ DIRECTIONS | 116 bytes | Add fore, aft, port and starboard as directions. See [Ship Directions](#ship-directions) for instructions on how to use it. |
 
 ### Parameters
@@ -450,7 +492,7 @@ If you want to compile a game to z3 format, this is what you need to keep in min
 - If you need more than four names for an object in a z3 game, give it a parse_name routine. 
 - The room name printed on the statusline is always the object name string. It can't be overridden with short_name in a class or in the same object. Read below for a possible workaround.
 
-IMPORTANT: Currently, there is a bug in the compiler which corrupts objects which have common property arrays of length > 4 in z3 games.
+IMPORTANT: In the Inform compiler, version 6.34, there is a bug in the which corrupts objects which have common property arrays of length > 4 in z3 games. This has been fixed in v6.35.
 
 When the player is inside an object, in a z5 game, the library will print the name of the object on the statusline, in definite form ("The box"). In a z3 game, the object name string will be printed as-is, typically like "box". This behavior in z3 games is part of the Z-machine specification so it's nothing that the game or the library can change. If you want a z3 game to print a different name for when the player is inside the object, you can set the object name string to the desired name, and override it with short_name for all other uses, like this:
 
