@@ -467,13 +467,14 @@ The parameters listed in the table below can be adjusted in a game by redefining
 
 | **Parameter** | **Default** | **Comment** |
 | --- | - | --- |
-| MAX_CARRIED | 32 | the max number of items the user can carry at once |
-| MAX_WHICH_OBJECTS | 10 | max number to include in a "which X do you mean?" parser question |
-| MAX_MULTIPLE_OBJECTS | 32 | max number of objects that match "all" in an input such as "get all" |
-| MAX_INPUT_CHARS | 78 | max number of characters in one line of input from the player |
-| MAX_INPUT_WORDS | 20 | max number of words in a parsed sentence |
-| MAX_FLOATING_OBJECTS | 32 | max number of floating objects |
-| MAX_SCOPE | 32 | max number of objects to consider when calculating the scope of the player |
+| MAX_CARRIED | 32 | Max. number of items the user can carry at once |
+| MAX_WHICH_OBJECTS | 10 | Max. number to include in a "which X do you mean?" parser question |
+| MAX_MULTIPLE_OBJECTS | 32 | Max. number of objects that match "all" in an input such as "get all" |
+| MAX_INPUT_CHARS | 78 | Max. number of characters in one line of input from the player |
+| MAX_INPUT_WORDS | 20 | Max. number of words in a parsed sentence |
+| MAX_FLOATING_OBJECTS | 32 | Max. number of floating objects |
+| MAX_TIMERS | 32 | Max. number of timers/daemons running at once |
+| MAX_SCOPE | 32 | Max. number of objects to consider when calculating the scope of the player |
 | RUNTIME_ERRORS | 1 or 2 | Runtime error reporting: 0 = minimum, 1 = report all errors using error codes, 2 = report all errors using error messages. Default is 2 in DEBUG mode, and 1 when not in DEBUG mode. |
 
 ### Abbreviations
