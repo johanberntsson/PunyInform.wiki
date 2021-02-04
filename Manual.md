@@ -129,6 +129,10 @@ red book: Taken.
 blue book: Taken.
 ```
 
+## Capacity
+
+The `capacity` property doesn't have a default value in PunyInform. To check the capacity of an object, call `ObjectCapacity(object)`. If the object has a value, it's returned (unless the value is a routine, in which case it is executed and the return value is returned). If the object doesn't have a value for capacity, the value `DEFAULT_CAPACITY` is returned. This value is 100, unless you have defined it to be something else.
+
 ## Doors
 
 PunyInform supports defining doors just the way it's described in DM4. In addition to this, PunyInform supports a more convenient way to define a door. To enable it, define the constant OPTIONAL_SIMPLE_DOORS. This means two new mechanims come into play:
@@ -330,7 +334,7 @@ When deciding how to show objects, these are the rules that apply in PunyInform:
 * If, according to the above rules, nothing has yet been printed, include the object in the list of objects printed at the end.
 * If OPTIONAL_PRINT_SCENERY_CONTENTS has been defined, print what can be seen in/on containers and supporters which have the scenery or concelaed attribute.
 
-Note: Thanks to aliasing, PunyInform uses only 28 common properties, which is 20 less than the Inform 6 library. This is necessary to support compiling to z3. However, this also means the library can't tell if an object provides `initial`, `when_on` or `when_open` - these are in fact all aliases for the same property. For this reason, the printing rules described above must be a little restrictive. In fact, the Inform Designer's Manual, 4th ed. describes rules which are equally restrictive, since Inform 6 used aliasing as well when the DM4 was released, but newer versions of the Inform 6 library are actually smarter than the DM4 says and will look at which properties are provided and act accordingly. For PunyInform, whenever you have problems getting the results you want using `when_on`, `when_open` etc, write the logic you like in a `describe` routine instead. That way you can make it work exactly the way you want.
+Note: Thanks to aliasing, PunyInform uses only 27 common properties, which is 21 less than the Inform 6 library. This is necessary to support compiling to z3. However, this also means the library can't tell if an object provides `initial`, `when_on` or `when_open` - these are in fact all aliases for the same property. For this reason, the printing rules described above must be a little restrictive. In fact, the Inform Designer's Manual, 4th ed. describes rules which are equally restrictive, since Inform 6 used aliasing as well when the DM4 was released, but newer versions of the Inform 6 library are actually smarter than the DM4 says and will look at which properties are provided and act accordingly. For PunyInform, whenever you have problems getting the results you want using `when_on`, `when_open` etc, write the logic you like in a `describe` routine instead. That way you can make it work exactly the way you want.
 
 ## Scoring
 
@@ -485,7 +489,7 @@ PunyInform can use a set of standard abbreviations to make strings more compact.
 
 If you want to compile a game to z3 format, this is what you need to keep in mind:
 
-- A game can use no more than 30 common properties. PunyInform defines 27 common properties (28 if OPTIONAL_FULL_DIRECTIONS is defined).
+- A game can use no more than 30 common properties. PunyInform defines 27 common properties.
 - A game can use no more than 32 attributes. PunyInform defines 28 attributes (+1 if OPTIONAL_FULL_SCORE is defined, -1 if OPTIONAL_NO_DARKNESS is defined).
 - Arrays in common properties can only hold four values. Arrays in individual properties however, can hold 32 values.
 - When using message passing (like "MyBox.AddWeight(5)" ), no more than one argument may be passed. (In regular Inform, message passing doesn't work at all in z3.)
@@ -508,7 +512,7 @@ A property can be used to store a 16-bit value, or an array of values. In z5, a 
 
 If a property is declared as additive, the values for an object are concatenated with the values of its class, if any, and put into an array.
 
-A property can either be common or individual. Common properties are a little faster to access and use a little less memory than individual properties. A z5 or z8 game can use a maximum of 62 common properties, while a z3 game can use a maximum of 30 common properties. PunyInform uses 27 common properties, so if you're building a z3 game, you can only add three common properties. If you specify OPTIONAL_FULL_DIRECTIONS, PunyInform uses 28 common properties. The value of a common property can always be read, but it can only be written if it has been included in the object declaration. If you don't include it, there is no memory allocated to store a value. If you read the value of such a property, you just get the default value (typically 0).
+A property can either be common or individual. Common properties are a little faster to access and use a little less memory than individual properties. A z5 or z8 game can use a maximum of 62 common properties, while a z3 game can use a maximum of 30 common properties. PunyInform uses 27 common properties, so if you're building a z3 game, you can only add three common properties. The value of a common property can always be read, but it can only be written if it has been included in the object declaration. If you don't include it, there is no memory allocated to store a value. If you read the value of such a property, you just get the default value (typically 0).
 
 A common property is created by declaring it with
 
@@ -843,6 +847,8 @@ These are the properties defined by the library:
 The properties articles, grammar, list_together, plural and short_name_indef, which are supported by the Inform 6 library, are not supported by PunyInform.
 
 The with_key property can also hold a routine. The routine should return false or the object id of the key that fits the lock. When this routine is called, `second` holds the object currently being considered as a key. This can be used to allow multiple keys fit a lock. 
+
+The `capacity` property doesn't have a default value in PunyInform. To check the capacity of an object, call `ObjectCapacity(object)`. If the object has a value, it's returned (unless the value is a routine, in which case it is executed and the return value is returned). If the object doesn't have a value for capacity, the value `DEFAULT_CAPACITY` is returned. This value is 100, unless you have defined it to be something else.
 
 # Appendix C: List of Attributes
 
