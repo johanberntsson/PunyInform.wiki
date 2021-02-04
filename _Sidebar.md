@@ -6,6 +6,7 @@ TABLE OF CONTENTS
   * [Actions](Manual#actions)
   * [Articles](Manual#articles)
   * [Plural](Manual#plural)
+  * [Capacity](Manual#capacity)
   * [Doors](Manual#doors)
   * [Daemons and Timers](Manual#daemons-and-timers)
   * [Score/Turns vs Time in the Statusline](Manual#scoreturns-vs-time-in-the-statusline)
