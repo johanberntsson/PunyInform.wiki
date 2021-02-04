@@ -455,7 +455,7 @@ The optional parts of PunyLib can be enabled with these constants:
 | OPTIONAL_ALLOW_ WRITTEN_NUMBERS | 300 bytes | to be able to parse "one", "two" etc as numbers. |
 | OPTIONAL_ EXTENDED_ METAVERBS | 940 bytes | add a set of less important, but nice to have, meta verbs to the grammar. |
 | OPTIONAL_ EXTENDED_ VERBSET | 2152 bytes | add a set of less important, but nice to have, verbs to the grammar. |
-| OPTIONAL_FULL_ DIRECTIONS | 112 bytes | Include directions NW, SW, NE and SE. Including them also makes the parsing process slightly slower in z3 mode, and uses one more common property. |
+| OPTIONAL_FULL_ DIRECTIONS | 112 bytes | Include directions NW, SW, NE and SE. Including them also makes the parsing process slightly slower in z3 mode. |
 | OPTIONAL_FULL_ SCORE | 454 bytes | adds the fullscore verb, and support for tasks and the scored attribute as described in DM4. |
 | OPTIONAL_GUESS_ MISSING_NOUN | 290 bytes | add code to guess missing parts of an incomplete input, such as a door when typing only 'open', and accepting the input with a "(assuming the wooden door)" message. |
 | OPTIONAL_MANUAL_ SCOPE | 12 bytes | let the game code say when scope needs to be updated, for better performance. See [Manual Scope](#manual-scope) for instructions on how to use it. |
