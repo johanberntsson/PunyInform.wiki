@@ -135,6 +135,8 @@ The `capacity` property doesn't have a default value in PunyInform. To check the
 
 ## Doors
 
+### Simple doors
+
 PunyInform supports defining doors just the way it's described in DM4. In addition to this, PunyInform supports a more convenient way to define a door. To enable it, define the constant OPTIONAL_SIMPLE_DOORS. This means two new mechanims come into play:
 
 * If the door object has an array value for found_in with exactly two locations, it can leave out the door_to property. Instead, the library will assume that if the player is in the first location in the found_in array the door leads to the second location in the array and vice versa.
@@ -173,6 +175,21 @@ Object -> BlueDoor "blue door"
 ```
 
 Note: OPTIONAL_SIMPLE_DOORS adds 86 bytes to the library size, but it saves 22 bytes per door which uses both of the features. So if you use these features for at least four doors, it saves space.
+
+### The with_key property
+
+Just as in the standard library, you can use the with_key property to say which key fits the lock for a lockable object. As an alternative to specifying an object as a value, PunyInform allows you to specify a routine. The routine should return false or the object id of the key that fits the lock. When this routine is called, `second` holds the object currently being considered as a key. This can be used to allow multiple keys fit a lock. Example:
+
+```
+Object RedDoor "red door"
+  with
+    name 'red' 'door',
+    with_key [;
+      if(second == RedKey or RubyKey or SmallKey) return second;
+    ],
+    ...
+  has static door lockable locked; 
+```
 
 ## Daemons and Timers
 
