@@ -67,7 +67,7 @@ After the includes you add game code and an `Initialise` routine, as in other In
 
 ## Actions
 
-PunyInform has most of the actions that the standard library has, but they are divided into four sets. The basic set of actions is part of the core library. Then there is a set of normal actions which can be enabled by defining the constant OPTIONAL_EXTENDED_VERBSET and a set of meta actions which can be enabled by defining OPTIONAL_EXTENDED_METAVERBS. Finally, just as in the standard library, there is a set of debug verbs, which can be enabled by defining the symbol DEBUG.
+PunyInform has most of the actions that the standard library has, but they are divided into four sets. The basic set of actions is part of the core library. Then there is a set of normal actions which can be enabled by defining the constant OPTIONAL_EXTENDED_VERBSET and a set of meta actions which can be enabled by defining OPTIONAL_EXTENDED_METAVERBS. OPTIONAL_PROVIDE_UNDO provides the undo verb.  Finally, just as in the standard library, there is a set of debug verbs, which can be enabled by defining the symbol DEBUG.
 
 ### The basic actions
 
@@ -88,6 +88,10 @@ Note: Places and Objects can be disabled by defining the constant NO_PLACES.
 ### DEBUG actions
 
 Meta actions: ActionsOn, ActionsOff, GoNear, Pronouns, Purloin, RandomSeed, RoutinesOn, RoutinesOff, Scope, TimersOn, TimersOff, Tree.
+
+### UNDO
+
+Adding OPTIONAL_PROVIDE_UNDO activates the 'undo' command, which can be used if your interpreter provides undo functionality.
 
 ## Articles
 
