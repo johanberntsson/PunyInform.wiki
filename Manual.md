@@ -359,7 +359,13 @@ Note: Thanks to aliasing, PunyInform uses only 27 common properties, which is 21
 
 ## Scoring
 
-Scoring works as in DM4, but it divided into basic scoring using the `score` and MAX_SCORE variables, and extended scoring which is enabled by defining the `OPTIONAL_FULL_SCORE` global in the game. When `OPTIONAL_FULL_SCORE` is defined, then full scoring is available, with the "full score" command, tasks as described in DM4, and the scored attribute for scoring objects and locations in the game using the `OBJECT_SCORE` and `ROOM_SCORE` constants.
+Scoring works as in DM4, but it divided into three parts:
+
+* Basic scoring using the `score` variable and the `MAX_SCORE` constant
+* Scoring using the `scored` attribute and the `OBJECT_SCORE` and `ROOM_SCORE` constants, enabled by `OPTIONAL_SCORED`
+* The fullscore verb, enabling the player to see a breakdown of the score, enabled by `OPTIONAL_FULL_SCORE`
+
+If `OPTIONAL_FULL_SCORE` is enabled, you can also choose to define `TASKS_PROVIDED` to enable support for tasks. Read DM4 for details on how to use this.
 
 ## Box Statements and Menus
 
@@ -477,12 +483,13 @@ The optional parts of PunyLib can be enabled with these constants:
 | OPTIONAL_ EXTENDED_ METAVERBS | 940 bytes | add a set of less important, but nice to have, meta verbs to the grammar. |
 | OPTIONAL_ EXTENDED_ VERBSET | 2152 bytes | add a set of less important, but nice to have, verbs to the grammar. |
 | OPTIONAL_FULL_ DIRECTIONS | 112 bytes | Include directions NW, SW, NE and SE. Including them also makes the parsing process slightly slower in z3 mode. |
-| OPTIONAL_FULL_ SCORE | 454 bytes | adds the fullscore verb, and support for tasks and the scored attribute as described in DM4. |
+| OPTIONAL_FULL_ SCORE | 258 bytes | adds the fullscore verb, and optional support for tasks as described in DM4. Size grows by another 78 bytes if `OPTIONAL_SCORED` is defined. |
 | OPTIONAL_GUESS_ MISSING_NOUN | 290 bytes | add code to guess missing parts of an incomplete input, such as a door when typing only 'open', and accepting the input with a "(assuming the wooden door)" message. |
 | OPTIONAL_MANUAL_ SCOPE | 12 bytes | let the game code say when scope needs to be updated, for better performance. See [Manual Scope](#manual-scope) for instructions on how to use it. |
 | OPTIONAL_NO_ DARKNESS | -360 bytes | skip support for light and darkness - there is always light everywhere. Unlike the other optionals, this one makes the game smaller. |
 | OPTIONAL_ORDERED_ TIMERS | 104 bytes | lets you assign an order number (property timer_order, default = 100) to each timer or daemon, defining the order of execution - low numbers execute early. |
 | OPTIONAL_PRINT_ SCENERY_CONTENTS | 80 bytes | Have Look show what is in/on containers and supporters which have the scenery or concealed attribute. |
+| OPTIONAL_SCORED | 28 bytes | adds the scored attribute as described in DM4. |
 | OPTIONAL_SIMPLE_ DOORS | 86 bytes | Allow for a simpler way of defining doors. This also ends up saving space if you have more than three doors that use this mechanism. See [Doors](#doors) for instructions on how to use it. |
 | OPTIONAL_SHIP_ DIRECTIONS | 116 bytes | Add fore, aft, port and starboard as directions. See [Ship Directions](#ship-directions) for instructions on how to use it. |
 
@@ -511,7 +518,7 @@ PunyInform can use a set of standard abbreviations to make strings more compact.
 If you want to compile a game to z3 format, this is what you need to keep in mind:
 
 - A game can use no more than 30 common properties. PunyInform defines 27 common properties.
-- A game can use no more than 32 attributes. PunyInform defines 28 attributes (+1 if OPTIONAL_FULL_SCORE is defined, -1 if OPTIONAL_NO_DARKNESS is defined).
+- A game can use no more than 32 attributes. PunyInform defines 28 attributes (+1 if `OPTIONAL_SCORED` is defined, -1 if `OPTIONAL_NO_DARKNESS` is defined).
 - Arrays in common properties can only hold four values. Arrays in individual properties however, can hold 32 values.
 - When using message passing (like "MyBox.AddWeight(5)" ), no more than one argument may be passed. (In regular Inform, message passing doesn't work at all in z3.)
 - Dynamic object creation and deletion can not be used.
@@ -782,7 +789,7 @@ These entry point routines are supported by PunyInform, as described in the DM4.
 | NewRoom | |
 | ParseNumber | |
 | PrintRank | OPTIONAL_FULL_SCORE |
-| PrintTaskName | OPTIONAL_FULL_SCORE |
+| PrintTaskName | OPTIONAL_FULL_SCORE + TASKS_PROVIDED |
 | PrintVerb | |
 | TimePasses | |
 | UnknownVerb | |
