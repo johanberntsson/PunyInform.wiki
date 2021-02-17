@@ -67,7 +67,7 @@ After the includes you add game code and an `Initialise` routine, as in other In
 
 ## Actions
 
-PunyInform has most of the actions that the standard library has, but they are divided into four sets. The basic set of actions is part of the core library. Then there is a set of normal actions which can be enabled by defining the constant OPTIONAL_EXTENDED_VERBSET and a set of meta actions which can be enabled by defining OPTIONAL_EXTENDED_METAVERBS. OPTIONAL_PROVIDE_UNDO provides the undo verb.  Finally, just as in the standard library, there is a set of debug verbs, which can be enabled by defining the symbol DEBUG.
+PunyInform has most of the actions that the standard library has, but they are divided into four sets. The basic set of actions is part of the core library. Then there is a set of normal actions which can be enabled by defining the constant OPTIONAL_EXTENDED_VERBSET and a set of meta actions which can be enabled by defining OPTIONAL_EXTENDED_METAVERBS. OPTIONAL_PROVIDE_UNDO provides the undo verb (z5 and z8 only).  Finally, just as in the standard library, there is a set of debug verbs, which can be enabled by defining the symbol DEBUG.
 
 ### The basic actions
 
@@ -91,7 +91,7 @@ Meta actions: ActionsOn, ActionsOff, GoNear, Pronouns, Purloin, RandomSeed, Rout
 
 ### UNDO
 
-Adding OPTIONAL_PROVIDE_UNDO activates the 'undo' command, which can be used if your interpreter provides undo functionality.
+Adding OPTIONAL_PROVIDE_UNDO activates the 'undo' command, which can be used on interpreter that support undo. Note that undo is not supported in z3 games.
 
 ## Articles
 
@@ -487,8 +487,9 @@ The optional parts of PunyLib can be enabled with these constants:
 | OPTIONAL_GUESS_ MISSING_NOUN | 290 bytes | add code to guess missing parts of an incomplete input, such as a door when typing only 'open', and accepting the input with a "(assuming the wooden door)" message. |
 | OPTIONAL_MANUAL_ SCOPE | 12 bytes | let the game code say when scope needs to be updated, for better performance. See [Manual Scope](#manual-scope) for instructions on how to use it. |
 | OPTIONAL_NO_ DARKNESS | -360 bytes | skip support for light and darkness - there is always light everywhere. Unlike the other optionals, this one makes the game smaller. |
-| OPTIONAL_ORDERED_ TIMERS | 104 bytes | lets you assign an order number (property timer_order, default = 100) to each timer or daemon, defining the order of execution - low numbers execute early. |
+| OPTIONAL_ORDERED_ TIMERS | 104 bytes | lets you assign an order number (property `timer_order`, default = 100) to each timer or daemon, defining the order of execution - low numbers execute early. |
 | OPTIONAL_PRINT_ SCENERY_CONTENTS | 80 bytes | Have Look show what is in/on containers and supporters which have the scenery or concealed attribute. |
+| OPTIONAL_PROVIDE_ UNDO | 212 bytes | Adds undo functionality (z5 and z8 only). |
 | OPTIONAL_SCORED | 28 bytes | adds the scored attribute as described in DM4. |
 | OPTIONAL_SIMPLE_ DOORS | 86 bytes | Allow for a simpler way of defining doors. This also ends up saving space if you have more than three doors that use this mechanism. See [Doors](#doors) for instructions on how to use it. |
 | OPTIONAL_SHIP_ DIRECTIONS | 116 bytes | Add fore, aft, port and starboard as directions. See [Ship Directions](#ship-directions) for instructions on how to use it. |
@@ -524,6 +525,7 @@ If you want to compile a game to z3 format, this is what you need to keep in min
 - Dynamic object creation and deletion can not be used.
 - If you need more than four names for an object in a z3 game, give it a parse_name routine. 
 - The room name printed on the statusline is always the object name string. It can't be overridden with short_name in a class or in the same object. Read below for a possible workaround.
+- It is not possible to support the 'undo' verb.
 
 IMPORTANT: In the Inform compiler, version 6.34, there is a bug in the which corrupts objects which have common property arrays of length > 4 in z3 games. This has been fixed in v6.35.
 
