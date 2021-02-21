@@ -61,7 +61,7 @@ The general pattern of a PunyInform game is:
 ```
 All library constants, including `Story, Headline, MAX_SCORE, OBJECT_SCORE, ROOM_SCORE, NUMBER_TASKS, TASKS_PROVIDED, AMUSING_PROVIDED, MAX_CARRIED` and `SACK_OBJECT` should be defined before including globals.h, if needed. The roles of these constants are documented in DM4.
 
-Library customization, such as supplying a library extension point like `PrintTask`, goes between the globals.h and puny.h inclusions.
+Library customization, such as supplying an entry point routine such as `PrintTask`, goes between the globals.h and puny.h inclusions.
 
 After the includes you add game code and an `Initialise` routine, as in other Inform games.
 
@@ -92,6 +92,16 @@ Meta actions: ActionsOn, ActionsOff, GoNear, Pronouns, Purloin, RandomSeed, Rout
 ### UNDO
 
 Adding OPTIONAL_PROVIDE_UNDO activates the 'undo' command, which can be used on interpreter that support undo. Note that undo is not supported in z3 games.
+
+## Animate objects
+
+If you want to allow the player to take certain animate objects, you can add an entry point routine called DisallowTakeAnimate and have it return false if noun is one of those objects. I.e:
+
+```
+[ DisallowTakeAnimate;
+    if (noun ofclass puppy) rfalse;
+];
+```
 
 ## Articles
 
@@ -775,6 +785,7 @@ These library routines are supported by PunyInform, as described in DM4.
 ## Entry Point Routines
 
 These entry point routines are supported by PunyInform, as described in the DM4.
+DebugParseNameObject
 
 | **Entry Point Routine** | **Comment** |
 | --- | --- |
@@ -804,7 +815,19 @@ These entry point routines are not supported
 | ParseNoun | |
 | ParserError | The parser internals differ too much |
 
+## PunyInform Entry Point Routines
+
+These entry point routines are supported by PunyInform, but not by the standard library.
+
+
+| **Entry Point Routine** | **Comment** |
+| --- | --- |
+| DebugParseNameObject | See [DebugParseNameObject](#debugparsenameobject) |
+| DisallowTakeAnimate | See [Animate Objects](#animate-objects)|
+
 ## Additional Public Routines
+
+These routines are supported by both the standard library and PunyInform, but are not documented in DM4.
 
 | **Routine Name** | **Comment** |
 | --- | --- |
@@ -816,9 +839,12 @@ These entry point routines are not supported
 
 ## PunyInform Public Routines
 
+These public routines are provided by PunyInform, but not by the standard library.
+
 | **Routine Name** | **Comment** |
 | --- | --- |
 | OnOff | Print directive |
+| ObjectCapacity | See [Capacity](#capacity) |
 | ObjectIsInvisible | Similar to ObjectIsUntouchable (DM4) |
 | PrintContents | |
 | PrintMsg | |
