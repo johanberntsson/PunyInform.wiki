@@ -99,7 +99,7 @@ If you want to allow the player to take certain animate objects, you can add an 
 
 ```
 [ DisallowTakeAnimate;
-    if (noun ofclass puppy) rfalse;
+    if (noun ofclass Puppy) rfalse;
 ];
 ```
 
