@@ -501,7 +501,7 @@ The optional parts of PunyLib can be enabled with these constants:
 | OPTIONAL_FULL_ DIRECTIONS | 112 bytes | Include directions NW, SW, NE and SE. Including them also makes the parsing process slightly slower in z3 mode. |
 | OPTIONAL_FULL_ SCORE | 258 bytes | adds the fullscore verb, and optional support for tasks as described in DM4. Size grows by another 78 bytes if `OPTIONAL_SCORED` is defined. |
 | OPTIONAL_GUESS_ MISSING_NOUN | 290 bytes | add code to guess missing parts of an incomplete input, such as a door when typing only 'open', and accepting the input with a "(assuming the wooden door)" message. |
-| OPTIONAL_MANUAL_ REACTIVE | -12 bytes | leave it to the author to set the `reactive` attribute, for faster game start. See [The reactive attribute](#the-reactive-attribute) for instructions on how to use it. |
+| OPTIONAL_MANUAL_ REACTIVE | -34 bytes | leave it to the author to set the `reactive` attribute, for faster game start. See [The reactive attribute](#the-reactive-attribute) for instructions on how to use it. |
 | OPTIONAL_MANUAL_ SCOPE | 12 bytes | let the game code say when scope needs to be updated, for better performance. See [Manual Scope](#manual-scope) for instructions on how to use it. |
 | OPTIONAL_NO_ DARKNESS | -360 bytes | skip support for light and darkness - there is always light everywhere. Unlike the other optionals, this one makes the game smaller. |
 | OPTIONAL_ORDERED_ TIMERS | 104 bytes | lets you assign an order number (property `timer_order`, default = 100) to each timer or daemon, defining the order of execution - low numbers execute early. |
@@ -536,7 +536,7 @@ PunyInform can use a set of standard abbreviations to make strings more compact.
 If you want to compile a game to z3 format, this is what you need to keep in mind:
 
 - A game can use no more than 30 common properties. PunyInform defines 27 common properties.
-- A game can use no more than 32 attributes. PunyInform defines 28 attributes (+1 if `OPTIONAL_SCORED` is defined, -1 if `OPTIONAL_NO_DARKNESS` is defined).
+- A game can use no more than 32 attributes. PunyInform defines 29 attributes (+1 if `OPTIONAL_SCORED` is defined, -1 if `OPTIONAL_NO_DARKNESS` is defined).
 - Arrays in common properties can only hold four values. Arrays in individual properties however, can hold 32 values.
 - When using message passing (like "MyBox.AddWeight(5)" ), no more than one argument may be passed. (In regular Inform, message passing doesn't work at all in z3.)
 - Dynamic object creation and deletion can not be used.
@@ -956,6 +956,12 @@ These attributes are used in the Inform standard library and are listed in DM4, 
 | **Attribute** | **Comment** |
 | --- | --- |
 | male | not needed, assumed if an object is animate and it is not female or neuter |
+
+These attributes are used in PunyInform but not in the Inform standard library.
+
+| **Attribute** | **Comment** |
+| --- | --- |
+| reactive | See [The reactive attribute](#the-reactive-attribute) for instructions |
 
 # Appendix D: List of Variables
 
