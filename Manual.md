@@ -211,6 +211,12 @@ Property `daemon` is an alias for property `time_out`. This means you can't have
 
 If you need your daemons/timers to execute in a certain order, you can define the constant OPTIONAL_ORDERED_TIMERS and then set the property timer_order to any number for some or all objects with daemons/timers. A lower number means the daemon/timer will execute earlier. The default value is 100. Note that this number should not be changed while a daemon or timer is running.
 
+## The reactive attribute
+
+Every turn, PunyInform must check if any of the objects in scope provide `react_before`, `react_after` or `each_turn`. This is a rather time consuming process, which makes the game noticably slower when many objects are in scope. To help, PunyInform has an attribute `reactive` which all objects providing any of these three properties must have. Normally, PunyInform figures out which objects should have this attribute when the game starts. If you want the game startup to be quicker and/or you want to save some bytes, you can choose to do this manually instead. To do this, define the constant `OPTIONAL_MANUAL_REACTIVE`, compile the game in debug mode and type "DEBUG REACTIVE", and you will get a list of all objects that should have the attribute. Add it to each of these objects in the code. If all objects of a certain class should have the attribute, you can of course add the attribute to the class instead. You may also want to give the attribute to the player object in the Initialise routine, since it has these properties (albeit set to 0) to allow games to customize the player object fully.
+
+Note: If you define `OPTIONAL_MANUAL_REACTIVE` and you have an object which has a `react_before` routine but doesn't have the `reactive` attribute, its `react_before` routine will never be run. Same thing with `react_after` and `each_turn`.
+
 ## Score/Turns vs Time in the statusline
 
 Unless you start replacing routines (and avoid the z3 format) a PunyInform game always shows a statusline. You can select between two different types of statusline: 
@@ -495,6 +501,7 @@ The optional parts of PunyLib can be enabled with these constants:
 | OPTIONAL_FULL_ DIRECTIONS | 112 bytes | Include directions NW, SW, NE and SE. Including them also makes the parsing process slightly slower in z3 mode. |
 | OPTIONAL_FULL_ SCORE | 258 bytes | adds the fullscore verb, and optional support for tasks as described in DM4. Size grows by another 78 bytes if `OPTIONAL_SCORED` is defined. |
 | OPTIONAL_GUESS_ MISSING_NOUN | 290 bytes | add code to guess missing parts of an incomplete input, such as a door when typing only 'open', and accepting the input with a "(assuming the wooden door)" message. |
+| OPTIONAL_MANUAL_ REACTIVE | -12 bytes | leave it to the author to set the `reactive` attribute, for faster game start. See [The reactive attribute](#the-reactive-attribute) for instructions on how to use it. |
 | OPTIONAL_MANUAL_ SCOPE | 12 bytes | let the game code say when scope needs to be updated, for better performance. See [Manual Scope](#manual-scope) for instructions on how to use it. |
 | OPTIONAL_NO_ DARKNESS | -360 bytes | skip support for light and darkness - there is always light everywhere. Unlike the other optionals, this one makes the game smaller. |
 | OPTIONAL_ORDERED_ TIMERS | 104 bytes | lets you assign an order number (property `timer_order`, default = 100) to each timer or daemon, defining the order of execution - low numbers execute early. |
