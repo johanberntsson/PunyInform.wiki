@@ -496,24 +496,39 @@ These customizations are described in detail in the following sections.
 
 The optional parts of PunyLib can be enabled with these constants:
 
-| **Option** | **Size** | **Comment** |
-| --- | -- | ---- |
-| DEBUG | 1814 bytes | enable some debugging verbs for game development. These include 'scope', 'random', 'pronouns', 'tree', 'purloin', 'gonear', 'routines', 'actions' and 'timers'/'daemons'. |
-| OPTIONAL_ALLOW_ WRITTEN_NUMBERS | 300 bytes | to be able to parse "one", "two" etc as numbers. |
-| OPTIONAL_ EXTENDED_ METAVERBS | 940 bytes | add a set of less important, but nice to have, meta verbs to the grammar. |
-| OPTIONAL_ EXTENDED_ VERBSET | 2152 bytes | add a set of less important, but nice to have, verbs to the grammar. |
-| OPTIONAL_FULL_ DIRECTIONS | 112 bytes | Include directions NW, SW, NE and SE. Including them also makes the parsing process slightly slower in z3 mode. |
-| OPTIONAL_FULL_ SCORE | 258 bytes | adds the fullscore verb, and optional support for tasks as described in DM4. Size grows by another 78 bytes if `OPTIONAL_SCORED` is defined. |
-| OPTIONAL_GUESS_ MISSING_NOUN | 290 bytes | add code to guess missing parts of an incomplete input, such as a door when typing only 'open', and accepting the input with a "(assuming the wooden door)" message. |
-| OPTIONAL_MANUAL_ REACTIVE | -34 bytes | leave it to the author to set the `reactive` attribute, for faster game start. See [The reactive attribute](#the-reactive-attribute) for instructions on how to use it. |
-| OPTIONAL_MANUAL_ SCOPE | 12 bytes | let the game code say when scope needs to be updated, for better performance. See [Manual Scope](#manual-scope) for instructions on how to use it. |
-| OPTIONAL_NO_ DARKNESS | -360 bytes | skip support for light and darkness - there is always light everywhere. Unlike the other optionals, this one makes the game smaller. |
-| OPTIONAL_ORDERED_ TIMERS | 104 bytes | lets you assign an order number (property `timer_order`, default = 100) to each timer or daemon, defining the order of execution - low numbers execute early. |
-| OPTIONAL_PRINT_ SCENERY_CONTENTS | 80 bytes | Have Look show what is in/on containers and supporters which have the scenery or concealed attribute. |
-| OPTIONAL_PROVIDE_ UNDO | 212 bytes | Adds undo functionality (z5 and z8 only). |
-| OPTIONAL_SCORED | 28 bytes | adds the scored attribute as described in DM4. |
-| OPTIONAL_SIMPLE_ DOORS | 86 bytes | Allow for a simpler way of defining doors. This also ends up saving space if you have more than three doors that use this mechanism. See [Doors](#doors) for instructions on how to use it. |
-| OPTIONAL_SHIP_ DIRECTIONS | 116 bytes | Add fore, aft, port and starboard as directions. See [Ship Directions](#ship-directions) for instructions on how to use it. |
+| **Option** | **Bytes** | **Comment** |
+| ---|-|---- |
+| DEBUG | 1814 | enable some debugging verbs for game development. These include 'scope', 'random', 'pronouns', 'tree', 'purloin', 'gonear', 'routines', 'actions' and 'timers'/'daemons'. |
+| | | |
+| OPTIONAL_ALLOW_ WRITTEN_NUMBERS | 300 | to be able to parse "one", "two" etc as numbers. |
+| | | |
+| OPTIONAL_ EXTENDED_ METAVERBS | 940 | add a set of less important, but nice to have, meta verbs to the grammar. |
+| | | |
+| OPTIONAL_ EXTENDED_ VERBSET | 2152 | add a set of less important, but nice to have, verbs to the grammar. |
+| | | |
+| OPTIONAL_FULL_ DIRECTIONS | 112 | Include directions NW, SW, NE and SE. Including them also makes the parsing process slightly slower in z3 mode. |
+| | | |
+| OPTIONAL_FULL_ SCORE | 258 | adds the fullscore verb, and optional support for tasks as described in DM4. Size grows by another 78 if `OPTIONAL_SCORED` is defined. |
+| | | |
+| OPTIONAL_GUESS_ MISSING_NOUN | 290 | add code to guess missing parts of an incomplete input, such as a door when typing only 'open', and accepting the input with a "(assuming the wooden door)" message. |
+| | | |
+| OPTIONAL_MANUAL_ REACTIVE | -34 | leave it to the author to set the `reactive` attribute, for faster game start. See [The reactive attribute](#the-reactive-attribute) for instructions on how to use it. |
+| | | |
+| OPTIONAL_MANUAL_ SCOPE | 12 | let the game code say when scope needs to be updated, for better performance. See [Manual Scope](#manual-scope) for instructions on how to use it. |
+| | | |
+| OPTIONAL_NO_ DARKNESS | -360 | skip support for light and darkness - there is always light everywhere. Unlike the other optionals, this one makes the game smaller. |
+| | | |
+| OPTIONAL_ORDERED_ TIMERS | 104 | lets you assign an order number (property `timer_order`, default = 100) to each timer or daemon, defining the order of execution - low numbers execute early. |
+| | | |
+| OPTIONAL_PRINT_ SCENERY_CONTENTS | 80 | Have Look show what is in/on containers and supporters which have the scenery or concealed attribute. |
+| | | |
+| OPTIONAL_PROVIDE_ UNDO | 212 | Adds undo functionality (z5 and z8 only). |
+| | | |
+| OPTIONAL_SCORED | 28 | adds the scored attribute as described in DM4. |
+| | | |
+| OPTIONAL_SIMPLE_ DOORS | 86 | Allow for a simpler way of defining doors. This also ends up saving space if you have more than three doors that use this mechanism. See [Doors](#doors) for instructions on how to use it. |
+| | | |
+| OPTIONAL_SHIP_ DIRECTIONS | 116 | Add fore, aft, port and starboard as directions. See [Ship Directions](#ship-directions) for instructions on how to use it. |
 
 ### Parameters
 
