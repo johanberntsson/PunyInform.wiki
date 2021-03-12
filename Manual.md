@@ -377,6 +377,10 @@ When deciding how to show objects, these are the rules that apply in PunyInform:
 
 Note: Thanks to aliasing, PunyInform uses only 27 common properties, which is 21 less than the Inform 6 library. This is necessary to support compiling to z3. However, this also means the library can't tell if an object provides `initial`, `when_on` or `when_open` - these are in fact all aliases for the same property. For this reason, the printing rules described above must be a little restrictive. In fact, the Inform Designer's Manual, 4th ed. describes rules which are equally restrictive, since Inform 6 used aliasing as well when the DM4 was released, but newer versions of the Inform 6 library are actually smarter than the DM4 says and will look at which properties are provided and act accordingly. For PunyInform, whenever you have problems getting the results you want using `when_on`, `when_open` etc, write the logic you like in a `describe` routine instead. That way you can make it work exactly the way you want.
 
+## Examine
+
+When examining a switchable object, if object.description is a string or a routine which returns anything but false, the PunyInform will skip the message showing the state, like "The machine is currently turned off." (The standard library skips the message only if object.description is a routine which returns 2 or higher).
+
 ## Scoring
 
 Scoring works as in DM4, but it divided into three parts:
