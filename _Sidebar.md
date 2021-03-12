@@ -16,7 +16,6 @@ TABLE OF CONTENTS
   * [Printing the Contents of an Object](Manual#printing-the-contents-of-an-object)
   * [Direction Handling](Manual#direction-handling)
   * [Look](Manual#look)
-  * [Examine](Manual#examine)
   * [Scoring](Manual#scoring)
   * [Box Statements and Menus](Manual#box-statements-and-menus)
   * [Scope](Manual#scope)
