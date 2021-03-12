@@ -379,7 +379,7 @@ Note: Thanks to aliasing, PunyInform uses only 27 common properties, which is 21
 
 ## Examine
 
-When examining a switchable object, if object.description is a string or a routine which returns anything but false, the PunyInform will skip the message showing the state, like "The machine is currently turned off." (The standard library skips the message only if object.description is a routine which returns 2 or higher).
+When examining a switchable object, if object.description is a string or a routine which returns anything but false, PunyInform will skip the message showing the state, like "The machine is currently turned off." (The standard library skips the message only if object.description is a routine which returns 2 or higher).
 
 ## Scoring
 
