@@ -238,6 +238,10 @@ Include "puny.h";
 ];
 ```
 
+## Turns
+
+The global variable `turns` has the value -1 until the first turn starts. This allows user-supplied code being invoked during initialization and the first room description to act differently based on this.
+
 ## Library Messages and Customization
 
 All system messages that can be replaced can be found in the file messages.h.
@@ -373,7 +377,7 @@ When deciding how to show objects, these are the rules that apply in PunyInform:
   * Otherwise, it's `initial`.
 * If the object provides this property AND the object hasnt moved or the property is `when_off` or `when_closed`, then print a newline and run or print the string or routine held in the property. 
 * If, according to the above rules, nothing has yet been printed, include the object in the list of objects printed at the end.
-* If OPTIONAL_PRINT_SCENERY_CONTENTS has been defined, print what can be seen in/on containers and supporters which have the scenery or concelaed attribute.
+* If OPTIONAL_PRINT_SCENERY_CONTENTS has been defined, print what can be seen in/on containers and supporters which have the scenery attribute.
 
 Note: Thanks to aliasing, PunyInform uses only 27 common properties, which is 21 less than the Inform 6 library. This is necessary to support compiling to z3. However, this also means the library can't tell if an object provides `initial`, `when_on` or `when_open` - these are in fact all aliases for the same property. For this reason, the printing rules described above must be a little restrictive. In fact, the Inform Designer's Manual, 4th ed. describes rules which are equally restrictive, since Inform 6 used aliasing as well when the DM4 was released, but newer versions of the Inform 6 library are actually smarter than the DM4 says and will look at which properties are provided and act accordingly. For PunyInform, whenever you have problems getting the results you want using `when_on`, `when_open` etc, write the logic you like in a `describe` routine instead. That way you can make it work exactly the way you want.
 
@@ -520,7 +524,7 @@ The optional parts of PunyLib can be enabled with these constants:
 | | | |
 | OPTIONAL_ORDERED_ TIMERS | 104 | lets you assign an order number (property `timer_order`, default = 100) to each timer or daemon, defining the order of execution - low numbers execute early. |
 | | | |
-| OPTIONAL_PRINT_ SCENERY_CONTENTS | 80 | Have Look show what is in/on containers and supporters which have the scenery or concealed attribute. |
+| OPTIONAL_PRINT_ SCENERY_CONTENTS | 80 | Have Look show what is in/on containers and supporters which have the scenery attribute. |
 | | | |
 | OPTIONAL_PROVIDE_ UNDO | 212 | Adds undo functionality (z5 and z8 only). |
 | | | |
