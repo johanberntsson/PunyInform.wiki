@@ -506,7 +506,7 @@ The optional parts of PunyLib can be enabled with these constants:
 
 | **Option** | **Bytes** | **Comment** |
 | ---|-|---- |
-| DEBUG | 1814 | enable some debugging verbs for game development. These include 'scope', 'random', 'pronouns', 'tree', 'purloin', 'gonear', 'routines', 'actions' and 'timers'/'daemons'. |
+| DEBUG | 4068 | enable some debugging verbs for game development. These include 'scope', 'random', 'pronouns', 'tree', 'purloin', 'gonear', 'routines', 'actions' and 'timers'/'daemons'. |
 | | | |
 | NO_SCORE | -310 | don't include any code for keeping track of score. The value of the constant is shown as the score on the statusline in z3. |
 | | | |
