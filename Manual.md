@@ -393,6 +393,8 @@ If the game has added points in code, like `score = score + 10;`, The "full scor
 
 If `OPTIONAL_FULL_SCORE` is enabled, you can also choose to define `TASKS_PROVIDED` to enable support for tasks. Read DM4 for details on how to use this.
 
+If constant `NO_SCORE` is defined, no scoring mechanism is included. If it's a z3 game and the statusline is of type "score", a score is displayed on the statusline. The interpreter is responsible for showing the statusline in z3, and it can't be made not to show a value for score, unless it is set to show the time on the statusline. If the constant `NO_SCORE` is defined, the value of this constant (default is 0) is shown as the score on the statusline.
+
 ## Box Statements and Menus
 
 The box statement is not available in version 3 games, and the usual menu extensions will not work either since version 3 games lack cursor control commands. Instead PunyInform provides an extension that approximates this functionality. See the Extensions section for more detail.
@@ -506,6 +508,8 @@ The optional parts of PunyLib can be enabled with these constants:
 | ---|-|---- |
 | DEBUG | 1814 | enable some debugging verbs for game development. These include 'scope', 'random', 'pronouns', 'tree', 'purloin', 'gonear', 'routines', 'actions' and 'timers'/'daemons'. |
 | | | |
+| NO_SCORE | -310 | don't include any code for keeping track of score. The value of the constant is shown as the score on the statusline in z3. |
+| | | |
 | OPTIONAL_ALLOW_ WRITTEN_NUMBERS | 300 | to be able to parse "one", "two" etc as numbers. |
 | | | |
 | OPTIONAL_ EXTENDED_ METAVERBS | 940 | add a set of less important, but nice to have, meta verbs to the grammar. |
@@ -564,10 +568,12 @@ If you want to compile a game to z3 format, this is what you need to keep in min
 - A game can use no more than 32 attributes. PunyInform defines 29 attributes (+1 if `OPTIONAL_SCORED` is defined, -1 if `OPTIONAL_NO_DARKNESS` is defined).
 - Arrays in common properties can only hold four values. Arrays in individual properties however, can hold 32 values.
 - When using message passing (like "MyBox.AddWeight(5)" ), no more than one argument may be passed. (In regular Inform, message passing doesn't work at all in z3.)
+- Routine calls can have no more than three arguments.
 - Dynamic object creation and deletion can not be used.
 - If you need more than four names for an object in a z3 game, give it a parse_name routine. 
 - The room name printed on the statusline is always the object name string. It can't be overridden with short_name in a class or in the same object. Read below for a possible workaround.
 - It is not possible to support the 'undo' verb.
+- The interpreter is responsible for displaying the statusline, and it will show a score even if you define NO_SCORE.
 
 IMPORTANT: In the Inform compiler, version 6.34, there is a bug in the which corrupts objects which have common property arrays of length > 4 in z3 games. This has been fixed in v6.35.
 
