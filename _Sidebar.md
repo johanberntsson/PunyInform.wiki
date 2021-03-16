@@ -12,6 +12,7 @@ TABLE OF CONTENTS
   * [Daemons and Timers](Manual#daemons-and-timers)
   * [The reactive attribute](Manual#the-reactive-attribute)
   * [Score/Turns vs Time in the Statusline](Manual#scoreturns-vs-time-in-the-statusline)
+  * [Turns](Manual#turns)
   * [Library Messages and Customization](Manual#library-messages-and-customization)
   * [Printing the Contents of an Object](Manual#printing-the-contents-of-an-object)
   * [Direction Handling](Manual#direction-handling)
