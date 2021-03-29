@@ -378,7 +378,9 @@ If you (temporarily) don't want the game to recognize ship directions, you can s
 
 ## Look
 
-PunyInform, unlike the standard library, doesn't support using the `describe` property for room descriptions. The `description` property works, of course.
+When performing a Look action, PunyInform, just like the standard library, prints the room name, a newline and then the description of the room, held in the `description` property.
+
+The standard library has a deprecated feature, allowing you to write the text describing the location in the `describe` property of the location object rather than the standard `description` property. This is not supported by PunyInform.
 
 When deciding how to show objects, these are the rules that apply in PunyInform:
 
