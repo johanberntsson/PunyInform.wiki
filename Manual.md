@@ -534,7 +534,7 @@ The optional parts of PunyLib can be enabled with these constants:
 | | | |
 | OPTIONAL_GUESS_ MISSING_NOUN | 290 | add code to guess missing parts of an incomplete input, such as a door when typing only 'open', and accepting the input with a "(assuming the wooden door)" message. |
 | | | |
-| OPTIONAL_MANUAL_ REACTIVE | -34 | leave it to the author to set the `reactive` attribute, for faster game start. See [The reactive attribute](#the-reactive-attribute) for instructions on how to use it. |
+| OPTIONAL_MANUAL_ REACTIVE | -44 | leave it to the author to set the `reactive` attribute, for faster game start. See [The reactive attribute](#the-reactive-attribute) for instructions on how to use it. |
 | | | |
 | OPTIONAL_MANUAL_ SCOPE | 12 | let the game code say when scope needs to be updated, for better performance. See [Manual Scope](#manual-scope) for instructions on how to use it. |
 | | | |
