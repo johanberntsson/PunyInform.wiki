@@ -213,6 +213,8 @@ If you need your daemons/timers to execute in a certain order, you can define th
 
 ## The reactive attribute
 
+NOTE: This section deals with an optimization you may want to perform before releasing a game. You can safely skip it while learning PunyInform and return to it when you're close to releasing a game, or not at all.
+
 Every turn, PunyInform needs to check if any of the objects in scope provide any of these properties:
 
 * react_before
