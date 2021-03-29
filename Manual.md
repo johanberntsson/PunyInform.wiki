@@ -213,13 +213,23 @@ If you need your daemons/timers to execute in a certain order, you can define th
 
 ## The reactive attribute
 
-Every turn, PunyInform must check if any of the objects in scope provide `react_before`, `react_after` or `each_turn`. This is a rather time consuming process, which makes the game noticably slower when many objects are in scope. To alleviate this problem, PunyInform has an attribute `reactive` which all objects providing any of these three properties must have. Normally, PunyInform figures out which objects need to have this attribute when the game starts. If you want the game startup to be quicker and/or you want to save some bytes, you can choose to do this manually instead. To do this, define the constant `OPTIONAL_MANUAL_REACTIVE`, compile the game in debug mode and type "DEBUG REACTIVE", and you will get a list of all objects that should have the attribute. Add it to each of these objects in the code. If all objects of a certain class should have the attribute, you can of course add the attribute to the class instead.
+Every turn, PunyInform needs to check if any of the objects in scope provide any of these properties:
 
-Note: `react_before` is an alias of `out_to` and `react_after` is an alias of `in_to`. For this reason, locations which provide `out_to` or `in_to` will be included in the DEBUG REACTIVE report as needing the `reactive` attribute. Unless they also provide `each_turn`, this is incorrect. If you want to stop seeing them in the report, give them the attribute - it's not needed, but it won't do any harm either.
+* react_before
+* react_after
+* each_turn
+* add_to_scope
+* parse_name
 
-Note: The player object (AKA selfobj) provides `each_turn` set to NULL, to allow the game author to set it to one of their own routines. If you don't set it to anything (typically done in Initialise), there is no need to give the player object the `reactive` attribute. If you do, you will lose it from the debug report, but each turn of the game will also be (very slightly) slower.
+These checks are rather time consuming, and they make the game noticably slower when many objects are in scope. To alleviate this problem, PunyInform has an attribute `reactive` which all objects providing any of these properties must have. By default, PunyInform figures out which objects need to have this attribute when the game starts. This process causes a delay of about 0.014 seconds per object on a C64, so up to about 3.5 seconds for a full-size z3 game. If you want the game startup to be quicker and/or you want to save some bytes, you can choose to do this manually instead. To do this, define the constant `OPTIONAL_MANUAL_REACTIVE`, compile the game in debug mode and type "DEBUG REACTIVE", and you will get a list of all objects that should have the attribute. Add it to each of these objects in the code. If all objects of a certain class should have the attribute, you can of course add the attribute to the class instead.
 
-Note: If you define `OPTIONAL_MANUAL_REACTIVE` and you have an object which has a `react_before` routine but doesn't have the `reactive` attribute, its `react_before` routine will never be run. Same thing with `react_after` and `each_turn`.
+Adding the reactive attribute to objects that have a `parse_name` routine is optional. To do it, define the constant OPTIONAL_REACTIVE_PARSE_NAME. This goes for when you let PunyInform set the attribute automatically as well as when you choose to set it manually. You should only define this constant if your use of `parse_name` is rather sparse, like for maybe 1/10 of your objects or less. If you use `parse_name` for lots an lots of objects, the game will be faster without this constant.
+
+Note: `react_before` is an alias of `out_to`, `react_after` is an alias of `in_to`, `add_to_scope`is an alias of `se_to` and `parse_name` is an alias of `sw_to´. For this reason, locations which provide `out_to`, `in_to`, `se_to` or ´sw_to` will be included in the DEBUG REACTIVE report as needing the `reactive` attribute. Unless theses locations provide `each_turn`, they actually don't need the attribute. If you want to stop seeing them in the report, give them the attribute anyway - it's not needed, but it won't do any harm either.
+
+Note: The player object (AKA selfobj) provides `each_turn` and `add_to_scope`, both set to NULL or 0, to allow the game author to set it to one of their own routines. If you don't set them to anything (typically done in Initialise), there is no need to give the player object the `reactive` attribute. If you do, you will lose it from the debug report, but each turn of the game will also be (very slightly) slower.
+
+Note: If you define `OPTIONAL_MANUAL_REACTIVE` and you have an object which has a `react_before` routine but doesn't have the `reactive` attribute, its `react_before` routine will never be run. Same thing with `react_after`, `each_turn`, `add_to_scope` and `parse_name`.
 
 ## Score/Turns vs Time in the statusline
 
@@ -533,6 +543,8 @@ The optional parts of PunyLib can be enabled with these constants:
 | OPTIONAL_PRINT_ SCENERY_CONTENTS | 80 | Have Look show what is in/on containers and supporters which have the scenery attribute. |
 | | | |
 | OPTIONAL_PROVIDE_ UNDO | 212 | Adds undo functionality (z5 and z8 only). |
+| | | |
+| OPTIONAL_REACTIVE_ PARSE_NAME | 8 | let object which provide `parse_name` have the `reactive` attribute. See [The reactive attribute](#the-reactive-attribute) for instructions on how to use it. |
 | | | |
 | OPTIONAL_SCORED | 28 | adds the scored attribute as described in DM4. |
 | | | |
