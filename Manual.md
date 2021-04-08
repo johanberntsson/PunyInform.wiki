@@ -850,6 +850,7 @@ DebugParseNameObject
 | DeathMessage | |
 | GamePostRoutine | |
 | GamePreRoutine | |
+| Initialise | Mandatory. |
 | InScope | The et_flag isn't supported. |
 | LookRoutine | |
 | NewRoom | |
@@ -872,11 +873,11 @@ These entry point routines are not supported
 
 These entry point routines are supported by PunyInform, but not by the standard library.
 
-
 | **Entry Point Routine** | **Comment** |
 | --- | --- |
 | DebugParseNameObject | See [DebugParseNameObject](#debugparsenameobject) |
 | DisallowTakeAnimate | See [Animate Objects](#animate-objects)|
+| LibraryMessages | See [Library Messages and Customization](#library-messages-and-customization)|
 
 ## Additional Public Routines
 
