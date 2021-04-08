@@ -838,7 +838,6 @@ These library routines are supported by PunyInform, as described in DM4.
 ## Entry Point Routines
 
 These entry point routines are supported by PunyInform, as described in the DM4.
-DebugParseNameObject
 
 | **Entry Point Routine** | **Comment** |
 | --- | --- |
