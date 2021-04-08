@@ -818,7 +818,6 @@ These library routines are supported by PunyInform, as described in DM4.
 | CommonAncestor | |
 | DrawStatusLine | Not available in version 3 games |
 | IndirectlyContains | |
-| InScope | |
 | LoopOverScope | |
 | NextWord | |
 | NextWordStopped | |
