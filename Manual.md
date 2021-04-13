@@ -908,13 +908,13 @@ These public routines are provided by PunyInform, but not by the standard librar
 These are the properties defined by the library:
 
 | **Property** | **Read more below** |
-| --- | |
+| --- | --- |
 | add_to_scope | | 
 | after | |
 | article | |
 | before | |
 | cant_go | |
-| capacity | * |
+| capacity | Y |
 | d_to | |
 | daemon | | 
 | describe | | 
@@ -936,7 +936,7 @@ These are the properties defined by the library:
 | nw_to | |
 | orders | |
 | out_to | |
-| parse_name| * | 
+| parse_name| Y | 
 | react_after | |
 | react_before | |
 | s_to | |
@@ -951,7 +951,7 @@ These are the properties defined by the library:
 | when_off | |
 | when_on | |
 | when_open | |
-| with_key | * |
+| with_key | Y |
 
 The properties articles, grammar, list_together, plural and short_name_indef, which are supported by the Inform 6 library, are not supported by PunyInform.
 
