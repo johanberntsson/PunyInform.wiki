@@ -591,7 +591,7 @@ If you want to compile a game to z3 format, this is what you need to keep in min
 - It is not possible to support the 'undo' verb.
 - The interpreter is responsible for displaying the statusline, and it will show a score even if you define NO_SCORE.
 
-IMPORTANT: In the Inform compiler, version 6.34, there is a bug in the which corrupts objects which have common property arrays of length > 4 in z3 games. This has been fixed in v6.35.
+IMPORTANT: In the Inform compiler, version 6.34, there is a bug which corrupts objects that have common property arrays of length > 4 in z3 games. The compiler prints a warning and keeps compiling, but the object is broken. This has been fixed in v6.35.
 
 When the player is inside an object, in a z5 game, the library will print the name of the object on the statusline, in definite form ("The box"). In a z3 game, the object name string will be printed as-is, typically like "box". This behavior in z3 games is part of the Z-machine specification so it's nothing that the game or the library can change. If you want a z3 game to print a different name for when the player is inside the object, you can set the object name string to the desired name, and override it with short_name for all other uses, like this:
 
@@ -645,7 +645,7 @@ Note: If you include this extension, you must either declare `cheap_scenery`as a
 Example usage:
 
 ```
-[SceneryReply word 1 word2;
+[SceneryReply word1 word2;
 Push:
     if(word1 == 'blue' && word2 == 'water') "If you mean you want to swim, just say so!";
     "Now how would you do that?";
