@@ -353,7 +353,7 @@ For each direction, there is also a fake direction object: FAKE_N_OBJ, FAKE_SW_O
 
 ```
 <<Go FAKE_N_OBJ>>;
-<<Push Stone FAKE_NW_OBJ>>;
+<<PushDir Stone FAKE_NW_OBJ>>;
 ```
 If you want to go in a direction and you know the property number for that direction, you can find the corresponding fake direction object by calling DirPropToFakeObj():
 
