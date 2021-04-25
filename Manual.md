@@ -640,7 +640,7 @@ Before including this extension, you can also define a string or routine called 
 
 If constant DEBUG is defined, the extension will complain about programming mistakes it finds in the cheap_scenery data in rooms. Without DEBUG, it will keep silent.
 
-Note: If you include this extension, you must either declare `cheap_scenery`as a common property, or use it as an individual property in at least one object, or you will get a compilation error (No such constant as "cheap_scenery").
+Note: If you include this extension, you must either declare `cheap_scenery` as a common property, or use it as an individual property in at least one object, or you will get a compilation error (No such constant as "cheap_scenery").
 
 Example usage:
 
