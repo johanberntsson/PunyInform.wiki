@@ -4,6 +4,7 @@ TABLE OF CONTENTS
 * [Comparison with the Inform Standard Library](Manual#comparison-with-the-inform-standard-library)
   * [Getting Started](Manual#getting-started)
   * [Actions](Manual#actions)
+  * [Moving Objects](Manual#moving-objects)
   * [Animate Objects](Manual#animate-objects)
   * [Articles](Manual#articles)
   * [Plural](Manual#plural)
