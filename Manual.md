@@ -93,6 +93,12 @@ Meta actions: ActionsOn, ActionsOff, GoNear, Pronouns, Purloin, RandomSeed, Rout
 
 Adding OPTIONAL_PROVIDE_UNDO activates the 'undo' command, which can be used on interpreter that support undo. Note that undo is not supported in z3 games.
 
+## Moving objects
+
+If you move an object into the player's possession in your own code, like `move Screwdriver to player;`, you should always do `update_moved = true;`. This is necessary to have PunyInform update the `moved` attribute and, when applicable, score points for the object being picked up. If you issue a ##Take action or some action that does an implicit take, you don't need to bother with this.
+
+If you have defined `OPTIONAL_MANUAL_SCOPE` and you do something in code which may affect scope (Essentially what the player can see), you need to do `scope_modified = true;`. As a rule of thumb, do this whenever you move an object using `move` or `remove` or you give or remove any of the attributes `open`, `transparent` and `light` for an object. Library routines like PlayerTo and all action routines do this when needed.
+
 ## Animate objects
 
 If you want to allow the player to take certain animate objects, you can add an entry point routine called DisallowTakeAnimate and have it return false if noun is one of those objects. I.e:
@@ -441,7 +447,7 @@ Verb 'what' * 'is'/'was' scope=QueryTopic -> Query;
 
 ### Manual Scope
 
-Normally, PunyInform updates the scope when a turn starts, before the after routines are run, before the timers and daemons are run, and before each_turn is run. To get the best possible performance, you can switch to manual scope updates. You do this by defining the constant `OPTIONAL_MANUAL_SCOPE`. With manual scope enabled, scope is only updated when the program signals that an update may be needed. You signal this by setting the variable `scope_modified` to `true`. A simple rule is to do this anytime you use `move` or `remove` or you alter any of the attributes `open, transparent, light`. This is already in place in the `PlayerTo` routine as well as in the action routines for Open, Close etc. Sample usage:
+Normally, PunyInform updates the scope when a turn starts, before the after routines are run, before the timers and daemons are run, and before each_turn is run. To get the best possible performance, you can switch to manual scope updates. You do this by defining the constant `OPTIONAL_MANUAL_SCOPE`. With manual scope enabled, scope is only updated when the program signals that an update may be needed. You signal this by setting the variable `scope_modified` to `true`. A simple rule is to do this anytime you use `move` or `remove` or you alter any of the attributes `open`, `transparent`, `light`. This is already in place in the `PlayerTo` routine as well as in the action routines for Open, Close etc. Sample usage:
 
 ```
 Object Teleporter "teleporter"
@@ -965,39 +971,42 @@ The `with_key` property can also hold a routine. The routine should return false
 
 These attributes are the same as in DM4.
 
-| **Attribute** | 
-| --- | 
-| absent | 
-| animate | 
-| clothing | 
-| concealed | 
-| container | 
-| door | 
-| edible | 
-| enterable | 
-| female | 
-| general | 
-| light* | 
-| lockable | 
-| locked | 
-| moved | 
-| neuter | 
-| on | 
-| open | 
-| openable | 
-| pluralname | 
-| proper | 
-| scenery | 
-| static | 
-| supporter | 
-| switchable | 
-| talkable | 
-| transparent | 
-| visited | 
-| workflag | 
-| worn | 
+| **Attribute** | **Read more below** |
+| --- | --- |
+| absent | |
+| animate | |
+| clothing | |
+| concealed | |
+| container | |
+| door | |
+| edible | |
+| enterable | |
+| female | |
+| general | |
+| light | Y |
+| lockable | |
+| locked | |
+| moved | Y |
+| neuter | |
+| on | |
+| open | |
+| openable | |
+| pluralname | |
+| proper | |
+| scored | Y |
+| scenery | |
+| static | |
+| supporter | |
+| switchable | |
+| talkable | |
+| transparent | |
+| visited | |
+| workflag | |
+| worn | |
 
-* = light is not defined if OPTIONAL_NO_DARKNESS is defined.
+* `light` is not defined if `OPTIONAL_NO_DARKNESS` is defined.
+* `scored` is only defined if `OPTIONAL_SCORED` is defined.
+* For `moved` to be updated and `scored` to be considered, you need to set `update_moved` to true whenever moving objects into the player's possession in code. See [Moving objects](#moving-objects).
 
 These attributes are used in the Inform standard library and are listed in DM4, but are not used in PunyInform.
 
