@@ -501,6 +501,8 @@ By defining the constant DEBUG (or adding -D to the inform 6 compiler commandlin
 
 *TIMERS [on/off]* : Show which timers and daemons are being executed.
 
+*DEBUG REACTIVE* : Show which object have the reactive attribute but shouldn't and which don't have it but probably should. See [The reactive attribute](#the-reactive-attribute).
+
 ### DebugParseNameObject
 
 Some debug verbs take an object or an actor as an argument. The scope for these verbs are unlimited - they can refer to objects which are in a different location or even in no location. It can be hard or even impossible for the parser to decide if an object which doesn't have a parent is a room or a normal object. This causes problems when an object has a parse_name routine. If you have problems referring to an object which has a parse_name routine and may lack a parent in the object tree, you can create a routine called DebugParseNameObject to help out. It should return true for every such object and false for other objects. It's okay if it returns true for other normal objects, but it must never return true for a room. Example implementation which returns true for the three objects in the list and false for all other objects:
