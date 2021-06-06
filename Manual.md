@@ -75,7 +75,7 @@ Normal actions: Answer, Ask, AskTo, AskFor, Attack, Close, Consult, Cut, Dig, Di
 
 Meta actions: Again, FullScore, LookModeNormal, LookModeLong, LookModeShort, NotifyOn, NotifyOff, Oops, OopsCorrection, Quit, Restart, Restore, Save, Score, Version.
 
-* : Shout and ShoutSomething are actions not present in the standard library. Shout is triggered if the player types "shout", "scream" or "yell", while ShoutSomehing is triggered if the player types "shout hello sailor" (with `consult_from` and `consult_words` pointing out the words the player wants to shout.)
+[*] Shout and ShoutSomething are actions not present in the standard library. Shout is triggered if the player types "shout", "scream" or "yell", while ShoutSomehing is triggered if the player types "shout hello sailor" (with `consult_from` and `consult_words` pointing out the words the player wants to shout.)
 
 ### OPTIONAL_EXTENDED_VERBSET actions
 
