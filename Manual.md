@@ -71,11 +71,11 @@ PunyInform has most of the actions that the standard library has, but they are d
 
 ### The basic actions
 
-Normal actions: Answer, Ask, AskTo, AskFor, Attack, Close, Consult, Cut, Dig, Disrobe, Drink, Drop, Eat, Enter, Examine, Exit, Fill, GetOff, Give, Go, Inv, Insert, Jump, JumpOver, Listen, Lock, Look, Open, Pull, Push, PushDir, PutOn, Remove, Rub, Search, **Shout**, **ShoutSomething**, Show, Smell, SwitchOff, SwitchOn, Take, Tie, Tell, ThrowAt, Touch, Transfer, Turn, Unlock, Wait, Wear.
+Normal actions: Answer, Ask, AskTo, AskFor, Attack, Close, Consult, Cut, Dig, Disrobe, Drink, Drop, Eat, Enter, Examine, Exit, Fill, GetOff, Give, Go, Inv, Insert, Jump, JumpOver, Listen, Lock, Look, Open, Pull, Push, PushDir, PutOn, Remove, Rub, Search, **Shout** *, **ShoutSomething** *, Show, Smell, SwitchOff, SwitchOn, Take, Tie, Tell, ThrowAt, Touch, Transfer, Turn, Unlock, Wait, Wear.
 
 Meta actions: Again, FullScore, LookModeNormal, LookModeLong, LookModeShort, NotifyOn, NotifyOff, Oops, OopsCorrection, Quit, Restart, Restore, Save, Score, Version.
 
-Shout and ShoutSomething are actions not present in the standard library. Shout is triggered if the player types "shout", "scream" or "yell", while ShoutSomehing is triggered if the player types "shout hello sailor" (with `consult_from` and `consult_words` pointing out the words the player wants to shout.)
+* : Shout and ShoutSomething are actions not present in the standard library. Shout is triggered if the player types "shout", "scream" or "yell", while ShoutSomehing is triggered if the player types "shout hello sailor" (with `consult_from` and `consult_words` pointing out the words the player wants to shout.)
 
 ### OPTIONAL_EXTENDED_VERBSET actions
 
