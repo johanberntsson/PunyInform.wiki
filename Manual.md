@@ -31,7 +31,7 @@ A game written in PunyInform is very similar to a game written with the Inform 6
 
 ## Getting Started
 
-To compile a game, unpack the files, place the Inform 6.35 compiler binary (Get the source or an executable at [http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6.html](http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6.html)) in the base directory, and type i.e. `inform6 +lib -v3 -s -e library_of_horror.inf` (type `inform6 -h2` for an explanation of all commandline switches).
+To compile a game, unpack the files, place the Inform 6.35 compiler binary (Get the source or an executable at [http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6.html](http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6.html)) in the base directory, and type e.g. `inform6 +lib -v3 -s -e library_of_horror.inf` (type `inform6 -h2` for an explanation of all commandline switches).
 
 You can use the minimal.inf file, supplied with PunyInform, as a starting point for developing a new game.
 
@@ -646,7 +646,7 @@ Note: If you want to use this library extension in a Z-code version 3 game, you 
 
 If you want to use the same description for a scenery object in several locations, declare a constant to hold that string, and refer to the constant in each location.
 
-Before including this extension, you can also define a string or routine called SceneryReply. If you do, it will be used whenever the player does something to a scenery object other than examining it. If it is a string, it is printed. If it is a routine it is called. If the routine prints something, it should return true, otherwise false. The routine is called with two parameters - the words which are listed in the cheap_scenery property as referring to the object that was matched. Note that this may not be exactly what the player typed, i.e. the player may have typed "examine water" but the words listen in the property are 'blue' 'water'. In this case, the first parameter will be 'blue' and the second 'water'.
+Before including this extension, you can also define a string or routine called SceneryReply. If you do, it will be used whenever the player does something to a scenery object other than examining it. If it is a string, it is printed. If it is a routine it is called. If the routine prints something, it should return true, otherwise false. The routine is called with two parameters - the words which are listed in the cheap_scenery property as referring to the object that was matched. Note that this may not be exactly what the player typed, e.g. the player may have typed "examine water" but the words listen in the property are 'blue' 'water'. In this case, the first parameter will be 'blue' and the second 'water'.
 
 If constant DEBUG is defined, the extension will complain about programming mistakes it finds in the cheap_scenery data in rooms. Without DEBUG, it will keep silent.
 
