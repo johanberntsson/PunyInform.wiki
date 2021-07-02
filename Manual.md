@@ -534,6 +534,10 @@ The optional parts of PunyLib can be enabled with these constants:
 | | | |
 | NO_SCORE | -310 | don't include any code for keeping track of score. The value of the constant is shown as the score on the statusline in z3. |
 | | | |
+| OPTIONAL_SLNO_SCORE | 0 | don't show score on the statusline in z5+ games.  Defining NO_SCORE will define OPTIONAL_SL_NO_SCORE automatically. |
+| | | |
+| OPTIONAL_SLNO_MOVES | 0 | don't show moves on the statusline in z5+ games. |
+| | | |
 | OPTIONAL_ALLOW_ WRITTEN_NUMBERS | 300 | to be able to parse "one", "two" etc as numbers. |
 | | | |
 | OPTIONAL_ EXTENDED_ METAVERBS | 940 | add a set of less important, but nice to have, meta verbs to the grammar. |
