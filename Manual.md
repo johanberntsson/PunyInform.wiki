@@ -9,7 +9,7 @@ usepackage{longtable}\setlength{\LTleft}{2em}
 
 _An Inform library for writing compact and fast text adventures._
 
-Version 2.6, 8 June 2021
+Version 2.7, 19 July 2021
 
 &nbsp;
 
@@ -836,6 +836,7 @@ These library routines are supported by PunyInform, as described in DM4.
 | NextWord | |
 | NextWordStopped | |
 | NumberWord | |
+| NumberWords | |
 | ObjectIsUntouchable | |
 | PlayerTo | |
 | ParseToken | |
@@ -847,6 +848,7 @@ These library routines are supported by PunyInform, as described in DM4.
 | TryNumber | |
 | WordAddress | |
 | WordLength | |
+| WordValue | |
 | YesOrNo | |
 
 ## Entry Point Routines
