@@ -71,11 +71,13 @@ PunyInform has most of the actions that the standard library has, but they are d
 
 ### The basic actions
 
-Normal actions: Answer, Ask, AskTo, AskFor, Attack, Close, Consult, Cut, Dig, Disrobe, Drink, Drop, Eat, Enter, Examine, Exit, Fill, GetOff, Give, Go, Inv, Insert, Jump, JumpOver, Listen, Lock, Look, Open, Pull, Push, PushDir, PutOn, Remove, Rub, Search, **Shout** *, Show, Smell, SwitchOff, SwitchOn, Take, Tie, Tell, ThrowAt, Touch, Transfer, Turn, Unlock, Wait, Wear.
+Normal actions: Answer, Ask, AskTo, AskFor, Attack, Close, Consult, Cut, Dig, Disrobe, Drink, Drop, Eat, Enter, Examine, Exit, Fill, GetOff, Give, Go, Inv, Insert, Jump, JumpOver, Listen, Lock, Look, Open, Pull, Push, PushDir, PutOn, Remove, Rub, Search, **Shout** *, **ShoutAt** *, Show, Smell, SwitchOff, SwitchOn, Take, Tie, Tell, ThrowAt, Touch, Transfer, Turn, Unlock, Wait, Wear.
 
 Meta actions: Again, FullScore, LookModeNormal, LookModeLong, LookModeShort, NotifyOn, NotifyOff, Oops, OopsCorrection, Quit, Restart, Restore, Save, Score, Version.
 
 [*] The Shout action is not present in the standard library. Shout is triggered if the player types "shout", "scream" or "yell", or "shout hello sailor" (with `consult_from` and `consult_words` pointing out the words the player wants to shout, or 0 if no words were given.)
+
+[*] The ShoutAt action is not present in the standard library. ShoutAt is triggered if the player types "shout at postman".
 
 ### OPTIONAL_EXTENDED_VERBSET actions
 
@@ -1151,7 +1153,7 @@ Here are the standard verbs defined in the library.
 
 | **Verbs** | 
 | --- |
-| answer say shout speak | 
+| answer say speak | 
 | ask | 
 | attack break crack destroy | 
 | climb scale | 
@@ -1179,12 +1181,13 @@ Here are the standard verbs defined in the library.
 | pick | 
 | pull drag | 
 | push clear move press shift | 
-| put | 
+| put place| 
 | read | 
 | remove | 
 | rub clean dust polish scrub | 
 | search | 
 | shed disrobe doff | 
+| shout scream yell | 
 | show display present | 
 | sit lie | 
 | smell sniff | 
