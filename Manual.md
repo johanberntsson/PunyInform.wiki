@@ -476,6 +476,15 @@ The parser is to a large extent compatible with Inform, for example wn, NextWord
 
 General parse routines are supported with the exception of GRP_REPARSE which isn't supported. The reason for this is that version 3 games cannot retokenise the input from the reconstructed string.
 
+## Unsupported Properties and Attributes
+
+PunyInform lacks support for a few properties and attributes which the standard library support:
+* Properties `articles` and `short_name_indef`: These are intended for use with languages other than English, something PunyInform doesn't support.
+* Properties `list_together` and `plural`: These are intended for use with identical objects, something PunyInform doesn't support.
+* Property `grammar`: This is currently not supported by PunyInform.
+* Propery `number`: This property was added to the Inform library before individual properties were supported. With individual properties available, there is little reason to define this generic property. If you use it in your code, it's automatically created as an individual property. If you use it heavily, you may want to make it a common propert. To do this, just add `Property number;` right after including "globals.h".
+* Attribute `male`: If you define an animate object and don't give it `female` or `neuter`, it will be considered male automatically. This is done to leave one more attribute free for the game author's use.
+
 # Programming Advice
 
 ## Error messages
