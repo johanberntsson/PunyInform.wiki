@@ -24,7 +24,6 @@ TABLE OF CONTENTS
     * [Manual Scope](Manual#manual-scope)
   * [Parser](Manual#parser)
   * [Unsupported Properties and Attributes](Manual#unsupported-properties-and-attributes)
-Unsupported Properties and Attributes
 * [Programming Advice](Manual#programming-advice)
   * [Error Messages](Manual#error-messages)
   * [Debugging](Manual#debugging)
