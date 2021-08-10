@@ -332,14 +332,14 @@ Whenever the player has typed a direction, noun is `Directions` and `selected_di
 
 ```
 Object Robot "Floyd"
-	with
-		react_before [;
-			Go:
-				if(selected_direction == n_to or e_to) 
-					"~My mother always told me to avoid going ",
-					(name) Directions, ".~, says Floyd.";
-		],
-	has animate;
+  with
+    react_before [;
+      Go:
+        if(selected_direction == n_to or e_to) 
+          "~My mother always told me to avoid going ",
+            (name) Directions, ".~, says Floyd.";
+    ],
+  has animate;
 ```
 
 `selected_direction_index` can be used to look up the dictionary words which refer to that direction, the property number and the name of the direction:
@@ -482,7 +482,7 @@ PunyInform lacks support for a few properties and attributes which the standard 
 * Properties `articles` and `short_name_indef`: These are intended for use with languages other than English, something PunyInform doesn't support.
 * Properties `list_together` and `plural`: These are intended for use with identical objects, something PunyInform doesn't support.
 * Property `grammar`: This is currently not supported by PunyInform.
-* Propery `number`: This property was added to the Inform library before individual properties were supported. With individual properties available, there is little reason to define this generic property. If you use it in your code, it's automatically created as an individual property. If you use it heavily, you may want to make it a common propert. To do this, just add `Property number;` right after including "globals.h".
+* Propery `number`: This property was added to the Inform library before individual properties were supported. With individual properties available, there is little reason to define this generic property. If you use it in your code, it's automatically created as an individual property. If you use it heavily, you may want to make it a common property. To do this, just add `Property number;` right after including "globals.h".
 * Attribute `male`: If you define an animate object and don't give it `female` or `neuter`, it will be considered male automatically. This is done to leave one more attribute free for the game author's use.
 
 # Programming Advice
