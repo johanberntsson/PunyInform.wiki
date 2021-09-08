@@ -22,6 +22,7 @@ TABLE OF CONTENTS
   * [Box Statements and Menus](Manual#box-statements-and-menus)
   * [Scope](Manual#scope)
     * [Manual Scope](Manual#manual-scope)
+  * [Replacing the Player Object](Manual#replacing-the-player-object)
   * [Parser](Manual#parser)
   * [Unsupported Properties and Attributes](Manual#unsupported-properties-and-attributes)
 * [Programming Advice](Manual#programming-advice)
