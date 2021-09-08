@@ -470,7 +470,7 @@ Object Teleporter "teleporter"
   has container openable transparent;
 ```
 
-## Replacing the player object
+## Replacing the Player Object
 
 If you want to define your own player object, you can do so, and define the constant CUSTOM_PLAYER_OBJECT, setting it to the object ID of the player object you created. The library will then refrain from creating the default player object (`selfobj`).
 
