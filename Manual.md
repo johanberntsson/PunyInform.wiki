@@ -470,6 +470,10 @@ Object Teleporter "teleporter"
   has container openable transparent;
 ```
 
+## Replacing the player object
+
+If you want to define your own player object, you can do so, and define the constant CUSTOM_PLAYER_OBJECT, setting it to the object ID of the player object you created. The library will then refrain from creating the default player object (`selfobj`).
+
 ## Parser
 
 The parser is to a large extent compatible with Inform, for example wn, NextWord() and NextWordStopped() are implemented, and noun/second/inp1/inp2/special_number/parsed_number work the same.
@@ -542,6 +546,8 @@ The optional parts of PunyLib can be enabled with these constants:
 | **Option** | **Bytes** | **Comment** |
 | ---|-|---- |
 | DEBUG | 4068 | enable some debugging verbs for game development. These include 'scope', 'random', 'pronouns', 'tree', 'purloin', 'gonear', 'routines', 'actions' and 'timers'/'daemons'. |
+| | | |
+| CUSTOM_PLAYER_ OBJECT | - | set it to an object ID and that object will be used as the player object, and the default player object (`selfobj`) won't be created. |
 | | | |
 | NO_SCORE | -310 | don't include any code for keeping track of score. The value of the constant is shown as the score on the statusline in z3. |
 | | | |
