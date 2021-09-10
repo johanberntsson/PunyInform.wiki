@@ -342,13 +342,9 @@ Object Robot "Floyd"
   has animate;
 ```
 
-`selected_direction_index` can be used to look up the dictionary words which refer to that direction, the property number and the name of the direction:
+`selected_direction_index` can be used to look up the property number and the name of the direction:
 
 ```
-! prints the short dictionary word, like 'n//'
-print (address) abbr_direction_array-->selected_direction_index;
-! prints the long dictionary word, like 'north'
-print (address) full_direction_array-->selected_direction_index;
 ! prints the property number, like 7
 print direction_properties_array-->selected_direction_index;
 ! prints the direction name, like "north"
