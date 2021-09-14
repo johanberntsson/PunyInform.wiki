@@ -413,7 +413,16 @@ If the game has added points in code, like `score = score + 10;`, The "full scor
 
 If `OPTIONAL_FULL_SCORE` is enabled, you can also choose to define `TASKS_PROVIDED` to enable support for tasks. Read DM4 for details on how to use this.
 
-If constant `NO_SCORE` is defined, no scoring mechanism is included. If it's a z3 game and the statusline is of type "score", a score is displayed on the statusline. The interpreter is responsible for showing the statusline in z3, and it can't be made not to show a value for score, unless it is set to show the time on the statusline. If the constant `NO_SCORE` is defined, the value of this constant (default is 0) is shown as the score on the statusline.
+If constant `NO_SCORE` is defined, no scoring mechanism is included. If it's a z3 game and the statusline is of type "score", a score is displayed on the statusline. The interpreter is responsible for showing the statusline in z3, and it can't be made not to show a value for score, unless it is set to show the time on the statusline. If the constant `NO_SCORE` is defined, the value of this constant (default is 0) is shown as the score on the statusline. Also see [Statusline](#Statusline)
+
+## Statusline
+
+For z3 games, the statusline is the same as for the standard library, as the statusline in z3 is controlled by the interpreter and not the library. For z5 and z8 games, PunyInform's statusline differs from the standard library:
+* The statusline is printed using a lot fewer instructions, making it render noticably faster on slow machines.
+* When the statusline is updated (typically once per turn), the new contents are printed over the existing contents. The standard library prints spaces over the old contents first, making the statusline appear to blink on slow machines.
+* The statusline adapts to different screen widths, selecting one of five different layouts to, in addition to the room name, show score and moves, only score or nothing.
+* The game can remove the score from the statusline by defining OPTIONAL_SL_NO_SCORE. Also, this happens automatically if the game defines NO_SCORE.
+* The game can remove the number of moves from the statusline by defining OPTIONAL_SL_NO_MOVES.
 
 ## Box Statements and Menus
 
