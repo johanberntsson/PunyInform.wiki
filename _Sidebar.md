@@ -19,6 +19,7 @@ TABLE OF CONTENTS
   * [Direction Handling](Manual#direction-handling)
   * [Look](Manual#look)
   * [Scoring](Manual#scoring)
+  * [Statusline](Manual#statusline)
   * [Box Statements and Menus](Manual#box-statements-and-menus)
   * [Scope](Manual#scope)
     * [Manual Scope](Manual#manual-scope)
