@@ -14,7 +14,7 @@ TABLE OF CONTENTS
   * [The reactive attribute](Manual#the-reactive-attribute)
   * [Statusline](Manual#statusline)
   * [Scoring](Manual#scoring)
-  * [Moves / Turns](Manual#moves-turns)
+  * [Moves / Turns](Manual#moves--turns)
   * [Library Messages and Customization](Manual#library-messages-and-customization)
   * [Printing the Contents of an Object](Manual#printing-the-contents-of-an-object)
   * [Direction Handling](Manual#direction-handling)
