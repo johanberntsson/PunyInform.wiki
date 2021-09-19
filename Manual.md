@@ -349,7 +349,7 @@ if(PrintContents("On the table you can see ", OakTable)) print ".";
 
 The Compass and the twelve direction objects, as described in DM4, are not available in PunyInform. Instead, there is a single object called Directions and two global variables called `selected_direction` and `selected_direction_index`. This helps in keeping the object count down, considering that a z3 game can have no more than 255 objects. 
 
-Whenever the player has typed a direction, noun is `Directions` and `selected_direction` contains the property number for the direction the player typed. If the player didn't type a direction, `selected_direction` is 0. The name of the Direction object is always the currently selected direction, or "direction" if no direction is selected. So, to implement a robot which will stop the player from going north or east, one might write a react_before routine like this:
+Whenever the player has typed a direction, noun or second is `Directions` and `selected_direction` contains the property number for the direction the player typed. If the player didn't type a direction, `selected_direction` is 0. The name of the Direction object is always the currently selected direction, or "direction" if no direction is selected. So, to implement a robot which will stop the player from going north or east, one might write a react_before routine like this:
 
 ```
 Object Robot "Floyd"
@@ -366,13 +366,13 @@ Object Robot "Floyd"
 `selected_direction_index` can be used to look up the property number and the name of the direction:
 
 ```
-! prints the property number, like 7
-print direction_properties_array-->selected_direction_index;
+! prints the property number, like 8
+print direction_properties_array->selected_direction_index;
 ! prints the direction name, like "north"
 print (string) direction_name_array-->selected_direction_index;
 ```
 
-Each of these arrays is a table, so all of them have the number of directions as element 0. The number of directions is also held in the constant DIRECTION_COUNT. This is useful if you're writing a library extension and want to iterate over all directions in a safe manner. Please note that the directions are stored in element 1 .. DIRECTION_COUNT in these arrays.
+Note that direction_properties_array is a byte array and direction_name_array is a word array. The number of directions is held in the constant DIRECTION_COUNT. This is useful if you're writing a library extension and want to iterate over all directions in a safe manner. Please note that the directions are stored in element 1, 2, 3 .. DIRECTION_COUNT in these arrays.
 
 ### Fake direction objects.
 
@@ -389,7 +389,7 @@ dir_prop = ne_to; ! Or any direction you like
 fake_obj = DirPropToFakeObj(dir_prop);
 <<Go fake_obj>>;
 ```
-There is also an inverse of this function, called FakeObjToDirProp(), which may come in handy in some situations.
+There is also an inverse of this function, called FakeObjToDirProp().
 
 Each fake direction object is just a constant. PunyInform recognizes these constants and sets selected_direction and selected_direction_index properly. As far as we can tell, the only use for the fake direction objects is in actions in code as outlined above.
 
