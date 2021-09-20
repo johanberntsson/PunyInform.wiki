@@ -623,7 +623,10 @@ If you want to compile a game to z3 format, this is what you need to keep in min
 - If you need more than four names for an object in a z3 game, give it a parse_name routine. 
 - The room name printed on the statusline is always the object name string. It can't be overridden with short_name in a class or in the same object. Read below for a possible workaround.
 - It is not possible to support the 'undo' verb.
-- The interpreter is responsible for displaying the statusline, and it will show a score even if you define NO_SCORE.
+- There is no support for bold or italic text.
+- The cursor position can't be read or set. Among other things, this makes it impossible to print a menu and let the player move up and down in it with certain keys.
+- It is not possible to wait for the user to press a key, or read a single keypress - you can only read a whole line of input.
+- The interpreter is responsible for displaying the statusline. It will show a score even if you define NO_SCORE. It's not possible to hide the statusline.
 
 When the player is inside an object, in a z5 game, the library will print the name of the object on the statusline, in definite form ("The box"). In a z3 game, the object name string will be printed as-is, typically like "box". This behavior in z3 games is part of the Z-machine specification so it's nothing that the game or the library can change. If you want a z3 game to print a different name for when the player is inside the object, you can set the object name string to the desired name, and override it with short_name for all other uses, like this:
 
