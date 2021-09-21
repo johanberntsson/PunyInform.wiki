@@ -548,47 +548,47 @@ The optional parts of PunyLib can be enabled with these constants:
 
 | **Option** | **Bytes** | **Comment** |
 | ---|-|---- |
-| DEBUG | 4068 | enable some debugging verbs for game development. These include 'scope', 'random', 'pronouns', 'tree', 'purloin', 'gonear', 'routines', 'actions' and 'timers'/'daemons'. |
+| DEBUG | 4068 | Enable some debugging verbs for game development. These include 'scope', 'random', 'pronouns', 'tree', 'purloin', 'gonear', 'routines', 'actions' and 'timers'/'daemons'. |
 | | | |
-| CUSTOM_PLAYER_ OBJECT | - | set it to an object ID and that object will be used as the player object, and the default player object (`selfobj`) won't be created. |
+| CUSTOM_PLAYER_ OBJECT | - | Set it to an object ID and that object will be used as the player object, and the default player object (`selfobj`) won't be created. |
 | | | |
-| NO_SCORE | -310 | don't include any code for keeping track of score. The value of the constant is shown as the score on the statusline in z3. |
+| NO_SCORE | -310 | Don't include any code for keeping track of score. The value of the constant is shown as the score on the statusline in z3. |
 | | | |
-| OPTIONAL_SL_NO_SCORE | -40 | don't show score on the statusline in z5+ games.  Defining NO_SCORE will define OPTIONAL_SL_NO_SCORE automatically. |
+| OPTIONAL_SL_NO_SCORE | -40 | Don't show score on the statusline in z5+ games.  Defining NO_SCORE will define OPTIONAL_SL_NO_SCORE automatically. |
 | | | |
-| OPTIONAL_SL_NO_MOVES | -36 | don't show moves on the statusline in z5+ games. |
+| OPTIONAL_SL_NO_MOVES | -36 | Don't show moves on the statusline in z5+ games. |
 | | | |
-| OPTIONAL_ALLOW_ WRITTEN_NUMBERS | 300 | to be able to parse "one", "two" etc as numbers. |
+| OPTIONAL_ALLOW_ WRITTEN_NUMBERS | 300 | Enable parsing of "one", "two" etc as numbers. |
 | | | |
-| OPTIONAL_ EXTENDED_ METAVERBS | 940 | add a set of less important, but nice to have, meta verbs to the grammar. |
+| OPTIONAL_ EXTENDED_ METAVERBS | 940 | Add a set of less important, but nice to have, meta verbs to the grammar. |
 | | | |
-| OPTIONAL_ EXTENDED_ VERBSET | 2152 | add a set of less important, but nice to have, verbs to the grammar. |
+| OPTIONAL_ EXTENDED_ VERBSET | 2152 | Add a set of less important, but nice to have, verbs to the grammar. |
 | | | |
 | OPTIONAL_FULL_ DIRECTIONS | 112 | Include directions NW, SW, NE and SE. Including them also makes the parsing process slightly slower in z3 mode. |
 | | | |
-| OPTIONAL_FULL_ SCORE | 258 | adds the fullscore verb, and optional support for tasks as described in DM4. Size grows by another 78 if `OPTIONAL_SCORED` is defined. |
+| OPTIONAL_FULL_ SCORE | 258 | Add the fullscore verb, and optional support for tasks as described in DM4. Size grows by another 78 bytes if `OPTIONAL_SCORED` is defined. |
 | | | |
-| OPTIONAL_GUESS_ MISSING_NOUN | 290 | add code to guess missing parts of an incomplete input, such as a door when typing only 'open', and accepting the input with a "(assuming the wooden door)" message. |
+| OPTIONAL_GUESS_ MISSING_NOUN | 290 | Add code to guess missing parts of an incomplete input, such as a door when typing only 'open', and accepting the input with a "(assuming the wooden door)" message. |
 | | | |
-| OPTIONAL_MANUAL_ REACTIVE | -44 | leave it to the author to set the `reactive` attribute, for faster game start. See [The reactive attribute](#the-reactive-attribute) for instructions on how to use it. |
+| OPTIONAL_MANUAL_ REACTIVE | -44 | Leave it to the author to set the `reactive` attribute, for faster game start. See [The reactive attribute](#the-reactive-attribute) for instructions on how to use it. |
 | | | |
-| OPTIONAL_MANUAL_ SCOPE | 12 | let the game code say when scope needs to be updated, for better performance. See [Manual Scope](#manual-scope) for instructions on how to use it. |
+| OPTIONAL_MANUAL_ SCOPE | 12 | Let the game code say when scope needs to be updated, for better performance. See [Manual Scope](#manual-scope) for instructions on how to use it. |
 | | | |
-| OPTIONAL_NO_ DARKNESS | -360 | skip support for light and darkness - there is always light everywhere. Unlike the other optionals, this one makes the game smaller. |
+| OPTIONAL_NO_ DARKNESS | -360 | Skip support for light and darkness - there is always light everywhere. Unlike the other optionals, this one makes the game smaller. |
 | | | |
-| OPTIONAL_ORDERED_ TIMERS | 104 | lets you assign an order number (property `timer_order`, default = 100) to each timer or daemon, defining the order of execution - low numbers execute early. |
+| OPTIONAL_ORDERED_ TIMERS | 104 | Lets you assign an order number (property `timer_order`, default = 100) to each timer or daemon, defining the order of execution - low numbers execute early. |
 | | | |
 | OPTIONAL_PRINT_ SCENERY_CONTENTS | 80 | Have Look show what is in/on containers and supporters which have the scenery attribute. |
 | | | |
-| OPTIONAL_PROVIDE_ UNDO | 212 | Adds undo functionality (z5 and z8 only). |
+| OPTIONAL_PROVIDE_ UNDO | 212 | Add undo functionality (z5 and z8 only). |
 | | | |
-| OPTIONAL_REACTIVE_ PARSE_NAME | 8 | let object which provide `parse_name` have the `reactive` attribute. See [The reactive attribute](#the-reactive-attribute) for instructions on how to use it. |
+| OPTIONAL_REACTIVE_ PARSE_NAME | 8 | Let objects which provide `parse_name` have the `reactive` attribute. See [The reactive attribute](#the-reactive-attribute) for instructions on how to use it. |
 | | | |
-| OPTIONAL_SCORED | 28 | adds the scored attribute as described in DM4. |
+| OPTIONAL_SCORED | 28 | Add support for the scored attribute as described in DM4. |
 | | | |
 | OPTIONAL_SIMPLE_ DOORS | 86 | Allow for a simpler way of defining doors. This also ends up saving space if you have more than three doors that use this mechanism. See [Doors](#doors) for instructions on how to use it. |
 | | | |
-| OPTIONAL_SHIP_ DIRECTIONS | 116 | Add fore, aft, port and starboard as directions. See [Ship Directions](#ship-directions) for instructions on how to use it. |
+| OPTIONAL_SHIP_ DIRECTIONS | 92 | Add fore, aft, port and starboard as directions. See [Ship Directions](#ship-directions) for instructions on how to use it. |
 
 ### Parameters
 
@@ -817,6 +817,7 @@ This extension gives players an extended Wait command, which can be used to wait
 
 In a game showing time on the statusline, the player can use commands such as:
 
+```
 >wait for 5 minutes
 >wait 1 hour
 >wait until 1:20
@@ -824,6 +825,7 @@ In a game showing time on the statusline, the player can use commands such as:
 >wait till quarter to five
 >wait till 5 am
 >wait 3 turns/moves
+```
 
 A turn or a move may be the same as a minute, depending on the time scale (how many minutes the clock is advanced per turn, or how many moves it takes before the clock is advanced one minute). 
 
