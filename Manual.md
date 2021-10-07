@@ -858,8 +858,6 @@ These library routines are supported by PunyInform, as described in DM4.
 | LoopOverScope | |
 | NextWord | |
 | NextWordStopped | |
-| NumberWord | |
-| NumberWords | |
 | ObjectIsUntouchable | |
 | PlayerTo | |
 | ParseToken | |
@@ -923,11 +921,13 @@ These routines are supported by both the standard library and PunyInform, but ar
 
 | **Routine Name** | **Comment** |
 | --- | --- |
+| NumberWord | |
+| NumberWords | |
 | PrintOrRun | |
 | RunRoutines | |
-| CTheyreorThats | Print directive |
-| ItorThem | Print directive |
-| IsOrAre | Print directive |
+| CTheyreorThats | Printing-rule |
+| IsOrAre | Printing-rule |
+| ItorThem | Printing-rule |
 
 ## PunyInform Public Routines
 
