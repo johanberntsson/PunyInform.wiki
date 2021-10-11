@@ -596,7 +596,8 @@ The parameters listed in the table below can be adjusted in a game by redefining
 
 | **Parameter** | **Default** | **Comment** |
 | --- | - | --- |
-| MAX_CARRIED | 32 | Max. number of items the user can carry at once |
+| DEFAULT_CAPACITY | 100 | Default number of items that can be in a container, on a supporter or held by a creature. |
+| MAX_CARRIED | 32 | Max. number of items the player can carry at once |
 | MAX_WHICH_OBJECTS | 10 | Max. number to include in a "which X do you mean?" parser question |
 | MAX_MULTIPLE_OBJECTS | 32 | Max. number of objects that match "all" in an input such as "get all" |
 | MAX_INPUT_CHARS | 78 | Max. number of characters in one line of input from the player |
@@ -928,6 +929,7 @@ These routines are supported by both the standard library and PunyInform, but ar
 | CTheyreorThats | Printing-rule |
 | IsOrAre | Printing-rule |
 | ItorThem | Printing-rule |
+| ThatOrThose | Printing-rule |
 
 ## PunyInform Public Routines
 
@@ -935,7 +937,8 @@ These public routines are provided by PunyInform, but not by the standard librar
 
 | **Routine Name** | **Comment** |
 | --- | --- |
-| OnOff | Print directive |
+| CObjIs | Printing-rule |
+| OnOff | Printing-rule |
 | ObjectCapacity | See [Capacity](#capacity) |
 | ObjectIsInvisible | Similar to ObjectIsUntouchable (DM4) |
 | PrintContents | |
