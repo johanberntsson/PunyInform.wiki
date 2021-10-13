@@ -857,6 +857,7 @@ These library routines are supported by PunyInform, as described in DM4.
 | DrawStatusLine | Not available in version 3 games |
 | IndirectlyContains | |
 | LoopOverScope | |
+| MoveFloatingObjects | |
 | NextWord | |
 | NextWordStopped | |
 | ObjectIsUntouchable | |
