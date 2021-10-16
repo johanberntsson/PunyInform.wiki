@@ -892,6 +892,7 @@ These entry point routines are supported by PunyInform, as described in the DM4.
 | InScope | The et_flag isn't supported. |
 | LookRoutine | |
 | NewRoom | |
+| ParseNoun | |
 | ParseNumber | |
 | PrintRank | OPTIONAL_FULL_SCORE |
 | PrintTaskName | OPTIONAL_FULL_SCORE + TASKS_PROVIDED |
@@ -904,7 +905,6 @@ These entry point routines are not supported
 | **Entry Point Routine** | **Comment** |
 | --- | --- |
 | ChooseObjects | The parser internals differ too much |
-| ParseNoun | |
 | ParserError | The parser internals differ too much |
 
 ## PunyInform Entry Point Routines
