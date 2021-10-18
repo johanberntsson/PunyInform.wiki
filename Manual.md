@@ -483,6 +483,14 @@ The parser is to a large extent compatible with Inform, for example wn, NextWord
 
 General parse routines are supported with the exception of GRP_REPARSE which isn't supported. The reason for this is that version 3 games cannot retokenise the input from the reconstructed string.
 
+### ParseToken
+
+The ParseToken entry point routine may be of limited use, but DM4 gives two examples of ways to use it. Both these examples can be implemented in PunyInform as well, but the constants are named differently.
+
+Parsing a number: `ParseToken(TT_OBJECT, NUMBER_OBJECT)`
+
+Parsing an object that's in a special scope: `ParseToken(TT_SCOPE, MyScopeRoutine)`
+
 ## Unsupported Properties and Attributes
 
 PunyInform lacks support for a few properties and attributes which the standard library support:
@@ -862,7 +870,7 @@ These library routines are supported by PunyInform, as described in DM4.
 | NextWordStopped | |
 | ObjectIsUntouchable | |
 | PlayerTo | |
-| ParseToken | |
+| ParseToken | See [ParseToken](#ParseToken)|
 | PlaceInScope | |
 | PronounNotice | |
 | SetTime | |
