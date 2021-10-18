@@ -24,6 +24,7 @@ TABLE OF CONTENTS
     * [Manual Scope](Manual#manual-scope)
   * [Replacing the Player Object](Manual#replacing-the-player-object)
   * [Parser](Manual#parser)
+    * [ParseToken](Manual#parsetoken)
   * [Unsupported Properties and Attributes](Manual#unsupported-properties-and-attributes)
 * [Programming Advice](Manual#programming-advice)
   * [Error Messages](Manual#error-messages)
