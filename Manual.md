@@ -485,7 +485,7 @@ General parse routines are supported with the exception of GRP_REPARSE which isn
 
 ### ParseToken
 
-The ParseToken entry point routine may be of limited use, but DM4 gives two examples of ways to use it. Both these examples can be implemented in PunyInform as well, but the constants are named differently.
+The ParseToken library routine may be of limited use, but DM4 gives two examples of ways to use it. Both these examples can be implemented in PunyInform as well, but the constants are named differently.
 
 Parsing a number: `ParseToken(TT_OBJECT, NUMBER_OBJECT)`
 
