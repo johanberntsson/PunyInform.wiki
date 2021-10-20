@@ -496,7 +496,6 @@ Parsing an object that's in a special scope: `ParseToken(TT_SCOPE, MyScopeRoutin
 PunyInform lacks support for a few properties and attributes which the standard library support:
 * Properties `articles` and `short_name_indef`: These are intended for use with languages other than English, something PunyInform doesn't support.
 * Properties `list_together` and `plural`: These are intended for use with identical objects, something PunyInform doesn't support.
-* Property `grammar`: This is currently not supported by PunyInform.
 * Propery `number`: This property was added to the Inform library before individual properties were supported. With individual properties available, there is little reason to define this generic property. If you use it in your code, it's automatically created as an individual property. If you use it heavily, you may want to make it a common property. To do this, just add `Property number;` right after including "globals.h".
 * Attribute `male`: If you define an animate object and don't give it `female` or `neuter`, it will be considered male automatically. This is done to leave one more attribute free for the game author's use.
 
@@ -900,7 +899,7 @@ These entry point routines are supported by PunyInform, as described in the DM4.
 | InScope | The et_flag isn't supported. |
 | LookRoutine | |
 | NewRoom | |
-| ParseNoun | |
+| ParseNoun | Unlike in the standard library, this is called _before_ the `parse_name` property. |
 | ParseNumber | |
 | PrintRank | OPTIONAL_FULL_SCORE |
 | PrintTaskName | OPTIONAL_FULL_SCORE + TASKS_PROVIDED |
@@ -1003,7 +1002,7 @@ These are the properties defined by the library:
 | when_open | |
 | with_key | Y |
 
-The properties articles, grammar, list_together, number, plural and short_name_indef, which are supported by the Inform 6 library, are not supported by PunyInform.
+The properties articles, list_together, number, plural and short_name_indef, which are supported by the Inform 6 library, are not supported by PunyInform.
 
 * The `capacity` property doesn't have a default value in PunyInform. To check the capacity of an object, call `ObjectCapacity(object)`. If the object has a value, it's returned (unless the value is a routine, in which case it is executed and the return value is returned). If the object doesn't have a value for capacity, the value `DEFAULT_CAPACITY` is returned. This value is 100, unless you have defined it to be something else.
 
