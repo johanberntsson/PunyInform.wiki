@@ -537,7 +537,8 @@ Some debug verbs take an object or an actor as an argument. The scope for these 
 ```
 #Ifdef DEBUG;
 [ DebugParseNameObject p_obj;
-    if(p_obj ~= RecordPlayer or Record or Robot) rfalse;
+    if(p_obj == RecordPlayer or Record or Robot) rtrue;
+    else rfalse;
 ];
 #Endif;
 
