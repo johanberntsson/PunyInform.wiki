@@ -153,6 +153,14 @@ red book: Taken.
 blue book: Taken.
 ```
 
+## Giving Orders
+
+When giving an order to an non-player character, for example "john, give me the hammer", then only single objects are allowed in the command. Commands such as "john, take all" or "john, take the ball" (when there are more than one ball available, which would normally prompt a disambiguation question) are not allowed and will cause the game to ask you to be more specific.
+
+## Changing the Player
+
+A PunyInform game by default defines an object representing the player, and sets the `player` variable to this object, but the game author can define his own customized object, or even switch player objects mid-game. By setting `CUSTOM_PLAYER_OBJECT` to an object, the game will set `player` to this object instead. For an example on how to switch `player` while running the game, see the change_player.inf file in the howto folder.
+
 ## Capacity
 
 The `capacity` property doesn't have a default value in PunyInform. To check the capacity of an object, call `ObjectCapacity(object)`. If the object has a value, it's returned (unless the value is a routine, in which case it is executed and the return value is returned). If the object doesn't have a value for capacity, the value `DEFAULT_CAPACITY` is returned. This value is 100, unless you have defined it to be something else.
@@ -392,6 +400,8 @@ fake_obj = DirPropToFakeObj(dir_prop);
 There is also an inverse of this function, called FakeObjToDirProp().
 
 Each fake direction object is just a constant. PunyInform recognizes these constants and sets selected_direction and selected_direction_index properly. As far as we can tell, the only use for the fake direction objects is in actions in code as outlined above.
+
+Note that `AllowPushDir` isn't supported. See the pushdir.inf file in the howto folder for an example on how to implement pushing in PunyInform.
 
 ### Disabling directions
 
@@ -881,6 +891,12 @@ These library routines are supported by PunyInform, as described in DM4.
 | WordLength | |
 | WordValue | |
 | YesOrNo | |
+
+These library routines are not supported
+
+| **Library Routine** | **Comment** |
+| --- | --- |
+| AllowPushDir | See "Direction Handling" |
 
 ## Entry Point Routines
 
