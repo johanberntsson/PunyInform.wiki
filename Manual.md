@@ -155,11 +155,11 @@ blue book: Taken.
 
 ## Giving Orders
 
-When giving an order to an non-player character, for example "john, give me the hammer", then only single objects are allowed in the command. Commands such as "john, take all" or "john, take the ball" (when there are more than one ball available, which would normally prompt a disambiguation question) are not allowed and will cause the game to ask you to be more specific.
+When giving an order to an non-player character, for example "john, give me the hammer", then only single, sufficiently specified objects are allowed in the command. Commands such as "john, take all" or "john, take the ball" (when there is more than one ball available, which would normally prompt a disambiguation question) are not allowed and will cause the game to ask you to be more specific.
 
 ## Changing the Player
 
-A PunyInform game by default defines an object representing the player, and sets the `player` variable to this object, but the game author can define his own customized object, or even switch player objects mid-game. By setting `CUSTOM_PLAYER_OBJECT` to an object, the game will set `player` to this object instead. For an example on how to switch `player` while running the game, see the change_player.inf file in the howto folder.
+A PunyInform game by default defines an object `selfobj` representing the player, and sets the `player` variable to this object, but the game author can define their own customized player object, or even switch player objects mid-game. By setting `CUSTOM_PLAYER_OBJECT` to an object, the game will set `player` to this object instead. For an example on how to switch `player` mid-game, see the change_player.inf file in the howto folder.
 
 ## Capacity
 
