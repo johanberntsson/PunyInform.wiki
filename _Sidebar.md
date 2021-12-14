@@ -8,7 +8,6 @@ TABLE OF CONTENTS
   * [Animate Objects](Manual#animate-objects)
   * [Articles](Manual#articles)
   * [Giving Orders](Manual#giving-orders)
-  * [Capacity](Manual#capacity)
   * [Changing the Player](Manual#changing-the-player)
   * [Capacity](Manual#capacity)
   * [Doors](Manual#doors)
