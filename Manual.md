@@ -9,7 +9,7 @@ usepackage{longtable}\setlength{\LTleft}{2em}
 
 _An Inform library for writing compact and fast text adventures._
 
-Version 3.2, 11 November 2021
+Version 3.3, 18 December 2021
 
 &nbsp;
 
@@ -910,7 +910,7 @@ These entry point routines are supported by PunyInform, as described in the DM4.
 | AfterPrompt | |
 | Amusing | |
 | BeforeParsing | |
-| ChooseObjects | |
+| ChooseObjects | OPTIONAL_CHOOSEOBJECTS |
 | DarkToDark | |
 | DeathMessage | |
 | GamePostRoutine | |
