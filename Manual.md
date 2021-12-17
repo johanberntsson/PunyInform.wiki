@@ -598,6 +598,8 @@ The optional parts of PunyLib can be enabled with these constants:
 | | | |
 | OPTIONAL_PRINT_ SCENERY_CONTENTS | 80 | Have Look show what is in/on containers and supporters which have the scenery attribute. |
 | | | |
+| OPTIONAL_ CHOOSEOBJECTS | 42 | Add ChooseObjects functionality. |
+| | | |
 | OPTIONAL_PROVIDE_ UNDO | 212 | Add undo functionality (z5 and z8 only). |
 | | | |
 | OPTIONAL_REACTIVE_ PARSE_NAME | 8 | Let objects which provide `parse_name` have the `reactive` attribute. See [The reactive attribute](#the-reactive-attribute) for instructions on how to use it. |
