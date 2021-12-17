@@ -908,6 +908,7 @@ These entry point routines are supported by PunyInform, as described in the DM4.
 | AfterPrompt | |
 | Amusing | |
 | BeforeParsing | |
+| ChooseObjects | |
 | DarkToDark | |
 | DeathMessage | |
 | GamePostRoutine | |
@@ -928,7 +929,6 @@ These entry point routines are not supported
 
 | **Entry Point Routine** | **Comment** |
 | --- | --- |
-| ChooseObjects | The parser internals differ too much |
 | ParserError | The parser internals differ too much |
 
 ## PunyInform Entry Point Routines
