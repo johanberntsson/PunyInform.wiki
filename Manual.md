@@ -980,9 +980,10 @@ These public routines are provided by PunyInform, but not by the standard librar
 | **Routine Name** | **Comment** |
 | --- | --- |
 | CObjIs | Printing-rule |
+| IsAreString | See [Printing the Contents of an Object](#printing-the-contents-of-an-object) |
 | OnOff | Printing-rule |
 | ObjectCapacity | See [Capacity](#capacity) |
-| PrintContents | |
+| PrintContents | See [Printing the Contents of an Object](#printing-the-contents-of-an-object) |
 | PrintMsg | |
 | RunTimeError | |
 
