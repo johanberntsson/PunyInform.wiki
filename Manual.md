@@ -328,17 +328,19 @@ IMPORTANT: If you have defined a constant to replace a certain error message wit
 
 ## Printing the Contents of an Object
 
-The standard library provides the routine `WriteListFrom()`. PunyInform provides `PrintContents()` instead. While not quite as versatile as WriteListFrom, it's meant to be easy to use, easy to remember how to use, and powerful enough to cover the needs for most situations. This is how it works:
+The standard library provides the routine `WriteListFrom()`. PunyInform provides `PrintContents()` instead. While not as versatile as WriteListFrom, it's meant to be easy to use, easy to remember how to use, and powerful enough to cover the needs for most situations. This is how it works:
 
 ```
 PrintContents(p_first_text, p_obj, p_check_workflag); 
-Print what's in/on p_obj recursively.
+Print what's in/on p_obj recursively, or decide if the contents should
+be prefixed by "is" or "are".
 
 p_first_text:
      A string containing a message to be printed before printing
      the first item in/on p_obj. Can also be 0 to not print a
      text, or a routine, which will then be called with p_obj as
-     an argument.
+     an argument, or 1 to not print anything but investigate 
+     contents (see Return value).
 p_obj: 
      The container/supporter/person whose contents we want to list.
 p_check_workflag:
@@ -346,11 +348,24 @@ p_check_workflag:
      rule only applies on the top level.
 Return value:
      true if any items were printed, false if not.
+     If p_first_text == 1, instead return the plural-factor for 
+     the printable contents (0 = No contents, 1 = Contains a 
+     single, non-pluralname object, 2 = Contains a pluralname 
+     object or multiple objects.) 
 ```
 
 Typical usage:
 ```
 if(PrintContents("On the table you can see ", OakTable)) print ".";
+```
+or:
+```
+plural = PrintContents(1, OakTable);
+if(plural) {
+    print "On the table";
+    PrintContents(IsAreString(plural), OakTable));
+    print ".";
+}
 ```
 
 ## Direction Handling
