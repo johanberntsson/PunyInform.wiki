@@ -154,8 +154,7 @@ blue book: Taken.
 ```
 ## Inventory
 
-Inventory is 
-
+Inventory is in wide mode by default. This is controlled with the global variable `inventory_style`. Set it to 0 for tall mode or 1 for wide mode. If you want to allow the player to control this with commands "inventory wide" and "inventory tall", define the constant `OPTIONAL_FLEXIBLE_INVENTORY`. Unlike the standard library, switching modes is handled by the `##Inv` action - there are no actions just for switching mode.
 
 ## Giving Orders
 
@@ -600,6 +599,8 @@ The optional parts of PunyLib can be enabled with these constants:
 | OPTIONAL_ EXTENDED_ METAVERBS | 940 | Add a set of less important, but nice to have, meta verbs to the grammar. |
 | | | |
 | OPTIONAL_ EXTENDED_ VERBSET | 2152 | Add a set of less important, but nice to have, verbs to the grammar. |
+| | | |
+| OPTIONAL_FLEXIBLE_ INVENTORY | 60 | Allow the player to type "inventory tall/wide" to switch inventory mode. |
 | | | |
 | OPTIONAL_FULL_ DIRECTIONS | 112 | Include directions NW, SW, NE and SE. Including them also makes the parsing process slightly slower in z3 mode. |
 | | | |
