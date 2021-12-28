@@ -334,9 +334,10 @@ IMPORTANT: If you have defined a constant to replace a certain error message wit
 The standard library provides the routine `WriteListFrom()`. PunyInform provides `PrintContents()` instead. While not as versatile as WriteListFrom, it's meant to be easy to use, easy to remember how to use, and powerful enough to cover the needs for most situations. This is how it works:
 
 ```
-PrintContents(p_first_text, p_obj, p_check_workflag); 
-Print what's in/on p_obj recursively, or decide if the contents should
-be prefixed by "is" or "are".
+PrintContents(p_first_text, p_obj, p_style); 
+Print what's in/on p_obj recursively, or decide if there are any 
+contents to be printed and if so, if they should be prefixed by 
+"is" or "are".
 
 p_first_text:
      A string containing a message to be printed before printing
@@ -346,9 +347,13 @@ p_first_text:
      contents (see Return value).
 p_obj: 
      The container/supporter/person whose contents we want to list.
-p_check_workflag:
-     If true, only list objects which have the workflag set (this
-     rule only applies on the top level.
+p_style:
+     Add together 0 or more of the following values:
+     ISARE_BIT: Print "is " or "are " before the first object.
+     NEWLINE_BIT: Print a newline before each object and indent objects.
+     WORKFLAG_BIT: On the top level, only print objects that have the
+       workflag attribute set.
+
 Return value:
      true if any items were printed, false if not.
      If p_first_text == 1, instead return the plural-factor for 
@@ -357,18 +362,12 @@ Return value:
      object or multiple objects.) 
 ```
 
-Typical usage:
+Some examples of typical usage:
 ```
 if(PrintContents("On the table you can see ", OakTable)) print ".";
-```
-or:
-```
-plural = PrintContents(1, OakTable);
-if(plural) {
-    print "On the table";
-    PrintContents(IsAreString(plural), OakTable));
-    print ".";
-}
+else print "There's nothing on the table.";
+
+if(PrintContents("On the table ", OakTable, ISARE_BIT)) print ".";
 ```
 
 ## Direction Handling
