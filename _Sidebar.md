@@ -7,6 +7,7 @@ TABLE OF CONTENTS
   * [Moving Objects](Manual#moving-objects)
   * [Animate Objects](Manual#animate-objects)
   * [Articles](Manual#articles)
+  * [Inventory](Manual#inventory)
   * [Giving Orders](Manual#giving-orders)
   * [Changing the Player](Manual#changing-the-player)
   * [Capacity](Manual#capacity)
