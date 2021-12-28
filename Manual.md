@@ -599,7 +599,7 @@ The optional parts of PunyLib can be enabled with these constants:
 | | | |
 | OPTIONAL_ EXTENDED_ VERBSET | 2152 | Add a set of less important, but nice to have, verbs to the grammar. |
 | | | |
-| OPTIONAL_FLEXIBLE_ INVENTORY | 60 | Allow the player to type "inventory tall/wide" to switch inventory mode. |
+| OPTIONAL_FLEXIBLE_ INVENTORY | 68 | Allow the player to type "inventory tall/wide" to switch inventory mode. |
 | | | |
 | OPTIONAL_FULL_ DIRECTIONS | 112 | Include directions NW, SW, NE and SE. Including them also makes the parsing process slightly slower in z3 mode. |
 | | | |
