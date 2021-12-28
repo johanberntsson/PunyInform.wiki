@@ -152,6 +152,10 @@ Dropped.
 red book: Taken.
 blue book: Taken.
 ```
+## Inventory
+
+Inventory is 
+
 
 ## Giving Orders
 
