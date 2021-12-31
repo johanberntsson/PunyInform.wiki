@@ -703,15 +703,15 @@ PunyInform keeps the library code size down by only providing the most fundament
 
 ## cheap_scenery
 
-This library extension provides a way to implement simple scenery objects which can only be examined, using just a single object for the entire game. This helps keep both the object count and the dynamic memory usage down. For z3 games, which can only hold a total of 255 objects, this is even more important. To use it, include ext_cheap_scenery.h after globals.h. Then add a property called cheap_scenery to the locations where you want to add cheap scenery objects. You can add up to ten cheap scenery objects to one location in this way. For each scenery object specify, in this order: one adjective, one noun, and one description string or a routine to print one. Instead of an adjective, you may give a synonym to the noun. If no adjective or synonym is needed, use the value 1 in that position. For more complex names, give 2 in the adjective position and a routine to work like a `parse_name` routine in the noun position.
+This library extension provides a way to implement simple scenery objects which can only be examined, using just a single object for the entire game. This helps keep both the object count and the dynamic memory usage down. For z3 games, which can only hold a total of 255 objects, this is even more important. To use it, include ext_cheap_scenery.h after globals.h. Then add a property called `cheap_scenery` to the locations where you want to add cheap scenery objects. You can add up to ten cheap scenery objects to one location in this way. For each scenery object specify three values, in this order: one adjective, one noun, and one description string or a routine to print one. Instead of an adjective, you may give a synonym to the noun. If no adjective or synonym is needed, use the value 1 in that position. For more complex names, give 2 in the adjective position and a routine to work like a `parse_name` routine in the noun position.
 
-Note: If you want to use this library extension in a Z-code version 3 game, you must NOT declare cheap_scenery as a common property, or it will only be able to hold one scenery object instead of ten. For z5 and z8, you can declare it as a common property if you like, or let it be an individual property.
+Note: If you want to use this library extension in a Z-code version 3 game, you must NOT declare `cheap_scenery` as a common property, or it will only be able to hold one scenery object instead of ten. For z5 and z8, you can declare it as a common property if you like, or let it be an individual property.
 
 If you want to use the same description for a scenery object in several locations, declare a constant to hold that string, and refer to the constant in each location.
 
-Before including this extension, you can also define a string or routine called SceneryReply. If you do, it will be used whenever the player does something to a scenery object other than examining it. If it is a string, it is printed. If it is a routine it is called. If the routine prints something, it should return true, otherwise false. The routine is called with two parameters - the words which are listed in the cheap_scenery property as referring to the object that was matched. Note that this may not be exactly what the player typed, e.g. the player may have typed "examine water" but the words listen in the property are 'blue' 'water'. In this case, the first parameter will be 'blue' and the second 'water'.
+Before including this extension, you can also define a string or routine called `SceneryReply`. If you do, it will be used whenever the player does something to a scenery object other than examining it. If it is a string, it is printed. If it is a routine it is called. If the routine prints something, it should return `true`, otherwise `false`. The routine is called with two parameters - the words which are listed in the `cheap_scenery` property as referring to the object that was matched. Note that this may not be exactly what the player typed, e.g. the player may have typed "examine water" but the words listen in the property are 'blue' 'water'. In this case, the first parameter will be 'blue' and the second 'water'.
 
-If constant RUNTIME_ERRORS is defined and has a value greater than 0, the extension will complain about programming mistakes it finds in the cheap_scenery data in rooms. Otherwise, it will keep silent.
+If constant `RUNTIME_ERRORS` is defined and has a value greater than 0, the extension will complain about programming mistakes it finds in the `cheap_scenery` data in rooms. Otherwise, it will keep silent.
 
 Note: If you include this extension, you must either declare `cheap_scenery` as a common property, or use it as an individual property in at least one object, or you will get a compilation error (No such constant as "cheap_scenery").
 
@@ -754,7 +754,7 @@ Object RiverBank "River Bank"
 
 Flags is a mechanism for keeping track of story progression. If you choose to use flags, four procedures with a total size of about 165 bytes are added to the story file. Also, an eight byte array is added to static memory, and one byte is added to dynamic memory for every eight flags. All in all this is a very memory-efficient way of keeping track of progress.
 
-If you want to use flags, after including globals.h, set the constant FLAG_COUNT to the number of flags you need, and then include ext_flags.h.
+If you want to use flags, after including globals.h, set the constant `FLAG_COUNT` to the number of flags you need, and then include ext_flags.h.
 
 You then specify a constant for each flag, like this:
 
@@ -766,14 +766,14 @@ You then specify a constant for each flag, like this:
 
 You get the idea – you give each flag a symbolic name so it's somewhat obvious what it does. Note that the first flag is flag #0, not flag #1.
 
-Setting a flag on or off means calling the routine SetFlag(flag#) or ClearFlag(flag#)
+Setting a flag on or off means calling the routine `SetFlag` or `ClearFlag`
 
-To indicate that the player has saved the cat, call SetFlag(F_SAVED_CAT), and to turn off that flag, call ClearFlag(F_SAVED_CAT).
+To indicate that the player has saved the cat, call `SetFlag(F_SAVED_CAT)`, and to turn off that flag, call `ClearFlag(F_SAVED_CAT)`.
 
-Testing a flag is accomplished by calling FlagIsSet or FlagIsClear. So if you have a piece of code that should only be run if the parrot has been fed, you would enclose it in an
+Testing a flag is accomplished by calling `FlagIsSet` or `FlagIsClear`. So if you have a piece of code that should only be run if the parrot has been fed, you would enclose it in an
 `if(FlagIsSet(F_FED_PARROT)) { ... };` statement.
 
-Naturally, you can test if a flag is clear by calling FlagIsClear instead.
+Naturally, you can test if a flag is clear by calling `FlagIsClear` instead.
 
 ## menu
 
