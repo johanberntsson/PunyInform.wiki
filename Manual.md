@@ -746,8 +746,10 @@ Object RiverBank "River Bank"
             'blue' 'water' SCN_WATER
             'bird' 'birds' "They seem so carefree."
             CS_NO_ADJ 'sun' SCN_SUN
-            CS_PARSE_NAME [ i; while(NextWord() == 'huge' or 'car' or 'park') i++; return i;] "Nice!"
-            'floor' 'ground' "This is weird - the ground is quite dry here, despite the heavy rain yesterday."
+            CS_PARSE_NAME [ i; while(NextWord() == 'huge' or 'car' or 'park') 
+                               i++; return i;] "Nice!"
+            'floor' 'ground' "This is weird - the ground is quite dry here, 
+                               despite the heavy rain yesterday."
             CS_ADD_LIST RiverBank (outside_scenery),
         outside_scenery
             CS_NO_ADJ 'air' "The air is so refershing in the mountains!"
