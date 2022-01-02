@@ -703,7 +703,7 @@ PunyInform keeps the library code size down by only providing the most fundament
 
 ## cheap_scenery
 
-This library extension provides a way to implement simple scenery objects which can only be examined, using just a single object for the entire game. This helps keep both the object count and the dynamic memory usage down. For z3 games, which can only hold a total of 255 objects, this is even more important. To use it, include ext_cheap_scenery.h after globals.h. Then add a property called `cheap_scenery` to the locations where you want to add cheap scenery objects. You can add up to ten cheap scenery objects to one location in this way. For each scenery object specify three values, in this order: one adjective, one noun, and one description string or a routine to print one. Instead of an adjective, you may give a synonym to the noun. If no adjective or synonym is needed, use the value 1 in that position. For more complex names, give 2 in the adjective position and a routine to work like a `parse_name` routine in the noun position.
+This library extension provides a way to implement simple scenery objects which can only be examined, using just a single object for the entire game. This helps keep both the object count and the dynamic memory usage down. For z3 games, which can only hold a total of 255 objects, this is even more important. To use it, include ext_cheap_scenery.h after globals.h. Then add a property called `cheap_scenery` to the locations where you want to add cheap scenery objects. You can add up to ten cheap scenery objects to one location in this way. For each scenery object specify three values, in this order: one adjective, one noun, and one description string or a routine to print one. Instead of an adjective, you may give a synonym to the noun. If no adjective or synonym is needed, use the `CS_NO_ADJ` ( = 1) in that position. For more complex names, give `CS_PARSE_NAME` ( = 2) in the adjective position and a routine to work like a `parse_name` routine in the noun position. Finally, you can add a list stored in a property in the same or another object, by giving the value `CS_ADD_LIST` ( = 3), followed by an object ID and a property name (put the property name within parentheses to avoid compiler warnings).
 
 Note: If you want to use this library extension in a Z-code version 3 game, you must NOT declare `cheap_scenery` as a common property, or it will only be able to hold one scenery object instead of ten. For z5 and z8, you can declare it as a common property if you like, or let it be an individual property.
 
@@ -745,8 +745,9 @@ Object RiverBank "River Bank"
         cheap_scenery
             'blue' 'water' SCN_WATER
             'bird' 'birds' "They seem so carefree."
-            1 'sun' SCN_SUN
-            2 [ i; while(NextWord() == 'huge' or 'car' or 'park') i++; return i;] "Nice!",
+            CS_NO_ADJ 'sun' SCN_SUN
+            CS_PARSE_NAME [ i; while(NextWord() == 'huge' or 'car' or 'park') i++; return i;] "Nice!"
+            CS_ADD_LIST CarPark (outside_scenery),
     has light;
 ```
 
