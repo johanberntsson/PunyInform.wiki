@@ -685,7 +685,7 @@ A common property is created by declaring it with
 
 Property _propertyname_;
 
-To access a property, you write object._propertyname_, like this:
+To access a property, you write _object.propertyname_, like this:
 
 ```
 Dog.description = "The dog looks sleepy.";
