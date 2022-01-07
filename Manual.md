@@ -95,7 +95,7 @@ Meta actions: ActionsOn, ActionsOff, GoNear, Pronouns, Purloin, RandomSeed, Rout
 
 ### UNDO
 
-Adding OPTIONAL_PROVIDE_UNDO activates the 'undo' command, which can be used on interpreter that support undo. Note that undo is not supported in z3 games.
+Defining OPTIONAL_PROVIDE_UNDO activates the 'undo' command, which can be used on interpreters that support undo. This will also make the library mention undo as an option if the player dies/loses. If DEATH_MENTION_UNDO is defined, the option to use undo is always mentioned when the game ends, even if the player has won. Note that undo is not supported in z3 games.
 
 ## Moving objects
 
@@ -1196,7 +1196,6 @@ These constants are used in the Inform standard library and are listed in DM4, b
 | ANIMA_PE | 
 | ASKSCOPE_PE | 
 | CANTSEE_PE | 
-| DEATH_MENTION_UNDO | 
 | EACHTURN_REASON | 
 | ELEMENTARY_TT | 
 | EXCEPT_PE | 
