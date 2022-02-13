@@ -794,48 +794,48 @@ be able to talk to must provide the property `talk_start`.
 
 To initialise the system, either:
 
-(a) (more convenient) In your Initialise routine , call InitTalk()
+* A: (more convenient) In your Initialise routine , call `InitTalk()`
     OR
-(b) (better performance):
-  1. Compile the game in DEBUG mode
+* B: (better performance):
+  1. Compile the game in `DEBUG` mode
   2. Run the game and type "TALK SETUP"
-  3. Enter the printed values into the talk_start property for each NPC
-  4. Define the constant NO_INITTALK to skip the InitTalk routine, as it
+  3. Enter the printed values into the `talk_start` property for each NPC
+  4. Define the constant `NO_INITTALK` to skip the `InitTalk` routine, as it
      won't be needed.
-  5. If you add or remove any values in talk_array, comment out the
-     NO_INITTALK constant and go to step 1 again.
+  5. If you add or remove any values in `talk_array`, comment out the
+     `NO_INITTALK` constant and go to step 1 again.
 
-Recommendation: Stick to (a) until your game is ready for release, then switch
-to (b). This makes the game start a little faster and saves some bytes.
+Recommendation: Stick to (A) until your game is ready for release, then switch
+to (B). This makes the game start a little faster and saves some bytes.
 
+### Talk topics
 A talk topic has the following form:
 
 ```
 STATUS [ID] TOPIC PLAYERSAYS NPCSAYS [FLAGREF|UNLOCKREF|ROUTINE]*
 ```
 
-`[]` = Optional
-`*` = can be more than one
+* `[]` = Optional
+* `*` = can be more than one
 
-*STATUS* is either 0 ( = TM_INACTIVE = not active) or
-  30 ( = TM_ACTIVE  = active) or 31 ( = TM_STALE, has been used).
-*ID* is a number (300-600) which can be used as a reference to activate
-  the topic in code or using an UNLOCKREF in talk_array. Note that IDs are
+* *STATUS* is either 0 ( = `TM_INACTIVE` = not active) or 30 ( = `TM_ACTIVE`  = active) or 31 ( = `TM_STALE`, has been used).
+* *ID* is a number (300-600) which can be used as a reference to activate
+  the topic in code or using an *UNLOCKREF* in `talk_array`. Note that IDs are
   local to the NPC - two different NPCs can use the same ID for different
   topics without risk of confusion.
-TOPIC is a string or routine for the topic name
-PLAYERSAYS is a string or routine for what the player says
-NPCSAYS is a string or routine for what the NPC replies
-FLAGREF is a number 32-299 for a flag to be set (In order to use this,
+* *TOPIC* is a string or routine for the topic name
+* *PLAYERSAYS* is a string or routine for what the player says
+* *NPCSAYS* is a string or routine for what the NPC replies
+* *FLAGREF* is a number 32-299 for a flag to be set (In order to use this,
    you must include ext_flags.h before including ext_talk_menu.h)
-UNLOCKREF is either a topic ID (300-500) or a relative reference to a topic
+* *UNLOCKREF* is either a topic ID (300-600) or a relative reference to a topic
    (1 to 29) that is activated by this topic. 1 means the next topic,
    2 the topic after that etc. The target topic has to have status
-   TM_INACTIVE (= 0) or TM_ACTIVE (= 30) for this to work. When a topic
-   is used, it is set to status TM_STALE, and the only way to activate it
-   when it's stale is to call ReActivateTopic.
-ROUTINE is a routine to be run. In this routine, the global variable
-   current_talker refers to the NPC being talked to.
+   `TM_INACTIVE` (= 0) or `TM_ACTIVE` (= 30) for this to work. When a topic
+   is used, it is set to status `TM_STALE`, and the only way to activate it
+   when it's stale is to call `ReActivateTopic`.
+* *ROUTINE* is the name of a routine to be run. In this routine, the global variable
+   `current_talker` refers to the NPC being talked to.
 
 Example of an array giving Linda one active topic (Weather), which will
 activate the next topic (Heat) and the topic with ID 300 (Herself):
