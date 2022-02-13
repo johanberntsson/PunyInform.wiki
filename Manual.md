@@ -703,6 +703,8 @@ PunyInform keeps the library code size down by only providing the most fundament
 
 ## cheap_scenery
 
+(Can also be used with the standard library)
+
 This library extension provides a way to implement simple scenery objects which can only be examined, using just a single object for the entire game. This helps keep both the object count and the dynamic memory usage down. For z3 games, which can only hold a total of 255 objects, this is even more important. To use it, include ext_cheap_scenery.h after globals.h. Then add a property called `cheap_scenery` to the locations where you want to add cheap scenery objects. You can add up to ten cheap scenery objects to one location in this way. For each scenery object specify three values, in this order: one adjective, one noun, and one description string or a routine to print one. Instead of an adjective, you may give a synonym to the noun. If no adjective or synonym is needed, use the `CS_NO_ADJ` ( = 1) in that position. For more complex names, give `CS_PARSE_NAME` ( = 2) in the adjective position and a routine to work like a `parse_name` routine in the noun position. Finally, you can add a list stored in a property in the same or another object, by giving the value `CS_ADD_LIST` ( = 3), followed by an object ID and a property name (put the property name within parentheses to avoid compiler warnings). You typically want to use a list like this to give general descriptions for scenery objects in a group of locations. If you want an exception for a certain scenery object in one location, just give it a different description *before* linking to the general list (See "Example usage" below).
 
 Note: If you want to use this library extension in a Z-code version 3 game, you must NOT declare `cheap_scenery` as a common property, or it will only be able to hold one scenery object instead of ten. For z5 and z8, you can declare it as a common property if you like, or let it be an individual property.
@@ -759,6 +761,8 @@ Object RiverBank "River Bank"
 
 ## flags
 
+(Can also be used with the standard library)
+
 Flags is a mechanism for keeping track of story progression. If you choose to use flags, four procedures with a total size of about 165 bytes are added to the story file. Also, an eight byte array is added to static memory, and one byte is added to dynamic memory for every eight flags. All in all this is a very memory-efficient way of keeping track of progress.
 
 If you want to use flags, after including globals.h, set the constant `FLAG_COUNT` to the number of flags you need, and then include ext_flags.h.
@@ -783,6 +787,8 @@ Testing a flag is accomplished by calling `FlagIsSet` or `FlagIsClear`. So if yo
 Naturally, you can test if a flag is clear by calling `FlagIsClear` instead.
 
 ## talk_menu
+
+(Can also be used with the standard library, when compiling to Z-code)
 
 This extension lets you define a set of topics for each character which the player can talk to him or her about. The player can type "TALK TO (someone)" and get a menu of topics they can talk about. Each topic can unlock new topics, set flags (if you include ext_flags.h), and run routines.
 
