@@ -786,29 +786,17 @@ Naturally, you can test if a flag is clear by calling `FlagIsClear` instead.
 
 This extension lets you define a set of topics which each character can talk about. The player can type "TALK TO (someone)" and get a menu of topics they can talk about. Each topic can unlock new topics, set flags (if you include ext_flags.h).
 
+### Setup
+
 To use this extension, define a word array called `talk_array` somewhere in
 your source code. For each NPC the player should be able to talk to, add a section
-starting with `TM_NPC` and the NPCs object ID. Then add one or more conversation
+starting with `TM_NPC` and the NPCs object ID. Then add one or more talk
 topics. End the array with `TM_NPC 0`. Also, each NPC which the player should
-be able to talk to must provide the property `talk_start`.
-
-To initialise the system, either:
-
-* A: (more convenient) In your Initialise routine , call `InitTalk()`
-    OR
-* B: (better performance):
-  1. Compile the game in `DEBUG` mode
-  2. Run the game and type "TALK SETUP"
-  3. Enter the printed values into the `talk_start` property for each NPC
-  4. Define the constant `NO_INITTALK` to skip the `InitTalk` routine, as it
-     won't be needed.
-  5. If you add or remove any values in `talk_array`, comment out the
-     `NO_INITTALK` constant and go to step 1 again.
-
-Recommendation: Stick to (A) until your game is ready for release, then switch
-to (B). This makes the game start a little faster and saves some bytes.
+be able to talk to must provide the property `talk_start`. 
+In `Initialise`, add a call to `InitTalk()` (see [talk_menu initilisation](#talk-menu-initialisation) for other options)
 
 ### Talk topics
+
 A talk topic has the following form:
 
 ```
@@ -884,6 +872,25 @@ If you call these routines with DEBUG defined *and* RUNTIME_ERRORS > 0, you
 default when compiling in DEBUG mode)
 will be notified whenever a problem is detected. As usual, use
 RUNTIME_ERRORS = 2 to get the maximum amount of information. (This is the
+
+### talk_menu initialisation
+
+To initialise the system, either:
+
+* A: (more convenient) 
+  1. In your Initialise routine , call `InitTalk()`
+    OR
+* B: (better performance):
+  1. Compile the game in `DEBUG` mode
+  2. Run the game and type "TALK SETUP"
+  3. Enter the printed values into the `talk_start` property for each NPC
+  4. Define the constant `NO_INITTALK` to skip the `InitTalk` routine, as it
+     won't be needed.
+  5. If you add or remove any values in `talk_array`, comment out the
+     `NO_INITTALK` constant and go to step 1 again.
+
+Recommendation: Stick to (A) until your game is ready for release, then switch
+to (B). This makes the game start a little faster and saves some bytes.
 
 
 ## menu
@@ -1029,7 +1036,7 @@ These library routines are not supported
 
 | **Library Routine** | **Comment** |
 | --- | --- |
-| AllowPushDir | See "Direction Handling" |
+| AllowPushDir | See [Direction Handling](#direction-handling) |
 
 ## Entry Point Routines
 
