@@ -37,6 +37,7 @@ TABLE OF CONTENTS
 * [Extensions](Manual#extensions)
   * [cheap_scenery](Manual#cheap_scenery)
   * [flags](Manual#flags)
+  * [talk_menu](Manual#talk_menu)
   * [menu](Manual#menu)
   * [quote_box](Manual#quote_box)
   * [waittime](Manual#waittime)
