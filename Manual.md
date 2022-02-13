@@ -903,6 +903,9 @@ To initialise the system, either:
 Recommendation: Stick to (A) until your game is ready for release, then switch
 to (B). This makes the game start a little faster and saves some bytes.
 
+### talk_menu example
+
+There is an example game in the PunyInform distribution that uses the talk_menu extension, in the file howto/talk_menu.inf.
 
 ## menu
 
