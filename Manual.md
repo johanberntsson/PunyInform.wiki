@@ -782,7 +782,7 @@ Testing a flag is accomplished by calling `FlagIsSet` or `FlagIsClear`. So if yo
 
 Naturally, you can test if a flag is clear by calling `FlagIsClear` instead.
 
-## menu_talk
+## talk_menu
 
 This extension lets you define a set of topics which each character can talk about. The player can type "TALK TO (someone)" and get a menu of topics they can talk about. Each topic can unlock new topics, set flags (if you include ext_flags.h).
 
@@ -793,7 +793,7 @@ your source code. For each NPC the player should be able to talk to, add a secti
 starting with `TM_NPC` and the NPCs object ID. Then add one or more talk
 topics. End the array with `TM_NPC 0`. Also, each NPC which the player should
 be able to talk to must provide the property `talk_start`. 
-In `Initialise`, add a call to `InitTalk()` (see [talk_menu initilisation](#talk-menu-initialisation) for other options)
+In `Initialise`, add a call to `InitTalk()` (see [talk_menu initilisation](#talk_menu-initialisation) for other options)
 
 ### Talk topics
 
