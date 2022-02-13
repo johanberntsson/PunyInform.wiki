@@ -782,6 +782,110 @@ Testing a flag is accomplished by calling `FlagIsSet` or `FlagIsClear`. So if yo
 
 Naturally, you can test if a flag is clear by calling `FlagIsClear` instead.
 
+## menu_talk
+
+This extension lets you define a set of topics which each character can talk about. The player can type "TALK TO (someone)" and get a menu of topics they can talk about. Each topic can unlock new topics, set flags (if you include ext_flags.h).
+
+To use this extension, define a word array called `talk_array` somewhere in
+your source code. For each NPC the player should be able to talk to, add a section
+starting with `TM_NPC` and the NPCs object ID. Then add one or more conversation
+topics. End the array with `TM_NPC 0`. Also, each NPC which the player should
+be able to talk to must provide the property `talk_start`.
+
+To initialise the system, either:
+
+(a) (more convenient) In your Initialise routine , call InitTalk()
+    OR
+(b) (better performance):
+  1. Compile the game in DEBUG mode
+  2. Run the game and type "TALK SETUP"
+  3. Enter the printed values into the talk_start property for each NPC
+  4. Define the constant NO_INITTALK to skip the InitTalk routine, as it
+     won't be needed.
+  5. If you add or remove any values in talk_array, comment out the
+     NO_INITTALK constant and go to step 1 again.
+
+Recommendation: Stick to (a) until your game is ready for release, then switch
+to (b). This makes the game start a little faster and saves some bytes.
+
+A talk topic has the following form:
+
+```
+STATUS [ID] TOPIC PLAYERSAYS NPCSAYS [FLAGREF|UNLOCKREF|ROUTINE]*
+```
+
+`[]` = Optional
+`*` = can be more than one
+
+*STATUS* is either 0 ( = TM_INACTIVE = not active) or
+  30 ( = TM_ACTIVE  = active) or 31 ( = TM_STALE, has been used).
+*ID* is a number (300-600) which can be used as a reference to activate
+  the topic in code or using an UNLOCKREF in talk_array. Note that IDs are
+  local to the NPC - two different NPCs can use the same ID for different
+  topics without risk of confusion.
+TOPIC is a string or routine for the topic name
+PLAYERSAYS is a string or routine for what the player says
+NPCSAYS is a string or routine for what the NPC replies
+FLAGREF is a number 32-299 for a flag to be set (In order to use this,
+   you must include ext_flags.h before including ext_talk_menu.h)
+UNLOCKREF is either a topic ID (300-500) or a relative reference to a topic
+   (1 to 29) that is activated by this topic. 1 means the next topic,
+   2 the topic after that etc. The target topic has to have status
+   TM_INACTIVE (= 0) or TM_ACTIVE (= 30) for this to work. When a topic
+   is used, it is set to status TM_STALE, and the only way to activate it
+   when it's stale is to call ReActivateTopic.
+ROUTINE is a routine to be run. In this routine, the global variable
+   current_talker refers to the NPC being talked to.
+
+Example of an array giving Linda one active topic (Weather), which will
+activate the next topic (Heat) and the topic with ID 300 (Herself):
+
+Array talk_array -->
+TM_NPC Linda
+0 300 "Herself" "Tell me more about yourself!" "I'm just an average girl."
+30 "Weather" "How do you like the weather?" "It's too hot for me." 1 300
+0 "Heat" "Say, don't you like hot weather?" "No, I prefer it cold."
+TM_NPC 0;
+
+If you find that you need more topic IDs, or more flags, you can define which
+number should be the lowest one to be considered an ID (32-600, default is
+300) by defining the constant TM_FIRST_ID, i.e. to get 100 more IDs and
+100 less flags, do this before including ext_talk_menu.h:
+
+Constant TM_FIRST_ID = 200; ! 32-199 are now flags, and 200-600 are IDs
+
+Should you find that you need both a lot of flags and a lot of topic IDs,
+you can:
+
+1. Make sure all routines you refer to in your talk_array are defined *after*
+   including all library files.
+2: Set the constant TM_LAST_ID to 2000. Instead of 300-600, you can now use
+   300-2000 for topic IDs.
+3. In conjuction with this, you can also use TM_FIRST_ID to define where
+   flags end and topic IDs begin.
+
+Apart from activating topics using UNLOCKREFs in the talk_array, you can also
+use these routines:
+InitTalk()
+  Must be called before the player starts their first conversation, or code
+  calls any of the other procedures. Calling it in Initialise is a good idea.
+ActivateTopic(NPC, topic) => true for success, false for fail
+  Activates the topic if it's currently inactive or active (not stale!).
+ReActivateTopic(NPC, topic) => true for success, false for fail
+  Activates the topic, regardless of its status.
+InactivateTopic(NPC, topic) => true for success, false for fail
+  Inactivates the topic if it's currently inactive or active (not stale!).
+ReInactivateTopic(NPC, topic) => true for success, false for fail
+  Inactivates the topic, regardless of its status.
+GetTopicStatus(NPC, topic) => topic status (TM_INACTIVE, TM_ACTIVE, TM_STALE)
+  Returns the status of the topic.
+
+If you call these routines with DEBUG defined *and* RUNTIME_ERRORS > 0, you
+default when compiling in DEBUG mode)
+will be notified whenever a problem is detected. As usual, use
+RUNTIME_ERRORS = 2 to get the maximum amount of information. (This is the
+
+
 ## menu
 
 This is an extension to let games show a menu of text options (for instance, when producing instructions which have several topics, or when giving clues). This can be done with the `DoMenu` routine, which is very similar to the DoMenu in the standard Inform library. In version 3 mode it will create a simple text version instead because of technical limitations.
