@@ -825,53 +825,61 @@ STATUS [ID] TOPIC PLAYERSAYS NPCSAYS [FLAGREF|UNLOCKREF|ROUTINE]*
 * *ROUTINE* is the name of a routine to be run. In this routine, the global variable
    `current_talker` refers to the NPC being talked to.
 
+### A sample talk_array
+
 Example of an array giving Linda one active topic (Weather), which will
 activate the next topic (Heat) and the topic with ID 300 (Herself):
 
+```
 Array talk_array -->
 TM_NPC Linda
 0 300 "Herself" "Tell me more about yourself!" "I'm just an average girl."
 30 "Weather" "How do you like the weather?" "It's too hot for me." 1 300
 0 "Heat" "Say, don't you like hot weather?" "No, I prefer it cold."
 TM_NPC 0;
+```
+
+### Allowing for more flags and/or topic IDs
 
 If you find that you need more topic IDs, or more flags, you can define which
 number should be the lowest one to be considered an ID (32-600, default is
-300) by defining the constant TM_FIRST_ID, i.e. to get 100 more IDs and
+300) by defining the constant `TM_FIRST_ID`, i.e. to get 100 more IDs and
 100 less flags, do this before including ext_talk_menu.h:
 
-Constant TM_FIRST_ID = 200; ! 32-199 are now flags, and 200-600 are IDs
+```
+Constant TM_FIRST_ID = 200; ! 32-199 are now flags, while 200-600 are IDs
+```
 
 Should you find that you need both a lot of flags and a lot of topic IDs,
 you can:
 
-1. Make sure all routines you refer to in your talk_array are defined *after*
+1. Make sure all routines you refer to in `talk_array` are defined *after*
    including all library files.
-2: Set the constant TM_LAST_ID to 2000. Instead of 300-600, you can now use
+2: Set the constant `TM_LAST_ID` to 2000. Instead of 300-600, you can now use
    300-2000 for topic IDs.
 3. In conjuction with this, you can also use TM_FIRST_ID to define where
    flags end and topic IDs begin.
 
 Apart from activating topics using UNLOCKREFs in the talk_array, you can also
 use these routines:
-InitTalk()
+
+* `InitTalk()`:
   Must be called before the player starts their first conversation, or code
   calls any of the other procedures. Calling it in Initialise is a good idea.
-ActivateTopic(NPC, topic) => true for success, false for fail
+* `ActivateTopic(NPC, topic)`, returns true for success, false for fail:
   Activates the topic if it's currently inactive or active (not stale!).
-ReActivateTopic(NPC, topic) => true for success, false for fail
+* `ReActivateTopic(NPC, topic)`, returns true for success, false for fail:
   Activates the topic, regardless of its status.
-InactivateTopic(NPC, topic) => true for success, false for fail
+* `InactivateTopic(NPC, topic)`, returns true for success, false for fail:
   Inactivates the topic if it's currently inactive or active (not stale!).
-ReInactivateTopic(NPC, topic) => true for success, false for fail
+* `ReInactivateTopic(NPC, topic)`, returns true for success, false for fail:
   Inactivates the topic, regardless of its status.
-GetTopicStatus(NPC, topic) => topic status (TM_INACTIVE, TM_ACTIVE, TM_STALE)
-  Returns the status of the topic.
+* `GetTopicStatus(NPC, topic)`, returns topic status (`TM_INACTIVE`, `TM_ACTIVE` or `TM_STALE`)
 
-If you call these routines with DEBUG defined *and* RUNTIME_ERRORS > 0, you
-default when compiling in DEBUG mode)
+If you call these routines with `DEBUG` defined *and* `RUNTIME_ERRORS` > 0
 will be notified whenever a problem is detected. As usual, use
-RUNTIME_ERRORS = 2 to get the maximum amount of information. (This is the
+`RUNTIME_ERRORS = 2` to get the maximum amount of information (This is the
+default when compiling in `DEBUG` mode).
 
 ### talk_menu initialisation
 
