@@ -861,7 +861,7 @@ you can:
 
 1. Make sure all routines you refer to in `talk_array` are defined *after*
    including all library files.
-2: Set the constant `TM_LAST_ID` to 2000. Instead of 300-600, you can now use
+2. Set the constant `TM_LAST_ID` to 2000. Instead of 300-600, you can now use
    300-2000 for topic IDs.
 3. In conjuction with this, you can also use TM_FIRST_ID to define where
    flags end and topic IDs begin.
