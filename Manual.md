@@ -784,7 +784,7 @@ Naturally, you can test if a flag is clear by calling `FlagIsClear` instead.
 
 ## talk_menu
 
-This extension lets you define a set of topics which each character can talk about. The player can type "TALK TO (someone)" and get a menu of topics they can talk about. Each topic can unlock new topics, set flags (if you include ext_flags.h).
+This extension lets you define a set of topics for each character which the player can talk to him or her about. The player can type "TALK TO (someone)" and get a menu of topics they can talk about. Each topic can unlock new topics, set flags (if you include ext_flags.h), and run routines.
 
 ### Setup
 
@@ -793,7 +793,7 @@ your source code. For each NPC the player should be able to talk to, add a secti
 starting with `TM_NPC` and the NPCs object ID. Then add one or more talk
 topics. End the array with `TM_NPC 0`. Also, each NPC which the player should
 be able to talk to must provide the property `talk_start`. 
-In `Initialise`, add a call to `InitTalk()` (see [talk_menu initilisation](#talk_menu-initialisation) for other options)
+In `Initialise`, add a call to `InitTalk()` (see [talk_menu initilisation](#talk_menu-initialisation) for other options).
 
 ### Talk topics
 
@@ -817,11 +817,11 @@ STATUS [ID] TOPIC PLAYERSAYS NPCSAYS [FLAGREF|UNLOCKREF|ROUTINE]*
 * *FLAGREF* is a number 32-299 for a flag to be set (In order to use this,
    you must include ext_flags.h before including ext_talk_menu.h)
 * *UNLOCKREF* is either a topic ID (300-600) or a relative reference to a topic
-   (1 to 29) that is activated by this topic. 1 means the next topic,
+   (1 to 29) that should be activated by this topic. 1 means the next topic,
    2 the topic after that etc. The target topic has to have status
    `TM_INACTIVE` (= 0) or `TM_ACTIVE` (= 30) for this to work. When a topic
-   is used, it is set to status `TM_STALE`, and the only way to activate it
-   when it's stale is to call `ReActivateTopic`.
+   is used, it is set to status `TM_STALE`, and the only way to change it from
+   status `TM_STALE` is to call `ReActivateTopic` or `ReInactivateTopic`.
 * *ROUTINE* is the name of a routine to be run. In this routine, the global variable
    `current_talker` refers to the NPC being talked to.
 
@@ -859,6 +859,9 @@ you can:
    300-2000 for topic IDs.
 3. In conjuction with this, you can also use TM_FIRST_ID to define where
    flags end and topic IDs begin.
+
+
+### talk_menu routines
 
 Apart from activating topics using UNLOCKREFs in the talk_array, you can also
 use these routines:
