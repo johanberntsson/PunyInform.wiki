@@ -831,6 +831,8 @@ STATUS [ID] TOPIC PLAYERSAYS NPCSAYS [FLAGREF|UNLOCKREF|ROUTINE]*
 * *ROUTINE* is the name of a routine to be run. In this routine, the global variable
    `current_talker` refers to the NPC being talked to.
 
+Whenever a routine is used for PLAYERSAYS, NPCSAYS or ROUTINE, it can set the global `talk_menu_talking` to `false` to end the conversation after the current topic. When doing this, you may want to use ROUTINE to print a suitable message about why the conversation ended.
+
 ### A sample talk_array
 
 Example of an array giving Linda one active topic (Weather), which will
