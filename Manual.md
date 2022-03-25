@@ -711,7 +711,7 @@ Note: If you want to use this library extension in a Z-code version 3 game, you 
 
 If you want to use the same description for a scenery object in several locations, declare a constant to hold that string, and refer to the constant in each location.
 
-Before including this extension, you can also define a string or routine called `SceneryReply`. If you do, it will be used whenever the player does something to a scenery object other than examining it. If it is a string, it is printed. If it is a routine it is called. If the routine prints something, it should return `true`, otherwise `false`. The routine is called with two parameters - the words which are listed in the `cheap_scenery` property as referring to the object that was matched. Note that this may not be exactly what the player typed, e.g. the player may have typed "examine water" but the words listen in the property are 'blue' 'water'. In this case, the first parameter will be 'blue' and the second 'water'.
+Before including this extension, you can also define a string or routine called `SceneryReply`. If you do, it will be used whenever the player does something to a scenery object other than examining it. If it is a string, it is printed. If it is a routine it is called. If the routine prints something, it should return `true`, otherwise `false`. The routine is called with two parameters - the words which are listed in the `cheap_scenery` property as referring to the object that was matched. Note that this may not be exactly what the player typed, e.g. the player may have typed "examine water" but the words listen in the property are 'blue' 'water'. In this case, the first parameter will be 'blue' and the second 'water'. If the scenery object was matched using a parse_name routine, the first parameter is CS_PARSE_NAME and the second parameter is the address of the routine. However, the routine can set the global `cs_parse_name_id` to a value between 1 and 600, and if it does, the second parameter will hold this value instead. 
 
 If constant `RUNTIME_ERRORS` is defined and has a value greater than 0, the extension will complain about programming mistakes it finds in the `cheap_scenery` data in rooms. Otherwise, it will keep silent.
 
@@ -720,43 +720,68 @@ Note: If you include this extension, you must either declare `cheap_scenery` as 
 Example usage:
 
 ```
-[SceneryReply word1 word2;
-Push:
-    if(word1 == 'blue' && word2 == 'water') "If you mean you want to swim, just say so!";
-    "Now how would you do that?";
-default:
-    rfalse;
+! Cheap Scenery Parse Name constants. Use values 1-600.
+Constant CSP_LIBRARY 1;
+
+[ SceneryReply word1 word2;
+  ! NOTE: If we use CS_PARSE_NAME at all in the game, we must first check
+  ! here if word1 == CS_PARSE_NAME, or we could mistake routines for
+  ! dictionary words in parameter word2!
+  !
+  ! We can check location, if we want different answers in different rooms
+  ! We can also check action, and there is an implicit switch on action
+
+  if(word1 == CS_PARSE_NAME) {
+      switch(word2) {
+      ParseNameAir:
+          "You need the air to breathe, that's all.";
+      CSP_LIBRARY:
+          "The library is super-important. Better not mess with it.";
+      }
+  } else {
+      if(location == Library && word1=='book') "Leave the books to the people who care about them.";
+  }
+  rfalse;
 ];
 
 Include "ext_cheap_scenery.h";
+Include "puny.h";
 
-Constant SCN_WATER = "The water is so beautiful this time of year,
-                      all clear and glittering.";
-
-[SCN_SUN;
-   deadflag = 1;
-   "As you stare right into the sun, you feel a burning sensation
-   in your eyes. After a while, all goes black. With no eyesight,
-   you have little hope of completing your investigations.";
+[ ParseNameAir;
+  if(NextWord() == 'air') return 1;
+  rfalse;
 ];
 
-Object RiverBank "River Bank"
-    with
-        description "The river is quite wide here. The sun reflects
-        in the blue water, the birds are flying high up above.",
-        cheap_scenery
-            'blue' 'water' SCN_WATER
-            'bird' 'birds' "They seem so carefree."
-            CS_NO_ADJ 'sun' SCN_SUN
-            CS_PARSE_NAME [ i; while(NextWord() == 'huge' or 'car' or 'park') 
-                               i++; return i;] "Nice!"
-            'floor' 'ground' "This is weird - the ground is quite dry here, 
-                               despite the heavy rain yesterday."
-            CS_ADD_LIST RiverBank (outside_scenery),
-        outside_scenery
-            CS_NO_ADJ 'air' "The air is so refershing in the mountains!"
-            'floor' 'ground' "The ground is damp after last night's rain.", 
-    has light;
+[ WallDesc;
+  "The walls are ",
+      (string) random("all white", "claustrophobia-inducing", "scary",
+          "shiny"), " here.";
+];
+
+Constant BOOKDESC "You're not interested in reading.";
+
+Object Library "The Library"
+  with
+      description "You are in a big lovely library. You can examine or try to
+          take the books, the shelves, the library, the air, the walls and
+          the ceiling.",
+      cheap_scenery
+          CS_ADD_LIST Library inside_scenery
+          'book' 'books' BOOKDESC
+          'shelf' 'shelves' "They're full of books."
+          CS_PARSE_NAME ParseNameAir "The air is oh so thin here."
+          CS_PARSE_NAME [ _i _w;
+              cs_parse_name_id = CSP_LIBRARY;
+              _w = NextWord();
+              if(_w == 'big') { _i++; _w = NextWord();}
+              if(_w == 'lovely') { _i++; _w = NextWord();}
+              if(_w == 'library') { _i++; return _i;}
+              return 0;
+          ] "It's truly glorious.",
+      inside_scenery
+          'wall' 'walls' WallDesc
+          CS_NO_ADJ 'ceiling' "The ceiling is quite high up.",
+  has light;
 ```
 
 ## flags
