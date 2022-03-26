@@ -723,65 +723,59 @@ Example usage:
 ! Cheap Scenery Parse Name constants. Use values 1-600.
 Constant CSP_LIBRARY 1;
 
-[ SceneryReply word1 word2;
-  ! NOTE: If we use CS_PARSE_NAME at all in the game, we must first check
-  ! here if word1 == CS_PARSE_NAME, or we could mistake routines for
-  ! dictionary words in parameter word2!
-  !
-  ! We can check location, if we want different answers in different rooms
-  ! We can also check action, and there is an implicit switch on action
-
-  if(word1 == CS_PARSE_NAME) {
-      switch(word2) {
-      ParseNameAir:
-          "You need the air to breathe, that's all.";
-      CSP_LIBRARY:
-          "The library is super-important. Better not mess with it.";
-      }
-  } else {
-      if(location == Library && word1=='book') "Leave the books to the people who care about them.";
-  }
-  rfalse;
+[ SceneryReply word1 word2 routine;
+    ! We can check location, if we want different answers in different rooms
+    ! We can also check action, and there's even an implicit switch on action,
+    ! so we can do things like: Take: "You're crazy.";
+    switch(routine) {
+    ParseNameAir:
+        "You need the air to breathe, that's all.";
+    CSP_LIBRARY:
+        "The library is super-important. Better not mess with it.";
+    }
+    if(location == Library && word1 == 'book' && word2 == 'books')
+        "Leave the books to the people who care about them.";
+    rfalse;
 ];
 
 Include "ext_cheap_scenery.h";
 Include "puny.h";
 
 [ ParseNameAir;
-  if(NextWord() == 'air') return 1;
-  rfalse;
+    if(NextWord() == 'air') return 1;
+    rfalse;
 ];
 
 [ WallDesc;
-  "The walls are ",
-      (string) random("all white", "claustrophobia-inducing", "scary",
-          "shiny"), " here.";
+    "The walls are ",
+        (string) random("all white", "claustrophobia-inducing", "scary",
+            "shiny"), " here.";
 ];
 
 Constant BOOKDESC "You're not interested in reading.";
 
 Object Library "The Library"
-  with
-      description "You are in a big lovely library. You can examine or try to
-          take the books, the shelves, the library, the air, the walls and
-          the ceiling.",
-      cheap_scenery
-          CS_ADD_LIST Library inside_scenery
-          'book' 'books' BOOKDESC
-          'shelf' 'shelves' "They're full of books."
-          CS_PARSE_NAME ParseNameAir "The air is oh so thin here."
-          CS_PARSE_NAME [ _i _w;
-              cs_parse_name_id = CSP_LIBRARY;
-              _w = NextWord();
-              if(_w == 'big') { _i++; _w = NextWord();}
-              if(_w == 'lovely') { _i++; _w = NextWord();}
-              if(_w == 'library') { _i++; return _i;}
-              return 0;
-          ] "It's truly glorious.",
-      inside_scenery
-          'wall' 'walls' WallDesc
-          CS_NO_ADJ 'ceiling' "The ceiling is quite high up.",
-  has light;
+    with
+        description "You are in a big lovely library. You can examine or try to
+            take the books, the shelves, the library, the air, the walls and
+            the ceiling.",
+        cheap_scenery
+            CS_ADD_LIST Library inside_scenery
+            'book' 'books' BOOKDESC
+            'shelf' 'shelves' "They're full of books."
+            CS_PARSE_NAME ParseNameAir "The air is oh so thin here."
+            CS_PARSE_NAME [ _i _w;
+                cs_parse_name_id = CSP_LIBRARY;
+                _w = NextWord();
+                if(_w == 'big') { _i++; _w = NextWord();}
+                if(_w == 'lovely') { _i++; _w = NextWord();}
+                if(_w == 'library') { _i++; return _i;}
+                return 0;
+            ] "It's truly glorious.",
+        inside_scenery
+            'wall' 'walls' WallDesc
+            CS_NO_ADJ 'ceiling' "The ceiling is quite high up.",
+    has light;
 ```
 
 ## flags
