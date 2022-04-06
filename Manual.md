@@ -683,7 +683,15 @@ A property can either be common or individual. Common properties are a little fa
 
 A common property is created by declaring it with
 
-Property _propertyname_;
+```
+Property my_property_name;
+```
+
+Declaring individual properties is optional, but may result in slightly shorter code. It's done with
+
+```
+Property individual my_property_name_;
+```
 
 To access a property, you write _object.propertyname_, like this:
 
