@@ -690,7 +690,7 @@ Property my_property_name;
 Declaring individual properties is optional, but may result in slightly shorter code. It's done with
 
 ```
-Property individual my_property_name_;
+Property individual my_property_name;
 ```
 
 To access a property, you write _object.propertyname_, like this:
