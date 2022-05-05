@@ -510,6 +510,10 @@ The parser is to a large extent compatible with Inform, for example wn, NextWord
 
 General parse routines are supported with the exception of GRP_REPARSE which isn't supported. The reason for this is that version 3 games cannot retokenise the input from the reconstructed string.
 
+### Held tokens and automatic take
+
+Just like the Inform 6 parser, the PunyInform parser will try to take an object that matches a `held` token. However, it will not try to take an object which has the `static`, `scenery` or `animate` attribute, with the exception of animate objects which have been made takeable through the use of a `DisallowTakeAnimate` routine. This allows `before` routines to react to things like "EAT WHALE" and "ATTACK TROLL WITH STEAMROLLER". This feature of the parser requires a little caution so, since this means that when `before` routines are run and even when the action routine is run, an object that was matched by a `held` token is not guaranteed to be in the player's possession. As a game author, you typically solve this be adding a line like this at the start of any action routine which uses a `held` token: `if(_ImplicitGrabIfNotHeld(noun)) rtrue;`.
+
 ### ParseToken
 
 The ParseToken library routine may be of limited use, but DM4 gives two examples of ways to use it. Both these examples can be implemented in PunyInform as well, but the constants are named differently.
