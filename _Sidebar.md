@@ -26,6 +26,7 @@ TABLE OF CONTENTS
     * [Manual Scope](Manual#manual-scope)
   * [Replacing the Player Object](Manual#replacing-the-player-object)
   * [Parser](Manual#parser)
+    * [Held tokens and automatic take](Manual#held-tokens-and-automatic-take)
     * [ParseToken](Manual#parsetoken)
   * [Unsupported Properties and Attributes](Manual#unsupported-properties-and-attributes)
 * [Programming Advice](Manual#programming-advice)
