@@ -781,7 +781,7 @@ Object Library "The Library"
             take the books, the shelves, the library, the air, the walls and
             the ceiling.",
         cheap_scenery
-            CS_ADD_LIST Library inside_scenery
+            CS_ADD_LIST Library (inside_scenery)
             'book' 'books' BOOKDESC
             'shelf' 'shelves' "They're full of books."
             CS_PARSE_NAME ParseNameAir "The air is oh so thin here."
