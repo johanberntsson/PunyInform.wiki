@@ -103,7 +103,7 @@ PunyInform has two routines for performing implicit actions::
 * `ImplicitGrabIfNotHeld(object)` - Take something if it isn't already held by the player. 
 * `ImplicitDisrobeIfWorn(object)` - Take off something if it is currently worn by the player. 
 
-An action routine which wants to have the player take an item, e.g. `noun` will typically do this somewhere near the start of the routine:
+An action routine which wants to have the player take an item, e.g. `noun` will typically do this somewhere near the start of the action routine:
 
 ```
   if(ImplicitGrabIfNotHeld(noun)) rtrue;
