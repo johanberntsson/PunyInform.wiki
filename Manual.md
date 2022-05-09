@@ -97,6 +97,19 @@ Meta actions: ActionsOn, ActionsOff, GoNear, Pronouns, Purloin, RandomSeed, Rout
 
 Defining OPTIONAL_PROVIDE_UNDO activates the 'undo' command, which can be used on interpreters that support undo. This will also make the library mention undo as an option if the player dies/loses. If DEATH_MENTION_UNDO is defined, the option to use undo is always mentioned when the game ends, even if the player has won. Note that undo is not supported in z3 games.
 
+### Implicit actions
+
+PunyInform supports two different implicit actions: Take and Disrobe. An action routine which wants to have the player take an item, e.g. `noun` will typically do this somewhere near the start of the routine:
+
+```
+  if(ImplicitGrabIfNotHeld(noun)) rtrue;
+```
+If, at the end of the `ImplicitGrabIfNotHeld` routine, the item is held by the player, the routine returns false, otherwise true. If it returns true, a message has also been printed. It's also legal to call this routine with a parameter value of 0, in which case it always returns false.
+
+To take off an item if it's worn, use the `ImplicitDisrobeIfWorn` routine, which functions in much the same way.
+
+The game can turn off all implicit actions by setting `no_implicit_actions = true`.
+
 ## Moving objects
 
 If you move an object into the player's possession in your own code, like `move Screwdriver to player;`, you should always do `update_moved = true;`. This is necessary to have PunyInform update the `moved` attribute and, when applicable, score points for the object being picked up. If you issue a ##Take action or some action that does an implicit take, you don't need to bother with this.
@@ -512,7 +525,7 @@ General parse routines are supported with the exception of GRP_REPARSE which isn
 
 ### Held tokens and automatic take
 
-Just like the Inform 6 parser, the PunyInform parser will try to take an object that matches a `held` token. However, it will not try to take an object which has the `static`, `scenery` or `animate` attribute, with the exception of animate objects which have been made takeable through the use of a `DisallowTakeAnimate` routine. This allows `before` routines to react to things like "EAT WHALE" and "ATTACK TROLL WITH STEAMROLLER". This feature of the parser requires a little caution, since this means that when `before` routines are run and even when the action routine is run, an object that was matched by a `held` token is not guaranteed to be in the player's possession. As a game author, you typically solve this be adding a line like this at the start of any action routine which uses a `held` token: `if(_ImplicitGrabIfNotHeld(noun)) rtrue;`.
+Just like the Inform 6 parser, the PunyInform parser will try to take an object that matches a `held` token. However, it will not try to take an object which has the `static`, `scenery` or `animate` attribute, with the exception of animate objects which have been made takeable through the use of a `DisallowTakeAnimate` routine. This allows `before` routines to react to things like "EAT WHALE" and "ATTACK TROLL WITH STEAMROLLER". This feature of the parser requires a little caution, since this means that when `before` routines are run and even when the action routine is run, an object that was matched by a `held` token is not guaranteed to be in the player's possession. As a game author, you typically solve this be adding a line like this at the start of any action routine which uses a `held` token: `if(ImplicitGrabIfNotHeld(noun)) rtrue;`.
 
 ### ParseToken
 
@@ -1166,6 +1179,8 @@ These public routines are provided by PunyInform, but not by the standard librar
 | --- | --- |
 | CObjIs | Printing-rule |
 | FastSpaces | Prints the specified number of spaces in an efficient manner. |
+| ImplicitDisrobeIfWorn | Take off the object if worn by actor, which must be player |
+| ImplicitGrabIfNotHeld | Take the object if not held by actor, which must be player |
 | OnOff | Printing-rule |
 | ObjectCapacity | See [Capacity](#capacity) |
 | PrintContents | See [Printing the Contents of an Object](#printing-the-contents-of-an-object) |
