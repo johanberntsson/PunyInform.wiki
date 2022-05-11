@@ -99,7 +99,8 @@ Defining OPTIONAL_PROVIDE_UNDO activates the 'undo' command, which can be used o
 
 ### Implicit actions
 
-PunyInform has two routines for performing implicit actions:: 
+PunyInform has two routines for performing implicit actions: 
+
 * `ImplicitGrabIfNotHeld(object)` - Take something if it isn't already held by the player. 
 * `ImplicitDisrobeIfWorn(object)` - Take off something if it is currently worn by the player. 
 
@@ -739,6 +740,7 @@ This library extension provides a way to implement simple scenery objects which 
 For each scenery object specify three values, in this order: an adjective, a noun, and a reaction string/routine. Instead of an adjective, you may give a synonym to the noun. If no adjective or synonym is needed, use the value `CS_NO_ADJ` ( = 1) in that position. For more complex names, give `CS_PARSE_NAME` ( = 2) in the adjective position and a routine to work like a `parse_name` routine in the noun position. Finally, you can add a list stored in a property in the same or another object, by giving the value `CS_ADD_LIST` ( = 3), followed by an object ID and a property name (put the property name within parentheses to avoid compiler warnings). You typically want to use a list like this to give general descriptions for scenery objects in a group of locations. If you want an exception for a certain scenery object in one location, just give it a different description *before* linking to the general list (See "Example usage" below).
 
 The reaction can be either:
+
 * a string to be used as the description of the object
 * a routine which will act as a before routine for the object - this can be used to trap the Examine action and print a dynamic description of the object, but also to react to any other actions the player may try to perform on the object.
 
@@ -746,7 +748,7 @@ Note: If you want to use this library extension in a Z-code version 3 game, you 
 
 If you want to use the same reaction for a scenery object in several locations, declare a constant to hold that string, and refer to the constant in each location. Note that if this is a routine, you typically want to end it with `default: rfalse;` since a named routine returns `true` by default, which would lead it to block all actions which the routine doesn't handle.
 
-Before including this extension, you can also define a string or routine called `SceneryReply`. If you do, it will be used whenever the player does something to a scenery object other than examining it. If it is a string, it is printed. If it is a routine it is called. If the routine prints something, it should return `true`, otherwise `false`. The routine is called with three parameters - `word1`, `word2` and `routine`. If a line using CS_PARSE_NAME was matched, `word1` is `CS_PARSE_NAME`, `word2` is `0` and `routine` is the routine address. If the routine set `cs_parse_name_id` to a non-zero value, `routine` holds this value instead of the routine address. If the line matched didn't use CS_PARSE_NAME, `word1` is the adjective value, `word2` is the noun value and `routine` is `0`. Note that this may not be exactly what the player typed, e.g. the player may have typed "examine water" but the words listen in the property are 'blue' 'water'. In this case, ´word1` will be 'blue' and ´word2` will be 'water'. 
+Before including this extension, you can also define a string or routine called `SceneryReply`. If you do, it will be used whenever the player does something to a scenery object other than examining it. If it is a string, it is printed. If it is a routine it is called. If the routine prints something, it should return `true`, otherwise `false`. The routine is called with three parameters - `word1`, `word2` and `routine`. If a line using CS_PARSE_NAME was matched, `word1` is `CS_PARSE_NAME`, `word2` is `0` and `routine` is the routine address. If the routine set `cs_parse_name_id` to a non-zero value, `routine` holds this value instead of the routine address. If the line matched didn't use CS_PARSE_NAME, `word1` is the adjective value, `word2` is the noun value and `routine` is `0`. Note that this may not be exactly what the player typed, e.g. the player may have typed "examine water" but the words listen in the property are 'blue' 'water'. In this case, `word1` will be 'blue' and `word2` will be 'water'. 
 
 If constant `RUNTIME_ERRORS` is defined and has a value greater than 0, the extension will complain about programming mistakes it finds in the `cheap_scenery` data in rooms. Otherwise, it will keep silent.
 
