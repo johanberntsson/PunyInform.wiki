@@ -174,6 +174,16 @@ blue book: Taken.
 
 Inventory is in wide mode by default. This is controlled with the global variable `inventory_style`. Set it to 0 for tall mode or 1 for wide mode. If you want to allow the player to control this with commands "inventory wide" and "inventory tall", define the constant `OPTIONAL_FLEXIBLE_INVENTORY`. Unlike the standard library, switching modes is handled by the `##Inv` action - there are no actions just for switching mode.
 
+## list_together and EnglishNumber
+
+The library has optional support for listing similar (but not indistinguishable!) objects together when listing objects in room descriptions, inventory etc. To use this, define `OPTIONAL_LIST_TOGETHER`. If you want the library to print numbers using words, i.e. "three books", you must also define `OPTIONAL_ENGLISH_NUMBER`. This defines the library routine `EnglishNumber(n)`, which you can also use in your own code. If you have defined `DIALECT_US`, EnglishNumber will take it into account.
+
+The library defines `list_together` as a common property. If you'd rather make it an individual property, put `Property individual list_together;` in your source, before including "globals.h". Using an individual property is slower.
+
+Look at the file howto/list_together.inf for some examples on how `list_together` can be used.
+
+Note: `OPTIONAL_ENGLISH_NUMBER` and `OPTIONAL_ALLOW_WRITTEN_NUMBERS` have some overlap. If you define both, the cost is 32 bytes less than what is stated in the appendix.
+
 ## Giving Orders
 
 When giving an order to an non-player character, for example "john, give me the hammer", then only single, sufficiently specified objects are allowed in the command. Commands such as "john, take all" or "john, take the ball" (when there is more than one ball available, which would normally prompt a disambiguation question) are not allowed and will cause the game to ask you to be more specific.
@@ -544,7 +554,7 @@ Parsing an object that's in a special scope: `ParseToken(TT_SCOPE, MyScopeRoutin
 
 PunyInform lacks support for a few properties and attributes which the standard library support:
 * Properties `articles` and `short_name_indef`: These are intended for use with languages other than English, something PunyInform doesn't support.
-* Properties `list_together` and `plural`: These are intended for use with identical objects, something PunyInform doesn't support.
+* Property `plural`: This is intended for use with identical objects, something PunyInform doesn't support.
 * Propery `number`: This property was added to the Inform library before individual properties were supported. With individual properties available, there is little reason to define this generic property. If you use it in your code, it's automatically created as an individual property. If you use it heavily, you may want to make it a common property. To do this, just add `Property number;` right after including "globals.h".
 * Attribute `male`: If you define an animate object and don't give it `female` or `neuter`, it will be considered male automatically. This is done to leave one more attribute free for the game author's use.
 
@@ -615,7 +625,9 @@ The optional parts of PunyLib can be enabled with these constants:
 | | | |
 | OPTIONAL_SL_NO_ MOVES | -36 | Don't show moves on the statusline in z5+ games. |
 | | | |
-| OPTIONAL_ALLOW_ WRITTEN_NUMBERS | 300 | Enable parsing of "one", "two" etc as numbers. |
+| OPTIONAL_ALLOW_ WRITTEN_NUMBERS | 274 | Enable parsing of "one", "two" etc as numbers. |
+| | | |
+| OPTIONAL_ ENGLISH_NUMBER | 376 | Add the routine EnglishNumber(n) to print a number with words, taking DIALECT_US into account. Can be used with OPTIONAL_LIST_TOGETHER. See [list_together and EnglishNumber](#list_together-and-EnglishNumber) for some notes on this.|
 | | | |
 | OPTIONAL_ EXTENDED_ METAVERBS | 940 | Add a set of less important, but nice to have, meta verbs to the grammar. |
 | | | |
@@ -628,6 +640,8 @@ The optional parts of PunyLib can be enabled with these constants:
 | OPTIONAL_FULL_ SCORE | 258 | Add the fullscore verb, and optional support for tasks as described in DM4. Size grows by another 78 bytes if `OPTIONAL_SCORED` is defined. |
 | | | |
 | OPTIONAL_GUESS_ MISSING_NOUN | 290 | Add code to guess missing parts of an incomplete input, such as a door when typing only 'open', and accepting the input with a "(assuming the wooden door)" message. |
+| | | |
+| OPTIONAL_LIST_ TOGETHER | 608 | Support the list_together property for grouping similar objects in lists. See [list_together and EnglishNumber](#list_together-and-englishnumber) for some notes on usage. |
 | | | |
 | OPTIONAL_MANUAL_ REACTIVE | -44 | Leave it to the author to set the `reactive` attribute, for faster game start. See [The reactive attribute](#the-reactive-attribute) for instructions on how to use it. |
 | | | |
@@ -1219,6 +1233,7 @@ These are the properties defined by the library:
 | inside_description | |
 | invent | |
 | life | |
+| list_together | Y |
 | n_to | |
 | name | |
 | ne_to | |
@@ -1243,13 +1258,15 @@ These are the properties defined by the library:
 | when_open | |
 | with_key | Y |
 
-The properties articles, list_together, number, plural and short_name_indef, which are supported by the Inform 6 library, are not supported by PunyInform.
+The properties articles, number, plural and short_name_indef, which are supported by the Inform 6 library, are not supported by PunyInform.
 
 * The `capacity` property doesn't have a default value in PunyInform. To check the capacity of an object, call `ObjectCapacity(object)`. If the object has a value, it's returned (unless the value is a routine, in which case it is executed and the return value is returned). If the object doesn't have a value for capacity, the value `DEFAULT_CAPACITY` is returned. This value is 100, unless you have defined it to be something else.
 
+* `list_together` is only used if `OPTIONAL_LIST_TOGETHER` is defined. It is a common property, unless you declare it as an individual property using `Property individual list_together;`. Read more about list_together in [list_together](#list_together).
+
 * The `parse_name` property works as described in DM4 except that, since PunyInform doesn't support identical objects, it is never called to check whether or not two objects which share the same parse_name routine are identical. 
 
-* `timer_order` is only used if `OPTIONAL_ORDERED_TIMERS` is defined. It is an individual property, unless you declare it as a common property using `Property timer_order;`. Read more about ordered timers under [Daemons and timers](#daemons-and-timers).
+* `timer_order` is only used if `OPTIONAL_ORDERED_TIMERS` is defined. It is an individual property, unless you declare it as a common property using `Property timer_order;`. Read more about ordered timers in [Daemons and timers](#daemons-and-timers).
 
 * The `with_key` property can also hold a routine. The routine should return false or the object id of the key that fits the lock. When this routine is called, `second` holds the object currently being considered as a key. This can be used to allow multiple keys fit a lock. 
 
