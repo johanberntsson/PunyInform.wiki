@@ -174,15 +174,15 @@ blue book: Taken.
 
 Inventory is in wide mode by default. This is controlled with the global variable `inventory_style`. Set it to 0 for tall mode or 1 for wide mode. If you want to allow the player to control this with commands "inventory wide" and "inventory tall", define the constant `OPTIONAL_FLEXIBLE_INVENTORY`. Unlike the standard library, switching modes is handled by the `##Inv` action - there are no actions just for switching mode.
 
-## list_together and EnglishNumber
+## list_together and LanguageNumber
 
-The library has optional support for listing similar (but not indistinguishable!) objects together when listing objects in room descriptions, inventory etc. To use this, define `OPTIONAL_LIST_TOGETHER`. If you want the library to print numbers using words, i.e. "three books", you must also define `OPTIONAL_ENGLISH_NUMBER`. This defines the library routine `EnglishNumber(n)`, which you can also use in your own code. If you have defined `DIALECT_US`, EnglishNumber will take it into account.
+The library has optional support for listing similar (but not indistinguishable!) objects together when listing objects in room descriptions, inventory etc. To use this, define `OPTIONAL_LIST_TOGETHER`. If you want the library to print numbers using words, i.e. "three books", you must also define `OPTIONAL_ENGLISH_NUMBER`. This defines the library routine `LanguageNumber(n)`, which you can also use in your own code. If you have defined `DIALECT_US`, LanguageNumber will take it into account.
 
 The library defines `list_together` as a common property. If you'd rather make it an individual property, put `Property individual list_together;` in your source, before including "globals.h". Using an individual property is slower.
 
 Look at the file howto/list_together.inf for some examples on how `list_together` can be used.
 
-Note: `OPTIONAL_ENGLISH_NUMBER` and `OPTIONAL_ALLOW_WRITTEN_NUMBERS` have some overlap. If you define both, the cost is 32 bytes less than what is stated in the appendix.
+Note: `OPTIONAL_LANGUAGE_NUMBER` and `OPTIONAL_ALLOW_WRITTEN_NUMBERS` have some overlap. If you define both, the cost is 32 bytes less than what is stated in the [Customizing the library](#Customizing-the-library).
 
 ## Giving Orders
 
@@ -627,7 +627,7 @@ The optional parts of PunyLib can be enabled with these constants:
 | | | |
 | OPTIONAL_ALLOW_ WRITTEN_NUMBERS | 274 | Enable parsing of "one", "two" etc as numbers. |
 | | | |
-| OPTIONAL_ ENGLISH_NUMBER | 376 | Add the routine EnglishNumber(n) to print a number with words, taking DIALECT_US into account. Can be used with OPTIONAL_LIST_TOGETHER. See [list_together and EnglishNumber](#list_together-and-EnglishNumber) for some notes on this.|
+| OPTIONAL_ LANGUAGE_NUMBER | 376 | Add the routine LanguageNumber(n) to print a number with words, taking DIALECT_US into account. Can be used with OPTIONAL_LIST_TOGETHER. See [list_together and LanguageNumber](#list_together-and-LanguageNumber) for some notes on this.|
 | | | |
 | OPTIONAL_ EXTENDED_ METAVERBS | 940 | Add a set of less important, but nice to have, meta verbs to the grammar. |
 | | | |
@@ -641,7 +641,7 @@ The optional parts of PunyLib can be enabled with these constants:
 | | | |
 | OPTIONAL_GUESS_ MISSING_NOUN | 290 | Add code to guess missing parts of an incomplete input, such as a door when typing only 'open', and accepting the input with a "(assuming the wooden door)" message. |
 | | | |
-| OPTIONAL_LIST_ TOGETHER | 608 | Support the list_together property for grouping similar objects in lists. See [list_together and EnglishNumber](#list_together-and-englishnumber) for some notes on usage. |
+| OPTIONAL_LIST_ TOGETHER | 608 | Support the list_together property for grouping similar objects in lists. See [list_together and LanguageNumber](#list_together-and-LanguageNumber) for some notes on usage. |
 | | | |
 | OPTIONAL_MANUAL_ REACTIVE | -44 | Leave it to the author to set the `reactive` attribute, for faster game start. See [The reactive attribute](#the-reactive-attribute) for instructions on how to use it. |
 | | | |
@@ -1108,6 +1108,7 @@ These library routines are supported by PunyInform, as described in DM4.
 | Banner | |
 | CommonAncestor | |
 | DrawStatusLine | Not available in version 3 games |
+| LanguageNumber | Optional. See [list_together and LanguageNumber]. |
 | IndirectlyContains | |
 | LoopOverScope | |
 | MoveFloatingObjects | |
