@@ -14,6 +14,7 @@ TABLE OF CONTENTS
   * [Animate Objects](Manual#animate-objects)
   * [Articles](Manual#articles)
   * [Inventory](Manual#inventory)
+  * [list_together and LanguageNumber](#list_together-and-LanguageNumber)
   * [Giving Orders](Manual#giving-orders)
   * [Changing the Player](Manual#changing-the-player)
   * [Capacity](Manual#capacity)
