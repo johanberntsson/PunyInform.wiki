@@ -176,7 +176,7 @@ Inventory is in wide mode by default. This is controlled with the global variabl
 
 ## list_together and LanguageNumber
 
-The library has optional support for listing similar (but not indistinguishable!) objects together when listing objects in room descriptions, inventory etc. To use this, define `OPTIONAL_LIST_TOGETHER`. If you want the library to print numbers using words, i.e. "three books", you must also define `OPTIONAL_ENGLISH_NUMBER`. This defines the library routine `LanguageNumber(n)`, which you can also use in your own code. If you have defined `DIALECT_US`, LanguageNumber will take it into account.
+The library has optional support for listing similar (but not indistinguishable!) objects together when listing objects in room descriptions, inventory etc. To use this, define `OPTIONAL_LIST_TOGETHER`. If you want the library to print numbers using words, i.e. "three books", you must also define `OPTIONAL_LANGUAGE_NUMBER`. This defines the library routine `LanguageNumber(n)`, which you can also use in your own code. If you have defined `DIALECT_US`, LanguageNumber will take it into account.
 
 The library defines `list_together` as a common property. If you'd rather make it an individual property, put `Property individual list_together;` in your source, before including "globals.h". Using an individual property is slower.
 
