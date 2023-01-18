@@ -21,6 +21,7 @@ TABLE OF CONTENTS
   * [Doors](Manual#doors)
   * [Daemons and Timers](Manual#daemons-and-timers)
   * [The reactive attribute](Manual#the-reactive-attribute)
+  * [ChooseObjectsFinal](Manual#chooseobjectsfinal)
   * [Statusline](Manual#statusline)
   * [Scoring](Manual#scoring)
   * [Moves / Turns](Manual#moves--turns)
