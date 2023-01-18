@@ -282,6 +282,42 @@ Note: The player object (AKA selfobj) provides `each_turn` and `add_to_scope`, b
 
 Note: If you define `OPTIONAL_MANUAL_REACTIVE` and you have an object which has a `react_before` routine but doesn't have the `reactive` attribute, its `react_before` routine will never be run. Same thing with `react_after`, `each_turn`, `add_to_scope` and `parse_name`.
 
+## ChooseObjectsFinal
+
+PunyInform supports an entry point routine called `ChooseObjectsFinal`. This allows the game author to have a say at the final stage of picking an object when the player is vague. This is the flow of events in the parser when the player is to specify an object:
+
+1. `ChooseObjects`, if present, is called for each candidate object.
+2. The parser calculates its own score for each object, to say how good a match it is when considering the action, where the object is located etc.
+3. A composite score is calculated for each object, where the score returned by `ChooseObjects` always trumps the score calculated by the parser. Only objects with the highest score are considered from now on.
+4. If there is still more than one possible option, `ChooseObjectsFinal` gets called. 
+
+`ChooseObjectsFinal` is called with two arguments:
+
+* `p_arr` - the address of a word array holding the objects to choose from
+* `p_len` - the length of the array (this is always two or more)
+
+At your disposal, you have two routines to assist in picking an object:
+
+* `ChooseObjectsFinal_Pick(p_n)` - Pick this object. After this, you should return from the `ChooseObjectsFinal` routine. 
+* `ChooseObjectsFinal_Discard(p_n)` - Remove this candidate. After this, all objects that came after this object in the array (if any) have been moved up one notch, and the length of the array has been decreased by one.
+
+Additionally, `ChooseObjectsFinal` may rearrange the objects in the array as it sees fit, e.g. swap the position of two items.  
+
+Here's a (far from perfect) sample `ChooseObjectsFinal` routine which will make the player prefer objects giving off light:
+
+```
+[ ChooseObjectsFinal p_arr p_len _i _o;
+	for(_i = 0: _i < p_len: _i++) {
+		_o = p_arr-->_i;
+		if(p_len > 1 && _o hasnt light) {
+			ChooseObjectsFinal_Discard(_i);
+			_i--;
+			p_len--;
+		}
+	}
+];
+```
+
 ## Statusline
 
 Unless you start replacing routines (and avoid the z3 format) a PunyInform game always shows a statusline. You can select between two different types of statusline: 
@@ -1173,6 +1209,7 @@ These entry point routines are supported by PunyInform, but not by the standard 
 
 | **Entry Point Routine** | **Comment** |
 | --- | --- |
+| ChooseObjectsFinal | See [ChooseObjectsFinal](#chooseobjectsfinal) |
 | DebugParseNameObject | See [DebugParseNameObject](#debugparsenameobject) |
 | DisallowTakeAnimate | See [Animate Objects](#animate-objects)|
 | LibraryMessages | See [Library Messages and Customization](#library-messages-and-customization)|
