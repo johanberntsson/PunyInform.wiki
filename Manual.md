@@ -564,22 +564,23 @@ The box statement is not available in version 3 games, and the usual menu extens
 
 Scope in PunyInform is a list of things you can interact with. This includes things you can see in the room description, but can also include abstract concepts such as directions and discussion topics. Two library routines enable you to see what's in scope and what isn't. The first, `TestScope(obj, actor)`, simply returns true or false according to whether or not `obj` is in scope. The second is `LoopOverScope(routine, actor)` and calls the given routine for each object in scope. In each case the `actor` given is optional, and if it's omitted, scope is worked out for the player as usual.
 
-The routines ScopeCeiling, LoopOverScope, ScopeWithin and TestScope are implemented as described in DM4. The `ObjectIsUntouchable(obj, flag)` routine returns true if the `obj` is untouchable from the player's point of view. If `flag` is true, then the routine never writes anything and only returns true or false to say if the `obj` was untouchable or not. If `flag` is false, the routine will also write messages like "You can't because ... is in the way." when a problem was found.
+The routines ScopeCeiling, LoopOverScope, ScopeWithin and TestScope are implemented as described in DM4. The `ObjectIsUntouchable(obj, flag)` routine returns true if the `obj` is untouchable from the player's point of view. If `flag` is true, then the routine never writes anything and only returns true or false to say if the object was untouchable or not. If `flag` is false, the routine will also write messages like "You can't because ... is in the way." when a problem was found.
 
-The standard Inform parser uses a number of internal scope variables that are not used in PunyInform, including `scope_reason`. Code that relies on these variables has to be rewritten. However, `scope_stage` is supported and is used when the scope token is used, so constructs like the code fragment below work as described in DM4.
+The standard Inform parser uses a number of internal scope variables that are not used in PunyInform, including `scope_reason`. Code that relies on these variables has to be rewritten. However, `scope_stage` is supported and is used when the `scope` grammar token is used, so constructs like the code fragment below work as described in DM4.
 
 ```
 Object questions "questions";
 Object -> "apollo"
-  with name 'apollo',
-       description "Apollo is a Greek god.";
-        
+    with 
+        name 'apollo',
+        description "Apollo is a Greek god.";
+
 [ QueryTopic;
-  switch (scope_stage) {
-      1: rfalse;
-      2: ScopeWithin(questions); rtrue;
-      3: "At the moment, even the simplest questions confuse you.";
-  }
+    switch (scope_stage) {
+        1: rfalse;
+        2: ScopeWithin(questions); rtrue;
+        3: "At the moment, even the simplest questions confuse you.";
+    }
 ];
 
 [ QuerySub; noun.description();];
@@ -588,38 +589,38 @@ Verb 'what' * 'is'/'was' scope=QueryTopic -> Query;
 
 ### Manual Scope
 
-Normally, PunyInform updates the scope when a turn starts, before the after routines are run, before the timers and daemons are run, and before each_turn is run. To get the best possible performance, you can switch to manual scope updates. You do this by defining the constant `OPTIONAL_MANUAL_SCOPE`. With manual scope enabled, scope is only updated when the program signals that an update may be needed. You signal this by setting the variable `scope_modified` to `true`. A simple rule is to do this anytime you use `move` or `remove` or you alter any of the attributes `open`, `transparent`, `light`. This is already in place in the `PlayerTo` routine as well as in the action routines for Open, Close etc. Sample usage:
+Normally, PunyInform updates the scope when a turn starts, before the `after` routines are run, before the timers and daemons are run, and before `each_turn` routines are run. To get the best possible performance, you can switch to manual scope updates. You do this by defining the constant `OPTIONAL_MANUAL_SCOPE`. With manual scope enabled, scope is only updated when the program signals that an update may be needed. You signal this by setting the variable `scope_modified` to `true`. A simple rule is to do this anytime you use `move` or `remove` or you alter any of the attributes `open`, `transparent`, `light`. This is already in place in the `PlayerTo` routine as well as in the action routines for ##Open, ##Close etc. Sample usage:
 
 ```
 Object Teleporter "teleporter"
-  with
-    name 'teleporter',
-    capacity 1,
-    before [ c;
-      SwitchOn:
-        c = child(self);
-        if(c ~= 0) {
-          move c to SecretChamber;
-          scope_modified = true;
-          print_ret (The) c, " disappears!";
-        }
-    ],
-  has container openable transparent;
+    with
+        name 'teleporter',
+        capacity 1,
+        before [ c;
+            SwitchOn:
+                c = child(self);
+                if(c ~= 0) {
+                    move c to SecretChamber;
+                    scope_modified = true;
+                    print_ret (The) c, " disappears!";
+                }
+        ],
+    has container openable transparent;
 ```
 
 ## Replacing the Player Object
 
-If you want to define your own player object, you can do so, and define the constant CUSTOM_PLAYER_OBJECT, setting it to the object ID of the player object you created. The library will then refrain from creating the default player object (`selfobj`).
+If you want to define your own player object, you can do so, and define the constant `CUSTOM_PLAYER_OBJECT`, setting it to the object ID of the player object you created. The library will then refrain from creating the default player object (`selfobj`).
 
 ## Parser
 
-The parser is to a large extent compatible with Inform, for example wn, NextWord() and NextWordStopped() are implemented, and noun/second/inp1/inp2/special_number/parsed_number work the same.
+The parser is to a large extent compatible with the parser in the standard library, for example `wn`, `NextWord()` and `NextWordStopped()` are implemented, and `noun`/`second`/`inp1`/`inp2`/`special_number`/`parsed_number` work the same.
 
-General parse routines are supported with the exception of GRP_REPARSE which isn't supported. The reason for this is that version 3 games cannot retokenise the input from the reconstructed string.
+General parse routines are supported with the exception of `GRP_REPARSE` which isn't supported. The reason for this is that version 3 games cannot retokenise the input from the reconstructed string.
 
 ### Held tokens and automatic take
 
-Just like the Inform 6 parser, the PunyInform parser will try to take an object that matches a `held` token. However, it will not try to take an object which has the `static`, `scenery` or `animate` attribute, with the exception of animate objects which have been made takeable through the use of a `DisallowTakeAnimate` routine. This allows `before` routines to react to things like "EAT WHALE" and "ATTACK TROLL WITH STEAMROLLER". This feature of the parser requires a little caution, since this means that when `before` routines are run and even when the action routine is run, an object that was matched by a `held` token is not guaranteed to be in the player's possession. As a game author, you typically solve this be adding a line like this at the start of any action routine which uses a `held` token: `if(ImplicitGrabIfNotHeld(noun)) rtrue;`.
+Just like the Inform 6 parser, the PunyInform parser will try to take an object that matches a `held` token but isn't currently in the player's possession. However, it will not try to take an object which has the `static`, `scenery` or `animate` attribute, with the exception of `animate` objects which have been made takeable through the use of a `DisallowTakeAnimate` routine. This allows `before` routines to react to things like "EAT WHALE" and "ATTACK TROLL WITH STEAMROLLER". This feature of the parser requires a little caution, since this means that when `before` routines are run and even when the action routine is run, an object that was matched by a `held` token is not guaranteed to be in the player's possession. As a game author, you typically solve this be adding a line like this at the start of any action routine which uses a `held` token: `if(ImplicitGrabIfNotHeld(noun)) rtrue;`.
 
 ### ParseToken
 
@@ -632,6 +633,7 @@ Parsing an object that's in a special scope: `ParseToken(TT_SCOPE, MyScopeRoutin
 ## Unsupported Properties and Attributes
 
 PunyInform lacks support for a few properties and attributes which the standard library support:
+
 * Properties `articles` and `short_name_indef`: These are intended for use with languages other than English, something PunyInform doesn't support.
 * Property `plural`: This is intended for use with identical objects, something PunyInform doesn't support.
 * Propery `number`: This property was added to the Inform library before individual properties were supported. With individual properties available, there is little reason to define this generic property. If you use it in your code, it's automatically created as an individual property. If you use it heavily, you may want to make it a common property. To do this, just add `Property number;` right after including "globals.h".
@@ -645,7 +647,7 @@ The Inform standard veneer routine for printing informative messages for all sor
 
 ## Debugging
 
-By defining the constant DEBUG (or adding -D to the inform 6 compiler commandline), the game is compiled in debug mode. This means a number of meta verbs are available for inspecting the game world and examining which routines and actions are executed. These are the debug verbs supplied:
+By defining the constant `DEBUG` (or adding -D to the inform 6 compiler commandline), the game is compiled in debug mode. This means a number of meta verbs are available for inspecting the game world and examining which routines and actions are executed. These are the debug verbs supplied:
 
 *TREE* : Show the object tree for the current location.
 *TREE [object]* : Show the object tree for this object.
@@ -670,7 +672,7 @@ By defining the constant DEBUG (or adding -D to the inform 6 compiler commandlin
 
 ### DebugParseNameObject
 
-Some debug verbs take an object or an actor as an argument. The scope for these verbs are unlimited - they can refer to objects which are in a different location or even in no location. It can be hard or even impossible for the parser to decide if an object which doesn't have a parent is a room or a normal object. This causes problems when an object has a parse_name routine. If you have problems referring to an object which has a parse_name routine and may lack a parent in the object tree, you can create a routine called DebugParseNameObject to help out. It should return true for every such object and false for other objects. It's okay if it returns true for other normal objects, but it must never return true for a room. Example implementation which returns true for the three objects in the list and false for all other objects:
+Some debug verbs take an object or an actor as an argument. The scope for these verbs is unlimited - they can refer to objects which are in a different location or even in no location. It can be hard or even impossible for the parser to decide if an object which doesn't have a parent is a room or a normal object. This causes problems when an object has a `parse_name` routine. If you have problems referring to an object which has a `parse_name` routine and may lack a parent in the object tree, you can create a routine called `DebugParseNameObject(obj)` to help out. It should return true for every such object and false for other objects. It's okay if it returns true for other normal objects, but it must never return true for a room. Example implementation which returns true for the three objects in the list and false for all other objects:
 
 ```
 #Ifdef DEBUG;
@@ -684,7 +686,7 @@ Some debug verbs take an object or an actor as an argument. The scope for these 
 
 ## Customizing the Library
 
-PunyInform is designed to be as small as possible to run well on old computers, and some features that add to the size have been made optional. If you want to enable these features, add a line like "Constant OPTIONAL_GUESS_MISSING_NOUN;" before including globals.h, but keep in mind that it will make the game larger. You can also change some parameters in the library from their default values to further adjust the library size as needed. Finally you can use abbreviations to reduce the game size further. PunyInform includes a set of standard abbreviations which can be enabled as needed.
+PunyInform is designed to be as small as possible to run well on old computers, and some features that add to the size have been made optional. If you want to enable these features, add a line like `Constant OPTIONAL_GUESS_MISSING_NOUN;` before including globals.h, but keep in mind that it will make the game larger. You can also change some parameters in the library from their default values, which may also affect the library size. Finally you can use abbreviations to reduce the game size further.
 
 These customizations are described in detail in the following sections.
 
@@ -700,13 +702,13 @@ The optional parts of PunyLib can be enabled with these constants:
 | | | |
 | NO_SCORE | -310 | Don't include any code for keeping track of score. The value of the constant is shown as the score on the statusline in z3. |
 | | | |
-| OPTIONAL_SL_NO_ SCORE | -40 | Don't show score on the statusline in z5+ games.  Defining NO_SCORE will define OPTIONAL_SL_NO_SCORE automatically. |
+| OPTIONAL_SL_NO_ SCORE | -40 | Don't show score on the statusline in z5+ games.  Defining `NO_SCORE` will define `OPTIONAL_SL_NO_SCORE` automatically. |
 | | | |
 | OPTIONAL_SL_NO_ MOVES | -36 | Don't show moves on the statusline in z5+ games. |
 | | | |
-| OPTIONAL_ALLOW_ WRITTEN_NUMBERS | 274 | Enable parsing of "one", "two" etc as numbers. |
+| OPTIONAL_ALLOW_ WRITTEN_NUMBERS | 274 | Enable parsing of 'one', 'two' etc as numbers. |
 | | | |
-| OPTIONAL_ LANGUAGE_NUMBER | 376 | Add the routine LanguageNumber(n) to print a number with words, taking DIALECT_US into account. Can be used with OPTIONAL_LIST_TOGETHER. See [list_together and LanguageNumber](#list_together-and-LanguageNumber) for some notes on this.|
+| OPTIONAL_ LANGUAGE_NUMBER | 376 | Add the routine `LanguageNumber(n)` to print a number with words, taking `DIALECT_US` into account. Can be used with `OPTIONAL_LIST_TOGETHER`. See [list_together and LanguageNumber](#list_together-and-LanguageNumber) for some notes on this.|
 | | | |
 | OPTIONAL_ EXTENDED_ METAVERBS | 940 | Add a set of less important, but nice to have, meta verbs to the grammar. |
 | | | |
@@ -726,11 +728,11 @@ The optional parts of PunyLib can be enabled with these constants:
 | | | |
 | OPTIONAL_MANUAL_ SCOPE | 12 | Let the game code say when scope needs to be updated, for better performance. See [Manual Scope](#manual-scope) for instructions on how to use it. |
 | | | |
-| OPTIONAL_NO_ DARKNESS | -360 | Skip support for light and darkness - there is always light everywhere. Unlike the other optionals, this one makes the game smaller. |
+| OPTIONAL_NO_ DARKNESS | -360 | Skip support for light and darkness - there is always light everywhere. Unlike the other optionals, this one makes the game smaller. Also, it stops the library from defining the `light` attribute. |
 | | | |
 | OPTIONAL_ORDERED_ TIMERS | 104 | Lets you assign an order number (property `timer_order`, default = 100) to each timer or daemon, defining the order of execution - low numbers execute early. |
 | | | |
-| OPTIONAL_PRINT_ SCENERY_CONTENTS | 80 | Have Look show what is in/on containers and supporters which have the scenery attribute. |
+| OPTIONAL_PRINT_ SCENERY_CONTENTS | 80 | Have 'look' show what is in/on containers and supporters which have the scenery attribute. |
 | | | |
 | OPTIONAL_PROVIDE_ UNDO | 212 | Add undo functionality (z5 and z8 only). |
 | | | |
@@ -740,7 +742,7 @@ The optional parts of PunyLib can be enabled with these constants:
 | | | |
 | OPTIONAL_SIMPLE_ DOORS | 86 | Allow for a simpler way of defining doors. This also ends up saving space if you have more than three doors that use this mechanism. See [Doors](#doors) for instructions on how to use it. |
 | | | |
-| OPTIONAL_SHIP_ DIRECTIONS | 92 | Add fore, aft, port and starboard as directions. See [Ship Directions](#ship-directions) for instructions on how to use it. |
+| OPTIONAL_SHIP_ DIRECTIONS | 92 | Add 'fore', 'aft', 'port' and 'starboard' as directions. See [Ship Directions](#ship-directions) for instructions on how to use it. |
 
 ### Parameters
 
