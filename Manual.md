@@ -477,23 +477,23 @@ IMPORTANT: If you have defined a constant to replace a certain error message wit
 
 ## Direction Handling
 
-The Compass and the twelve direction objects, as described in DM4, are not available in PunyInform. Instead, there is a single object called Directions and two global variables called `selected_direction` and `selected_direction_index`. This helps in keeping the object count down, considering that a z3 game can have no more than 255 objects. 
+The Compass and the twelve direction objects, as described in DM4, are not available in PunyInform. Instead, there is a single object called `Directions` and two global variables called `selected_direction` and `selected_direction_index`. This helps in keeping the object count down, which is especially important for z3 games, which can have no more than 255 objects. 
 
-Whenever the player has typed a direction, noun or second is `Directions` and `selected_direction` contains the property number for the direction the player typed. If the player didn't type a direction, `selected_direction` is 0. The name of the Direction object is always the currently selected direction, or "direction" if no direction is selected. So, to implement a robot which will stop the player from going north or east, one might write a react_before routine like this:
+Whenever the player has typed a direction, noun or second is `Directions` and `selected_direction` contains the property number for the direction the player typed. If the player didn't type a direction, `selected_direction` is 0. The name of the `Direction` object is always the currently selected direction, or "direction" if no direction is selected. As an example, let's implement a robot which will stop the player from going north or east:
 
 ```
 Object Robot "Floyd"
-  with
-    react_before [;
-      Go:
-        if(selected_direction == n_to or e_to) 
-          "~My mother always told me to avoid going ",
-            (name) Directions, ".~, says Floyd.";
-    ],
-  has animate;
+    with
+        react_before [;
+            Go:
+                if(selected_direction == n_to or e_to) 
+                    "~My mother always told me to avoid going ",
+                        (name) Directions, ".~, says Floyd.";
+        ],
+    has animate;
 ```
 
-`selected_direction_index` can be used to look up the property number and the name of the direction:
+There is also another variable, `selected_direction_index`, which can be used to look up the property number and the name of the direction:
 
 ```
 ! prints the property number, like 8
@@ -502,38 +502,40 @@ print direction_properties_array->selected_direction_index;
 print (string) direction_name_array-->selected_direction_index;
 ```
 
-Note that direction_properties_array is a byte array and direction_name_array is a word array. The number of directions is held in the constant DIRECTION_COUNT. This is useful if you're writing a library extension and want to iterate over all directions in a safe manner. Please note that the directions are stored in element 1, 2, 3 .. DIRECTION_COUNT in these arrays.
+Note that `direction_properties_array` is a byte array and `direction_name_array` is a word array. The number of directions is held in the constant `DIRECTION_COUNT`. This is useful if you're writing a library extension and want to iterate over all directions in a safe manner. Please note that the directions are stored in element 1, 2, 3 .. `DIRECTION_COUNT` in these arrays.
 
 ### Fake direction objects.
 
-For each direction, there is also a fake direction object: FAKE_N_OBJ, FAKE_SW_OBJ, FAKE_OUT_OBJ etc. If you need to generate an action in code which has a direction in it, this requires using the corresponding fake direction object, like this: 
+For each direction, there is also a fake direction object: `FAKE_N_OBJ`, `FAKE_SW_OBJ`, `FAKE_OUT_OBJ` etc. If you need to generate an action in code which has a direction in it, this requires using the corresponding fake direction object, like this: 
 
 ```
 <<Go FAKE_N_OBJ>>;
 <<PushDir Stone FAKE_NW_OBJ>>;
 ```
-If you want to go in a direction and you know the property number for that direction, you can find the corresponding fake direction object by calling DirPropToFakeObj():
+If you want to go in a direction and you know the property number for that direction, you can find the corresponding fake direction object by calling `DirPropToFakeObj()`:
 
 ```
 dir_prop = ne_to; ! Or any direction you like
 fake_obj = DirPropToFakeObj(dir_prop);
 <<Go fake_obj>>;
 ```
-There is also an inverse of this function, called FakeObjToDirProp().
+There is also an inverse of this function, called `FakeObjToDirProp()`.
 
-Each fake direction object is just a constant. PunyInform recognizes these constants and sets selected_direction and selected_direction_index properly. As far as we can tell, the only use for the fake direction objects is in actions in code as outlined above.
+Each fake direction object is just a constant. PunyInform recognizes these constants and sets selected_direction and selected_direction_index properly. 
+
+*Note*: The _only_ use for the fake direction objects is when issuing actions in code as outlined above.
 
 Note that `AllowPushDir` isn't supported. See the pushdir.inf file in the howto folder for an example on how to implement pushing in PunyInform.
 
 ### Disabling directions
 
-If you (perhaps temporarily) don't want the game to recognize any directions, you can set the global variable normal_directions_enabled to false.
+If you (perhaps temporarily) don't want the game to recognize the standard directions, you can set the global variable `normal_directions_enabled` to false.
 
 ### Ship directions
 
-If you define the constant OPTIONAL_SHIP_DIRECTIONS, the parser will recognize 'fore' and 'f' as synonyms for north, 'aft' and 'a' as synonyms for south, 'port' and 'p' as synonyms for west, and 'starboard' and 'sb' as synonyms for east.
+If you define the constant `OPTIONAL_SHIP_DIRECTIONS`, the parser will recognize 'fore' and 'f' as synonyms for north, 'aft' and 'a' as synonyms for south, 'port' and 'p' as synonyms for west, and 'starboard' and 'sb' as synonyms for east.
 
-If you (temporarily) don't want the game to recognize ship directions, you can set the global variable ship_directions_enabled to false.
+If you (temporarily) don't want the game to recognize ship directions, you can set the global variable `ship_directions_enabled` to false.
 
 ## Look
 
@@ -550,7 +552,7 @@ When deciding how to show objects, these are the rules that apply in PunyInform:
   * Otherwise, it's `initial`.
 * If the object provides this property AND the object hasnt moved or the property is `when_off` or `when_closed`, then print a newline and run or print the string or routine held in the property. 
 * If, according to the above rules, nothing has yet been printed, include the object in the list of objects printed at the end.
-* If OPTIONAL_PRINT_SCENERY_CONTENTS has been defined, print what can be seen in/on containers and supporters which have the scenery attribute.
+* If `OPTIONAL_PRINT_SCENERY_CONTENTS` has been defined, print what can be seen in/on containers and supporters which have the scenery attribute.
 
 Note: Thanks to aliasing, PunyInform uses only 27 common properties, which is 21 less than the Inform 6 library. This is necessary to support compiling to z3. However, this also means the library can't tell if an object provides `initial`, `when_on` or `when_open` - these are in fact all aliases for the same property. For this reason, the printing rules described above must be a little restrictive. In fact, the Inform Designer's Manual, 4th ed. describes rules which are equally restrictive, since Inform 6 used aliasing as well when the DM4 was released, but newer versions of the Inform 6 library are actually smarter than the DM4 says and will look at which properties are provided and act accordingly. For PunyInform, whenever you have problems getting the results you want using `when_on`, `when_open` etc, write the logic you like in a `describe` routine instead. That way you can make it work exactly the way you want.
 
