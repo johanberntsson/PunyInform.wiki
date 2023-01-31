@@ -363,11 +363,13 @@ Note: If you define `OPTIONAL_MANUAL_REACTIVE` and you have an object which has 
 
 ## ChooseObjectsFinal
 
-PunyInform supports an entry point routine called `ChooseObjectsFinal`. This allows the game author to have a say at the final stage of picking an object when the player is vague. This is the flow of events in the parser when the player is to specify an object:
+PunyInform supports an entry point routine called `ChooseObjectsFinal`. This allows the game author to have a say at the final stage of picking an object when the player is vague. Among other things, this can be used to create a game with indistinguishable objects, see the file howto/indistinguishable.inf. 
+
+This is the flow of events in the parser when the player is to specify an object:
 
 1. `ChooseObjects`, if present, is called for each candidate object.
 2. The parser calculates its own score for each object, to say how good a match it is when considering the action, where the object is located etc.
-3. A composite score is calculated for each object, where the score returned by `ChooseObjects` always trumps the score calculated by the parser. Only objects with the highest score are considered from now on.
+3. A composite score is calculated for each object, where the score returned by `ChooseObjects`, if greater than 0, always trumps the score calculated by the parser. Only objects with the highest score are considered from now on.
 4. If there is still more than one possible option, `ChooseObjectsFinal` gets called. 
 
 `ChooseObjectsFinal` is called with two arguments:
@@ -377,7 +379,7 @@ PunyInform supports an entry point routine called `ChooseObjectsFinal`. This all
 
 At your disposal, you have two routines to assist in picking an object:
 
-* `ChooseObjectsFinal_Pick(p_n)` - Pick this object. After this, you should return from the `ChooseObjectsFinal` routine. 
+* `ChooseObjectsFinal_Pick(p_n)` - Pick this object. After calling this, you should return from the `ChooseObjectsFinal` routine without manipulating the array further. 
 * `ChooseObjectsFinal_Discard(p_n)` - Remove this candidate. After this, all objects that came after this object in the array (if any) have been moved up one notch, and the length of the array has been decreased by one.
 
 Additionally, `ChooseObjectsFinal` may rearrange the objects in the array as it sees fit, e.g. swap the position of two items.  
