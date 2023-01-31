@@ -13,25 +13,25 @@ Version 4.3, 2 February 2023
 
 &nbsp;
 
-PunyInform was conceived and designed by Johan Berntsson and Fredrik Ramsberg. Coding by Johan Berntsson, Fredrik Ramsberg, Pablo Martinez and Tomas Öberg. Includes code from the Inform 6 standard library, by Graham Nelson. Thanks to Stefan Vogt, Jason Compton, John Wilson, Hugo Labrande, Richard Fairweather, Adam Sommerfield, auraes and Hannesss for issue reporting, advice, testing, code contributions and promotion. Thanks to David Kinder and Andrew Plotkin for helping out with compiler issues and sharing their deep knowledge of the compiler. Huge thanks to Graham Nelson for creating the Inform 6 compiler and library in the first place.
+PunyInform was conceived and designed by Johan Berntsson and Fredrik Ramsberg. Coding by Johan Berntsson, Fredrik Ramsberg, Pablo Martinez and Tomas Öberg. Includes code from the Inform 6 standard library, by Graham Nelson. Thanks to Stefan Vogt, Jason Compton, John Wilson, Hugo Labrande, Richard Fairweather, Adam Sommerfield, auraes, Hannesss and Garry Francis for issue reporting, advice, testing, code contributions and promotion. Thanks to David Kinder and Andrew Plotkin for helping out with compiler issues and sharing their deep knowledge of the compiler. Huge thanks to Graham Nelson for creating the Inform 6 compiler and library in the first place.
 
 # Introduction
 
-PunyInform is a library written in Inform 6 which allows people to create text adventures/interactive fiction using the Z-machine virtual machine.
+PunyInform is a library written in Inform 6 which allows authors to create text adventures/interactive fiction using the Z-machine virtual machine.
 
 The main goal of PunyInform is to allow for games which are fast and have a small memory footprint. This should make the games run well on older architectures, such as the 8 bit computers of the 1980s. Our main target is to make it suitable for games on the Commodore 64 using Ozmoo (https://github.com/johanberntsson/ozmoo)
 
 PunyInform is based on the Inform 6 standard library, developed by Graham Nelson. In this document DM4 refers to the _Inform_ _Designer's Manual, 4th edition_, which is availble online at: [http://www.inform-fiction.org/manual/html/index.html](http://www.inform-fiction.org/manual/html/index.html)
 
-A PunyInform game can be compiled to Z-code version 3, 5 or 8 (z3, z5 or z8), but not Glulx. To compile games using PunyInform, you need the official Inform compiler maintained by David Kinder, at [https://github.com/DavidKinder/Inform6](https://github.com/DavidKinder/Inform6). Binaries can be found at [if-archive](http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6Xexecutables.html). Please note that PunyInform uses features that were introduced in Inform v6.36 and using earlier versions of the compiler will cause errors.
+A PunyInform game can be compiled to Z-code version 3, 5 or 8 (z3, z5 or z8), but not Glulx. To compile games using PunyInform, you need the official Inform compiler maintained by David Kinder, at [https://github.com/DavidKinder/Inform6](https://github.com/DavidKinder/Inform6). Binaries can be found at [if-archive](http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6Xexecutables.html). Please note that PunyInform uses features that were introduced in Inform v6.36 and using earlier versions of the compiler will cause errors. We recommend using the latest stable release of the compiler.
 
 # Comparison with the Inform 6 Standard Library
 
-A game written in PunyInform is very similar to a game written with the Inform 6 standard library. However, there are some major differences that are documented in this section.
+A game written in PunyInform is very similar to a game written with the Inform 6 standard library. However, there are some differences that are documented in this section.
 
 ## Getting Started
 
-To compile a game, unpack the files, place the Inform 6 compiler binary (Get the source or an executable at [http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6.html](http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6.html)) in the base directory, and type e.g. `inform6 +lib -v3 -s -e library_of_horror.inf` (type `inform6 -h2` for an explanation of all commandline switches). PunyInform requires at least version v6.36 of the compiler, and v6.40 is the recommended version.
+To compile a game, unpack the files, place the Inform 6 compiler binary (Get the source or an executable at [http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6.html](http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6.html)) in the base directory, and type e.g. `inform6 +lib -v3 -s -e library_of_horror.inf` (type `inform6 -h2` for an explanation of all commandline switches). PunyInform requires at least version v6.36 of the compiler.
 
 You can use the minimal.inf file, supplied with PunyInform, as a starting point for developing a new game.
 
@@ -63,11 +63,11 @@ All library constants, including `Story, Headline, MAX_SCORE, OBJECT_SCORE, ROOM
 
 Library customization, such as supplying an entry point routine such as `PrintTask`, goes between the globals.h and puny.h inclusions.
 
-After the includes you add game code and an `Initialise` routine, as in other Inform games.
+After including puny.h, you add game code and an `Initialise` routine, as in other Inform games.
 
 ## Actions
 
-PunyInform has most of the actions that the standard library has, but they are divided into four sets. The basic set of actions is part of the core library. Then there is a set of normal actions which can be enabled by defining the constant OPTIONAL_EXTENDED_VERBSET and a set of meta actions which can be enabled by defining OPTIONAL_EXTENDED_METAVERBS. OPTIONAL_PROVIDE_UNDO provides the undo verb (z5 and z8 only).  Finally, just as in the standard library, there is a set of debug verbs, which can be enabled by defining the symbol DEBUG.
+PunyInform has most of the actions that the standard library has, but they are divided into four sets + the undo action. The basic set of actions is part of the core library. Then there is a set of normal actions which can be enabled by defining the constant OPTIONAL_EXTENDED_VERBSET and a set of meta actions which can be enabled by defining OPTIONAL_EXTENDED_METAVERBS. OPTIONAL_PROVIDE_UNDO provides the undo verb (z5 and z8 only).  Finally, just as in the standard library, there is a set of debug verbs, which can be enabled by defining the symbol DEBUG.
 
 ### The basic actions
 
@@ -104,7 +104,7 @@ PunyInform has two routines for performing implicit actions:
 * `ImplicitGrabIfNotHeld(object)` - Take something if it isn't already held by the player. 
 * `ImplicitDisrobeIfWorn(object)` - Take off something if it is currently worn by the player. 
 
-An action routine which wants to have the player take an item, e.g. `noun` will typically do this somewhere near the start of the action routine:
+An action routine which wants to make sure the player is holding an item, e.g. `noun` will typically do this somewhere near the start of the action routine:
 
 ```
   if(ImplicitGrabIfNotHeld(noun)) rtrue;
@@ -119,7 +119,7 @@ The game can turn off all implicit actions by setting `no_implicit_actions = tru
 
 If you move an object into the player's possession in your own code, like `move Screwdriver to player;`, you should always do `update_moved = true;`. This is necessary to have PunyInform update the `moved` attribute and, when applicable, score points for the object being picked up. If you issue a ##Take action or some action that does an implicit take, you don't need to bother with this.
 
-If you have defined `OPTIONAL_MANUAL_SCOPE` and you do something in code which may affect scope (Essentially what the player can see), you need to do `scope_modified = true;`. As a rule of thumb, do this whenever you move an object using `move` or `remove` or you give or remove any of the attributes `open`, `transparent` and `light` for an object. Library routines like PlayerTo and all action routines do this when needed.
+If you have defined `OPTIONAL_MANUAL_SCOPE` and you do something in code which may affect scope (Essentially what the player can see), you need to do `scope_modified = true;`. As a rule of thumb, do this whenever you move an object using `move` or `remove` or you give or remove any of the attributes `open`, `transparent` and `light` for an object. Library routines like PlayerTo and all action routines do this whenever they do any of this.
 
 ## Animate objects
 
@@ -144,7 +144,7 @@ Another difference is that PunyInform doesn't support the `articles` (note the s
 
 ## Plural
 
-PunyInform can handle a collection of objects as long as they can be described with full names, but it does not offer support for indistinguishable objects. The library supports `pluralname` and the plural marking on dictionary words with the `//p` suffix.
+PunyInform can handle objects which share names, as long as they don't share all names, e.g. a blue book and a red book. PunyInform does not offer support for indistinguishable objects, but it's possible to customize it enought to provide limited support even for this - see the file howto/indistinguishable.inf in the distribution. The library supports `pluralname` and the plural marking on dictionary words with the `//p` suffix.
 
 For example
 ```
@@ -166,40 +166,44 @@ Taken.
 > drop book
 Dropped.
 
-> take all books
+> take books
 red book: Taken.
 blue book: Taken.
 ```
 ## Inventory
 
+PunyInform supports two ways of printing player inventory:
+
+* Wide mode: all objects are printed as one long line of text 
+* Tall mode: each object is printed on a line of of its own, indented
+
 Inventory is in wide mode by default. This is controlled with the global variable `inventory_style`. Set it to 0 for tall mode or 1 for wide mode. If you want to allow the player to control this with commands "inventory wide" and "inventory tall", define the constant `OPTIONAL_FLEXIBLE_INVENTORY`. Unlike the standard library, switching modes is handled by the `##Inv` action - there are no actions just for switching mode.
 
 ## list_together and LanguageNumber
 
-The library has optional support for listing similar (but not indistinguishable!) objects together when listing objects in room descriptions, inventory etc. To use this, define `OPTIONAL_LIST_TOGETHER`. If you want the library to print numbers using words, i.e. "three books", you must also define `OPTIONAL_LANGUAGE_NUMBER`. This defines the library routine `LanguageNumber(n)`, which you can also use in your own code. If you have defined `DIALECT_US`, LanguageNumber will take it into account.
+The library has optional support for listing similar objects together when listing objects in room descriptions, inventory etc. To use this, define `OPTIONAL_LIST_TOGETHER`. If you want the library to print numbers using words, i.e. "three books", you must also define `OPTIONAL_LANGUAGE_NUMBER`. This defines the library routine `LanguageNumber(n)`, which you can also use in your own code. If you have defined `DIALECT_US`, LanguageNumber will take it into account.
 
 The library defines `list_together` as a common property. If you'd rather make it an individual property, put `Property individual list_together;` in your source, before including "globals.h". Using an individual property is slower.
 
-Look at the file howto/list_together.inf for some examples on how `list_together` can be used.
+Look at the file howto/list_together.inf for some examples on how `list_together` can be used. The library doesn't really support indistiguishable objects, but can be made to support it, with some limitations. See file howto/indistinguishable.inf for an example of how to do this.
 
-Note: `OPTIONAL_LANGUAGE_NUMBER` and `OPTIONAL_ALLOW_WRITTEN_NUMBERS` have some overlap. If you define both, the cost is 32 bytes less than what is stated in the [Customizing the library](#Customizing-the-library).
+Note: `OPTIONAL_LANGUAGE_NUMBER` and `OPTIONAL_ALLOW_WRITTEN_NUMBERS` have some overlap. If you define both, the cost is 32 bytes less than what is stated in the chapter [Customizing the library](#Customizing-the-library).
 
 ## Printing the Contents of an Object
 
-The standard library provides the routine `WriteListFrom()`. PunyInform provides `PrintContents()` instead. While not as versatile as WriteListFrom, it's meant to be easy to use, easy to remember how to use, and powerful enough to cover the needs for most situations. This is how it works:
+The standard library provides the routine `WriteListFrom()`. PunyInform provides `PrintContents()` instead. While not quite as versatile as WriteListFrom, it's meant to be easy to use, easy to remember how to use, and powerful enough to cover the needs for most situations. This is how it works:
 
 ```
 PrintContents(p_first_text, p_obj, p_style); 
-Print what's in/on p_obj recursively, or decide if there are any 
+Print what's in/on p_obj recursively, OR decide if there are any 
 contents to be printed and if so, if they should be prefixed by 
 "is" or "are".
 
 p_first_text:
-     A string containing a message to be printed before printing
-     the first item in/on p_obj. Can also be 0 to not print a
-     text, or a routine, which will then be called with p_obj as
-     an argument, or 1 to not print anything but investigate 
-     contents (see Return value).
+     A string containing a message to be printed before the first item 
+     in/on p_obj. Can also be 0 to not print a text, or a routine, 
+     which will then be called with p_obj as an argument, or 1 to not 
+     print anything but investigate contents (see Return value).
 p_obj: 
      The container/supporter/person whose contents we want to list.
 p_style:
@@ -225,7 +229,7 @@ else print "There's nothing on the table.";
 if(PrintContents("On the table ", OakTable, ISARE_BIT)) print ".";
 ```
 
-There is also a routine called PrintContentsFromR, which does the same thing as PrintContents, with two exceptions: You point it the first child object of the container or supporter, and it doesn't take a style parameter - instead it retains the last used style and indentation. You typically want to use it when you're printing a list within a list, e.g. if you're writing an `invent` routine. Specification:
+There is also a routine called `PrintContentsFromR`, which does the same thing as `PrintContents`, with two exceptions: You point it to the first child object of the container or supporter, and it doesn't take a style parameter - instead it retains the last used style and indentation. You typically want to use it when you're printing a list within a list, e.g. if you're writing an `invent` routine. Specification:
 
 ```
 PrintContentsFromR(p_first_text, p_obj); 
@@ -233,11 +237,9 @@ Print p_obj and its siblings, listing the contents of each object
 recursively.
 
 p_first_text:
-     A string containing a message to be printed before printing
-     the first item in/on p_obj. Can also be 0 to not print a
-     text, or a routine, which will then be called with p_obj as
-     an argument, or 1 to not print anything but investigate 
-     contents (see Return value).
+     A string containing a message to be printed before the first item 
+     in/on p_obj. Can also be 0 to not print a text, or a routine, 
+     which will then be called with p_obj as an argument.
 p_obj: 
      The first object to print.
 
@@ -248,17 +250,17 @@ Return value:
 Sample use:
 ```
 Object Box "box"
-	with
-		invent [;
-			if (inventory_stage == 2) {
-				if (c_style & NEWLINE_BIT) {
-					new_line;
-					PrintContentsFromR(0, child(self));
-				} else if (PrintContentsFromR(" (which contains ", child(self)))
-					print ")";
-				rtrue;
-			}
-		],
+    with
+        invent [;
+            if (inventory_stage == 2) {
+                if (c_style & NEWLINE_BIT) {
+                    new_line;
+                    PrintContentsFromR(0, child(self));
+                } else if (PrintContentsFromR(" (which contains ", child(self)))
+                    print ")";
+                rtrue;
+            }
+        ],
 ...
 ```
 ## Giving Orders
@@ -277,65 +279,65 @@ The `capacity` property doesn't have a default value in PunyInform. To check the
 
 ### Simple doors
 
-PunyInform supports defining doors just the way it's described in DM4. In addition to this, PunyInform supports a more convenient way to define a door. To enable it, define the constant OPTIONAL_SIMPLE_DOORS. This means two new mechanims come into play:
+PunyInform supports defining doors just the way it's described in DM4. In addition to this, PunyInform supports a more convenient way to define a door. To enable it, define the constant `OPTIONAL_SIMPLE_DOORS`. This means two new mechanims come into play:
 
-* If the door object has an array value for found_in with exactly two locations, it can leave out the door_to property. Instead, the library will assume that if the player is in the first location in the found_in array the door leads to the second location in the array and vice versa.
+* If the door object has an array value for `found_in` with exactly two locations, it can leave out the `door_to` property. Instead, the library will assume that if the player is in the first location in the `found_in` array the door leads to the second location in the array and vice versa.
 
-* If the door object has an array value for found_in with exactly two locations, it can also have an array value for door_dir. The first entry in door_dir corresponds to the first entry in found_in and the second entry in door_dir corrensponds to the second entry in found_in. Use parenthesis around the values to avoid compiler warnings.
+* If the door object has an array value for `found_in` with exactly two locations, it can also have an array value for `door_dir`. The first entry in `door_dir` corresponds to the first entry in `found_in` and the second entry in `door_dir` corrensponds to the second entry in `found_in`. Use parenthesis around the values to avoid compiler warnings.
 
-In any single door object, you can use both of these mechanisms, either one of them, or none.
+In any door object, you can use either one of these mechanisms, both of them, or none.
 
 Example of a regular door in PunyInform:
 
 ```
 Object -> BlueDoor "blue door"
-	with
-		name 'blue' 'door',
-		door_to [;
-			if(self in Hallway) return Office;
-			return Hallway;
-		],
-		door_dir [;
-			if(self in Hallway) return n_to;
-			return s_to;
-		],
-		found_in Hallway Office,
-	has static door openable;
+    with
+        name 'blue' 'door',
+        door_to [;
+            if(self in Hallway) return Office;
+            return Hallway;
+        ],
+        door_dir [;
+            if(self in Hallway) return n_to;
+            return s_to;
+        ],
+        found_in Hallway Office,
+    has static door openable;
 ```
 
 And this is how to define the same door using OPTIONAL_SIMPLE_DOORS:
 
 ```
 Object -> BlueDoor "blue door"
-	with
-		name 'blue' 'door',
-		door_dir (n_to) (s_to),
-		found_in Hallway Office,
-	has static door openable;
+    with
+        name 'blue' 'door',
+        door_dir (n_to) (s_to),
+        found_in Hallway Office,
+    has static door openable;
 ```
 
-Note: OPTIONAL_SIMPLE_DOORS adds 86 bytes to the library size, but it saves 22 bytes per door which uses both of the features. So if you use these features for at least four doors, it saves space.
+Note: `OPTIONAL_SIMPLE_DOORS` adds 86 bytes to the library size, but it saves 22 bytes per door which uses both of the features. So if you use these features for at least four doors, they save space.
 
 ### The with_key property
 
-Just as in the standard library, you can use the with_key property to say which key fits the lock for a lockable object. As an alternative to specifying an object as a value, PunyInform allows you to specify a routine. The routine should return false or the object id of the key that fits the lock. When this routine is called, `second` holds the object currently being considered as a key. This can be used to allow multiple keys fit a lock. Example:
+Just as in the standard library, you can use the `with_key` property to say which key fits the lock for a lockable object. As an alternative to specifying an object as a value, PunyInform allows you to specify a routine. The routine should return false or the object id of the key that fits the lock. When this routine is called, `second` holds the object currently being considered as a key. This can be used to allow multiple keys fit a lock. Example:
 
 ```
 Object RedDoor "red door"
-  with
-    name 'red' 'door',
-    with_key [;
-      if(second == RedKey or RubyKey or SmallKey) return second;
-    ],
-    ...
-  has static door lockable locked; 
+    with
+        name 'red' 'door',
+        with_key [;
+            if(second == RedKey or RubyKey or SmallKey) return second;
+        ],
+        ...
+    has static door lockable locked; 
 ```
 
 ## Daemons and Timers
 
 Property `daemon` is an alias for property `time_out`. This means you can't have a daemon and a timer on the same object. If you want both, put one of them in another object, possibly a dummy object whose only purpose is to hold the timer/daemon.
 
-If you need your daemons/timers to execute in a certain order, you can define the constant OPTIONAL_ORDERED_TIMERS and then set the property timer_order to any number for some or all objects with daemons/timers. A lower number means the daemon/timer will execute earlier. The default value is 100. Note that this number should not be changed while a daemon or timer is running.
+If you need your daemons/timers to execute in a certain order, you can define the constant `OPTIONAL_ORDERED_TIMERS` and then set the property timer_order to any number for some or all objects with daemons/timers. A lower number means the daemon/timer will execute earlier. The default value is 100. Note that this number should not be changed while a daemon or timer is running.
 
 ## The reactive attribute
 
@@ -343,11 +345,11 @@ NOTE: This section deals with an optimization you may want to perform before rel
 
 Each turn, PunyInform needs to check if any of the objects in scope provide any of these properties:
 
-* react_before
-* react_after
-* each_turn
-* add_to_scope
-* parse_name (special, read below!)
+* `react_before`
+* `react_after`
+* `each_turn`
+* `add_to_scope`
+* `parse_name` (special, read below!)
 
 These checks are rather time consuming, and they make the game noticably slower when many objects are in scope, at least on 8-bit machines. To alleviate this problem, PunyInform has an attribute `reactive` which all objects providing any of these properties must have (except possibly `parse_name` - keep reading for details). This allows PunyInform to only check for these properties in objects which have the attribute (checking an attribute is a lot faster than checking a property), so gameplay becomes faster. By default, PunyInform figures out which objects need to have this attribute when the game starts. This process causes a delay of about 0.014 seconds per object on a C64, so up to about 3.5 seconds for a full-size z3 game. If you want the game startup to be quicker and/or you want to save some bytes, you can choose to set the `reactive` attribute manually instead. To do this, define the constant `OPTIONAL_MANUAL_REACTIVE`, compile the game in debug mode and type "DEBUG REACTIVE", and you will get a list of all objects that should have the attribute. Add the `reactive` attribute to each of these objects in the code. If all objects of a certain class should have the attribute, you can of course add the attribute to the class instead.
 
@@ -355,7 +357,7 @@ The `parse_name` property is special. By default, objects should NOT have the `r
 
 Note: `react_before` is an alias of `u_to`, `react_after` is an alias of `d_to`, `add_to_scope` is an alias of `in_to` and `parse_name` is an alias of `out_to`. For this reason, locations which provide `u_to`, `d_to`, `in_to` or `out_to` will be included in the DEBUG REACTIVE report as needing the `reactive` attribute. Unless these locations provide `each_turn`, they actually don't need the attribute. Giving them the attribute makes the game a tiny bit slower in these locations. 
 
-Note: The player object (AKA selfobj) provides `each_turn` and `add_to_scope`, both set to NULL or 0, to allow the game author to set it to one of their own routines. If you don't set them to anything (typically done in Initialise), there is no need to give the player object the `reactive` attribute. If you do, you will lose it from the debug report, but each turn of the game will also be (very slightly) slower.
+Note: The player object (AKA selfobj) provides `each_turn` and `add_to_scope`, both set to NULL or 0, to allow the game author to set it to one of their own routines. If you don't set them to anything (typically done in `Initialise`), there is no need to give the player object the `reactive` attribute. If you do, you will lose it from the debug report, but each turn of the game will also be (slightly) slower.
 
 Note: If you define `OPTIONAL_MANUAL_REACTIVE` and you have an object which has a `react_before` routine but doesn't have the `reactive` attribute, its `react_before` routine will never be run. Same thing with `react_after`, `each_turn`, `add_to_scope` and `parse_name`.
 
