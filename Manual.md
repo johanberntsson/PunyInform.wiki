@@ -832,24 +832,22 @@ PunyInform keeps the library code size down by only providing the most fundament
 
 (Can also be used with the standard library)
 
-This library extension provides a way to implement simple scenery objects which can only be examined, using just a single object for the entire game. This helps keep both the object count and the dynamic memory usage down. For z3 games, which can only hold a total of 255 objects, this is even more important. To use it, include ext_cheap_scenery.h after globals.h. Then add a property called `cheap_scenery` to the locations where you want to add cheap scenery objects. You can add up to ten cheap scenery objects to one location in this way, and even more with `CS_ADD_LIST` (see below). 
+This library extension provides a way to implement simple scenery objects which can be examined, using just a single object for the entire game. This helps keep both the object count and the dynamic memory usage down. For z3 games, which can only hold a total of 255 objects, this is even more important. To use it, include ext_cheap_scenery.h after globals.h. Then add a property called `cheap_scenery` to the locations where you want to add cheap scenery objects. You can add up to ten cheap scenery objects to one location in this way, and even more with `CS_ADD_LIST` (see below). 
 
 For each scenery object specify three values, in this order: an adjective, a noun, and a reaction string/routine. Instead of an adjective, you may give a synonym to the noun. If no adjective or synonym is needed, use the value `CS_NO_ADJ` ( = 1) in that position. For more complex names, give `CS_PARSE_NAME` ( = 2) in the adjective position and a routine to work like a `parse_name` routine in the noun position. Finally, you can add a list stored in a property in the same or another object, by giving the value `CS_ADD_LIST` ( = 3), followed by an object ID and a property name (put the property name within parentheses to avoid compiler warnings). You typically want to use a list like this to give general descriptions for scenery objects in a group of locations. If you want an exception for a certain scenery object in one location, just give it a different description *before* linking to the general list (See "Example usage" below).
 
-The reaction can be either:
+The reaction string/routine can be either:
 
 * a string to be used as the description of the object
-* a routine which will act as a before routine for the object - this can be used to trap the Examine action and print a dynamic description of the object, but also to react to any other actions the player may try to perform on the object.
+* a routine which will act as a `before` routine for the object - this can be used to trap the Examine action and print a dynamic description of the object, but also to react to any other actions the player may try to perform on the object.
 
 Note: If you want to use this library extension in a Z-code version 3 game, you must NOT declare `cheap_scenery` as a common property, or it will only be able to hold one scenery object instead of ten. For z5 and z8, you can declare it as a common property if you like, or let it be an individual property.
 
-If you want to use the same reaction for a scenery object in several locations, declare a constant to hold that string, and refer to the constant in each location. Note that if this is a routine, you typically want to end it with `default: rfalse;` since a named routine returns `true` by default, which would lead it to block all actions which the routine doesn't handle.
+If you want to use the same reaction string/routine for a scenery object in several locations, declare a constant to hold that string or routine address, and refer to the constant in each location. Note that if this is a routine, you typically want to end it with `default: rfalse;` since a named routine returns true by default, which would lead it to block all actions which the routine doesn't handle.
 
-Before including this extension, you can also define a string or routine called `SceneryReply`. If you do, it will be used whenever the player does something to a scenery object other than examining it. If it is a string, it is printed. If it is a routine it is called. If the routine prints something, it should return `true`, otherwise `false`. The routine is called with three parameters - `word1`, `word2` and `routine`. If a line using CS_PARSE_NAME was matched, `word1` is `CS_PARSE_NAME`, `word2` is `0` and `routine` is the routine address. If the routine set `cs_parse_name_id` to a non-zero value, `routine` holds this value instead of the routine address. If the line matched didn't use CS_PARSE_NAME, `word1` is the adjective value, `word2` is the noun value and `routine` is `0`. Note that this may not be exactly what the player typed, e.g. the player may have typed "examine water" but the words listen in the property are 'blue' 'water'. In this case, `word1` will be 'blue' and `word2` will be 'water'. 
+Before including this extension, you can also define a string or routine called `SceneryReply`. If you do, it will be used whenever the player does something to a scenery object other than examining it. If it is a string, it is printed. If it is a routine it is called. If the routine prints something, it should return true, otherwise false. The routine is called with three parameters - `word1`, `word2` and `routine`. If a line using `CS_PARSE_NAME` was matched, `word1` is `CS_PARSE_NAME`, `word2` is `0` and `routine` is the routine address. If the routine set `cs_parse_name_id` to a non-zero value, `routine` holds this value instead of the routine address. If the line matched didn't use `CS_PARSE_NAME`, `word1` is the adjective value, `word2` is the noun value and `routine` is 0. Note that this may not be exactly what the player typed, e.g. the player may have typed "examine water" but the words listed in the property are 'blue' 'water'. In this case, `word1` will be 'blue' and `word2` will be 'water'. 
 
 If constant `RUNTIME_ERRORS` is defined and has a value greater than 0, the extension will complain about programming mistakes it finds in the `cheap_scenery` data in rooms. Otherwise, it will keep silent.
-
-Note: If you include this extension, you must either declare `cheap_scenery` as a common property, or use it as an individual property in at least one object, or you will get a compilation error (No such constant as "cheap_scenery").
 
 Example usage:
 
@@ -987,7 +985,7 @@ STATUS [ID] TOPIC PLAYERSAYS NPCSAYS [FLAGREF|UNLOCKREF|ROUTINE]*
 * *ROUTINE* is the name of a routine to be run. In this routine, the global variable
    `current_talker` refers to the NPC being talked to.
 
-Whenever a routine is used for PLAYERSAYS, NPCSAYS or ROUTINE, it can set the global `talk_menu_talking` to `false` to end the conversation after the current topic. When doing this, you may want to use ROUTINE to print a suitable message about why the conversation ended.
+Whenever a routine is used for PLAYERSAYS, NPCSAYS or ROUTINE, it can set the global `talk_menu_talking` to false to end the conversation after the current topic. When doing this, you may want to use ROUTINE to print a suitable message about why the conversation ended.
 
 ### A sample talk_array
 
@@ -1021,7 +1019,7 @@ you can:
    including all library files.
 2. Set the constant `TM_LAST_ID` to 2000. Instead of 300-600, you can now use
    300-2000 for topic IDs.
-3. In conjuction with this, you can also use TM_FIRST_ID to define where
+3. In conjuction with this, you can also use `TM_FIRST_ID` to define where
    flags end and topic IDs begin.
 
 
@@ -1059,8 +1057,8 @@ To initialise the system, either:
   1. Compile the game in `DEBUG` mode
   2. Run the game and type "TALK SETUP"
   3. Enter the printed values into the `talk_start` property for each NPC
-  4. Define the constant `NO_INITTALK` to skip the `InitTalk` routine, as it
-     won't be needed.
+  4. In the source code, before including talk_menu.h, define the constant 
+     `NO_INITTALK` to skip the `InitTalk` routine, as it won't be needed.
   5. If you add or remove any values in `talk_array`, comment out the
      `NO_INITTALK` constant and go to step 1 again.
 
@@ -1100,7 +1098,7 @@ Here is a typical call to `DoMenu`:
 DoMenu("There is information provided on the following:^
        ^     Instructions for playing
        ^     The history of this game
-       ^     Credits^",HelpMenu, HelpInfo);
+       ^     Credits^", HelpMenu, HelpInfo);
 ```
 
 Note the layout, and especially the carriage returns.
@@ -1109,7 +1107,7 @@ The second and third arguments are themselves routines. (Actually the first argu
 
 The second routine, `HelpInfo` above, should simply look at `menu_item` (1 to 3 above) and print the text for that selection. After this returns, normally the game prints "Press [Space] to return to menu" but if the value 2 is returned it doesn’t wait, and if the value 3 is returned it automatically quits the menu as if Q had been pressed. This is useful for juggling submenus about. Menu items can safely launch whole new menus, and it is easy to make a tree of these (which will be needed when it comes to providing hints across any size of game).
 
-(*) DM3 actually says to set `item_width` to half the length of the title. This looks like a bug and makes using menus unintuitive, so we decided to change this for ext_menu. However, if you're making a game that should be compilable with either PunyInform and its menu extension or the standard library where DoMenu is included, you may want to use the standard library behaviour on `item_width`. In this case, define the constant EXT_MENU_STDLIB_MODE before including this extension.
+(*) DM3 actually says to set `item_width` to half the length of the title. This looks like a bug and makes using menus unintuitive, so we decided to change this for ext_menu. However, if you're making a game that should be compilable with either PunyInform and its menu extension or the standard library where DoMenu is included, you may want to use the standard library behaviour on `item_width`. In this case, define the constant `EXT_MENU_STDLIB_MODE` before including this extension.
 
 ## quote_box
 
@@ -1117,14 +1115,14 @@ This is an extension to let games show a simple quote box.
 For z5+ games, the extension will try to center the quote box on the screen,
 by reading the screen width reported by the interpreter in the header.
 
-For z3, this information is not available. Instead, it can do it two ways:
+For z3, this information is not available. Instead, it can do it in two ways:
 1. The game programmer tells the extension to assume the screen has a certain width and the extension uses this information to center the quote box.
 2. The game programmer tells the extension to just indent the quote box a fixed number of characters.
 
-To use (1), set the constant QUOTE_V3_SCREEN_WIDTH to the desired width, which 
+To use (1), set the constant `QUOTE_V3_SCREEN_WIDTH` to the desired width, which 
 has to be > 6.
 
-To use (2), set the constant QUOTE_V3_SCREEN_WIDTH to the desired number of
+To use (2), set the constant `QUOTE_V3_SCREEN_WIDTH` to the desired number of
 characters to indent by, which must be in the range 0-6.
 
 By default, method (2) will be used, with 2 characters of indentation.
@@ -1142,7 +1140,7 @@ Array quote_1 --> 5 35
 "Not screaming in terror, like the" 
 "passengers in his car."
 "               -- Jack Handey";
-!
+
 [AnyRoutine;
   QuoteBox(quote_1);
 ];
@@ -1166,21 +1164,21 @@ In a game showing time on the statusline, the player can use commands such as:
 
 A turn or a move may be the same as a minute, depending on the time scale (how many minutes the clock is advanced per turn, or how many moves it takes before the clock is advanced one minute). 
 
-Note: Using words for numbers requires OPTIONAL_ALLOW_WRITTEN_NUMBERS.
+Note: Using words for numbers requires `OPTIONAL_ALLOW_WRITTEN_NUMBERS`.
 
-While the player is waiting, the global variable waittime_waiting has the value true. A daemon or each_turn routine may show an event which could make the player want to abort the waiting and spring to action. If this happens, set waittime_waiting to false.
+While the player is waiting, the global variable `waittime_waiting` has the value true. A daemon or `each_turn` routine may show an event which could make the player want to abort the waiting and spring to action. If this happens, set `waittime_waiting` to false.
 
 If game time is suddenly changed, typically using a SetTime() call, it is a good idea to abort any ongoing waiting.
 
 This extension also includes the parse routine `parsetime` to parse times of day, like "1:20", "quarter to five", "3:10 pm" etc, which can also be used for other verbs which need this, like setting a watch or clock. The parsed time (in minutes after midnight) comes in `noun` or `second`.
 
-In a game showing score/turns on the statusline, the commands to wait for a certain number of turns, minutes or hours still work. A minute is considered the same as a turn. The command to wait until a certain time of day is not available, and neither is the parsetime routine.
+In a game showing score/turns on the statusline, the commands to wait for a certain number of turns, minutes or hours still work. A minute is considered the same as a turn. The command to wait until a certain time of day is not available, and neither is the `parsetime` routine.
 
-This extension must be included after including "puny.h". Before including it, you may define the constants MAX_WAIT_MINUES and MAX_WAIT_MOVES to say how long the player is allowed to wait for using a single command.
+This extension must be included after including "puny.h". Before including it, you may define the constants `MAX_WAIT_MINUTES` and `MAX_WAIT_MOVES` to say how long the player is allowed to wait for using a single command.
 
 # Appendix A: List of Routines
 
-PunyInform defines both public and private routines. The private routines are prefixed with an underscore (for example, _ParsePattern) and should not be used by a game developer. The public routines do not have this prefix, and are for general use. Most of the public routines work the same, or in a very similar manner, to corresponding routines in DM4, but PunyInform also offers a few extra routines not available in Inform. All public routines are listed below in this section.
+PunyInform defines both public and private routines. The private routines are prefixed with an underscore (for example, _ParsePattern) and using them is not recommended. The public routines do not have this prefix, and are for general use. Most of the public routines work the same, or in a very similar manner, to corresponding routines in DM4, but PunyInform also offers a few extra routines not available in the standard library. All public routines are listed below in this section.
 
 ## Library Routines
 
@@ -1233,13 +1231,13 @@ These entry point routines are supported by PunyInform, as described in the DM4.
 | GamePostRoutine | |
 | GamePreRoutine | |
 | Initialise | Mandatory. |
-| InScope | The et_flag isn't supported. |
+| InScope | The `et_flag` isn't supported. |
 | LookRoutine | |
 | NewRoom | |
 | ParseNoun | Unlike in the standard library, this is called _before_ the `parse_name` property. |
 | ParseNumber | |
-| PrintRank | OPTIONAL_FULL_SCORE |
-| PrintTaskName | OPTIONAL_FULL_SCORE + TASKS_PROVIDED |
+| PrintRank | `OPTIONAL_FULL_SCORE` |
+| PrintTaskName | `OPTIONAL_FULL_SCORE` + `TASKS_PROVIDED` |
 | PrintVerb | |
 | TimePasses | |
 | UnknownVerb | |
@@ -1271,7 +1269,6 @@ These routines are supported by both the standard library and PunyInform, but ar
 | NumberWords | |
 | PrintOrRun | |
 | RunRoutines | |
-| CTheyreorIts | Printing-rule |
 | CTheyreorThats | Printing-rule |
 | IsOrAre | Printing-rule |
 | ItorThem | Printing-rule |
@@ -1284,6 +1281,7 @@ These public routines are provided by PunyInform, but not by the standard librar
 | **Routine Name** | **Comment** |
 | --- | --- |
 | CObjIs | Printing-rule |
+| CTheyreorIts | Printing-rule |
 | FastSpaces | Prints the specified number of spaces in an efficient manner. |
 | ImplicitDisrobeIfWorn | Take off the object if worn by actor, which must be player |
 | ImplicitGrabIfNotHeld | Take the object if not held by actor, which must be player |
@@ -1418,6 +1416,7 @@ These variables are the same as in DM4.
 | --- |
 | action | 
 | actor | 
+| c_style | 
 | consult_from | 
 | consult_words | 
 | deadflag | 
@@ -1428,21 +1427,26 @@ These variables are the same as in DM4.
 | inventory_stage | 
 | itobj | 
 | keep_silent | 
+| listing_together | 
 | location | 
 | lookmode | 
+| notify_mode | 
 | num_words | 
 | parsed_number | 
 | parser_action | 
+| parser_one | 
+| parser_two | 
 | real_location | 
 | scope_stage | 
 | score | 
 | second | 
 | special_number | 
+| the_time | 
 | verb_word | 
 | verb_wordnum | 
 | wn | 
 
-These variables are PunyInform only.
+These variables exist in PunyInform only.
 
 | **Variable** |
 | --- | 
@@ -1451,17 +1455,11 @@ These variables are used in the Inform standard library and are listed in DM4, b
 
 | **Variable** | 
 | --- | 
-| c_style | 
 | et_flag | 
-| listing_together | 
 | lm_n | 
 | lm_o |
-| notify_mode | 
-| parser_one | 
-| parser_two | 
 | scope_reason | 
 | standard_interpreter | 
-| the_time | 
 | vague_object | 
 
 # Appendix E: List of Constants
@@ -1612,6 +1610,7 @@ This set of PunyInform debug verbs are not included by default, but can be added
 | **Verbs** | **Comment** |
 | --- | --- |
 | actions | DEBUG |
+| debug | DEBUG |
 | gonear | DEBUG |
 | pronouns nouns | DEBUG |
 | purloin |  DEBUG |
