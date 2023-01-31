@@ -184,6 +184,83 @@ Look at the file howto/list_together.inf for some examples on how `list_together
 
 Note: `OPTIONAL_LANGUAGE_NUMBER` and `OPTIONAL_ALLOW_WRITTEN_NUMBERS` have some overlap. If you define both, the cost is 32 bytes less than what is stated in the [Customizing the library](#Customizing-the-library).
 
+## Printing the Contents of an Object
+
+The standard library provides the routine `WriteListFrom()`. PunyInform provides `PrintContents()` instead. While not as versatile as WriteListFrom, it's meant to be easy to use, easy to remember how to use, and powerful enough to cover the needs for most situations. This is how it works:
+
+```
+PrintContents(p_first_text, p_obj, p_style); 
+Print what's in/on p_obj recursively, or decide if there are any 
+contents to be printed and if so, if they should be prefixed by 
+"is" or "are".
+
+p_first_text:
+     A string containing a message to be printed before printing
+     the first item in/on p_obj. Can also be 0 to not print a
+     text, or a routine, which will then be called with p_obj as
+     an argument, or 1 to not print anything but investigate 
+     contents (see Return value).
+p_obj: 
+     The container/supporter/person whose contents we want to list.
+p_style:
+     Add together 0 or more of the following values:
+     ISARE_BIT: Print "is " or "are " before the first object.
+     NEWLINE_BIT: Print a newline before each object and indent objects.
+     WORKFLAG_BIT: On the top level, only print objects that have the
+       workflag attribute set.
+
+Return value:
+     true if any items were printed, false if not.
+     If p_first_text == 1, instead return the plural-factor for 
+     the printable contents (0 = No contents, 1 = Contains a 
+     single, non-pluralname object, 2 = Contains a pluralname 
+     object or multiple objects.) 
+```
+
+Some examples of typical usage:
+```
+if(PrintContents("On the table you can see ", OakTable)) print ".";
+else print "There's nothing on the table.";
+
+if(PrintContents("On the table ", OakTable, ISARE_BIT)) print ".";
+```
+
+There is also a routine called PrintContentsFromR, which does the same thing as PrintContents, with two exceptions: You point it the first child object of the container or supporter, and it doesn't take a style parameter - instead it retains the last used style and indentation. You typically want to use it when you're printing a list within a list, e.g. if you're writing an `invent` routine. Specification:
+
+```
+PrintContentsFromR(p_first_text, p_obj); 
+Print p_obj and its siblings, listing the contents of each object 
+recursively.
+
+p_first_text:
+     A string containing a message to be printed before printing
+     the first item in/on p_obj. Can also be 0 to not print a
+     text, or a routine, which will then be called with p_obj as
+     an argument, or 1 to not print anything but investigate 
+     contents (see Return value).
+p_obj: 
+     The first object to print.
+
+Return value:
+     true if any items were printed, false if not.
+```
+
+Sample use:
+```
+Object Box "box"
+	with
+		invent [;
+			if (inventory_stage == 2) {
+				if (c_style & NEWLINE_BIT) {
+					new_line;
+					PrintContentsFromR(0, child(self));
+				} else if (PrintContentsFromR(" (which contains ", child(self)))
+					print ")";
+				rtrue;
+			}
+		],
+...
+```
 ## Giving Orders
 
 When giving an order to an non-player character, for example "john, give me the hammer", then only single, sufficiently specified objects are allowed in the command. Commands such as "john, take all" or "john, take the ball" (when there is more than one ball available, which would normally prompt a disambiguation question) are not allowed and will cause the game to ask you to be more specific.
@@ -392,84 +469,6 @@ Constant MSG_EXAMINE_NOTHING_SPECIAL 1000;
 The LibraryMessages routine takes three arguments - a message identifier (p_msg) and two optional arguments  (p_arg_1 and p_arg_2) which a few messages use. The return value of this routine is unimportant. 
 
 IMPORTANT: If you have defined a constant to replace a certain error message with a complex message, you _have to_ print something for this message.
-
-## Printing the Contents of an Object
-
-The standard library provides the routine `WriteListFrom()`. PunyInform provides `PrintContents()` instead. While not as versatile as WriteListFrom, it's meant to be easy to use, easy to remember how to use, and powerful enough to cover the needs for most situations. This is how it works:
-
-```
-PrintContents(p_first_text, p_obj, p_style); 
-Print what's in/on p_obj recursively, or decide if there are any 
-contents to be printed and if so, if they should be prefixed by 
-"is" or "are".
-
-p_first_text:
-     A string containing a message to be printed before printing
-     the first item in/on p_obj. Can also be 0 to not print a
-     text, or a routine, which will then be called with p_obj as
-     an argument, or 1 to not print anything but investigate 
-     contents (see Return value).
-p_obj: 
-     The container/supporter/person whose contents we want to list.
-p_style:
-     Add together 0 or more of the following values:
-     ISARE_BIT: Print "is " or "are " before the first object.
-     NEWLINE_BIT: Print a newline before each object and indent objects.
-     WORKFLAG_BIT: On the top level, only print objects that have the
-       workflag attribute set.
-
-Return value:
-     true if any items were printed, false if not.
-     If p_first_text == 1, instead return the plural-factor for 
-     the printable contents (0 = No contents, 1 = Contains a 
-     single, non-pluralname object, 2 = Contains a pluralname 
-     object or multiple objects.) 
-```
-
-Some examples of typical usage:
-```
-if(PrintContents("On the table you can see ", OakTable)) print ".";
-else print "There's nothing on the table.";
-
-if(PrintContents("On the table ", OakTable, ISARE_BIT)) print ".";
-```
-
-There is also a routine called PrintContentsFromR, which does the same thing as PrintContents, with two exceptions: You point it the first child object of the container or supporter, and it doesn't take a style parameter - instead it retains the last used style and indentation. You typically want to use it when you're printing a list within a list, e.g. if you're writing an `invent` routine. Specification:
-
-```
-PrintContentsFromR(p_first_text, p_obj); 
-Print p_obj and its siblings, listing the contents of each object 
-recursively.
-
-p_first_text:
-     A string containing a message to be printed before printing
-     the first item in/on p_obj. Can also be 0 to not print a
-     text, or a routine, which will then be called with p_obj as
-     an argument, or 1 to not print anything but investigate 
-     contents (see Return value).
-p_obj: 
-     The first object to print.
-
-Return value:
-     true if any items were printed, false if not.
-```
-
-Sample use:
-```
-Object Box "box"
-	with
-		invent [;
-			if (inventory_stage == 2) {
-				if (c_style & NEWLINE_BIT) {
-					new_line;
-					PrintContentsFromR(0, child(self));
-				} else if (PrintContents(" (which contains ", self))
-					print ")";
-				rtrue;
-			}
-		],
-...
-```
 
 ## Direction Handling
 
