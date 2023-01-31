@@ -434,6 +434,43 @@ else print "There's nothing on the table.";
 if(PrintContents("On the table ", OakTable, ISARE_BIT)) print ".";
 ```
 
+There is also a routine called PrintContentsFromR, which does the same thing as PrintContents, with two exceptions: You point it the first child object of the container or supporter, and it doesn't take a style parameter - instead it retains the last used style and indentation. You typically want to use it when you're printing a list within a list, e.g. if you're writing an `invent` routine. Specification:
+
+```
+PrintContentsFromR(p_first_text, p_obj); 
+Print p_obj and its siblings, listing the contents of each object 
+recursively.
+
+p_first_text:
+     A string containing a message to be printed before printing
+     the first item in/on p_obj. Can also be 0 to not print a
+     text, or a routine, which will then be called with p_obj as
+     an argument, or 1 to not print anything but investigate 
+     contents (see Return value).
+p_obj: 
+     The first object to print.
+
+Return value:
+     true if any items were printed, false if not.
+```
+
+Sample use:
+```
+Object Box "box"
+	with
+		invent [;
+			if (inventory_stage == 2) {
+				if (c_style & NEWLINE_BIT) {
+					new_line;
+					PrintContentsFromR(0, child(self));
+				} else if (PrintContents(" (which contains ", self))
+					print ")";
+				rtrue;
+			}
+		],
+...
+```
+
 ## Direction Handling
 
 The Compass and the twelve direction objects, as described in DM4, are not available in PunyInform. Instead, there is a single object called Directions and two global variables called `selected_direction` and `selected_direction_index`. This helps in keeping the object count down, considering that a z3 game can have no more than 255 objects. 
@@ -1224,6 +1261,7 @@ These routines are supported by both the standard library and PunyInform, but ar
 | NumberWords | |
 | PrintOrRun | |
 | RunRoutines | |
+| CTheyreorIts | Printing-rule |
 | CTheyreorThats | Printing-rule |
 | IsOrAre | Printing-rule |
 | ItorThem | Printing-rule |
@@ -1242,6 +1280,7 @@ These public routines are provided by PunyInform, but not by the standard librar
 | OnOff | Printing-rule |
 | ObjectCapacity | See [Capacity](#capacity) |
 | PrintContents | See [Printing the Contents of an Object](#printing-the-contents-of-an-object) |
+| PrintContentsFromR | See [Printing the Contents of an Object](#printing-the-contents-of-an-object) |
 | PrintMsg | |
 | RunTimeError | |
 
