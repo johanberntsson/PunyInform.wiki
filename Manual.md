@@ -388,14 +388,14 @@ Here's a (far from perfect) sample `ChooseObjectsFinal` routine which will make 
 
 ```
 [ ChooseObjectsFinal p_arr p_len _i _o;
-	for(_i = 0: _i < p_len: _i++) {
-		_o = p_arr-->_i;
-		if(p_len > 1 && _o hasnt light) {
-			ChooseObjectsFinal_Discard(_i);
-			_i--;
-			p_len--;
-		}
-	}
+    for(_i = 0: _i < p_len: _i++) {
+        _o = p_arr-->_i;
+        if(p_len > 1 && _o hasnt light) {
+            ChooseObjectsFinal_Discard(_i);
+            _i--;
+            p_len--;
+        }
+    }
 ];
 ```
 
@@ -416,12 +416,13 @@ Include "puny.h";
 ];
 ```
 
-For z3 games, the statusline is always the same as for the standard library, as the statusline in z3 is controlled by the interpreter and not the library. For z5 and z8 games, PunyInform's statusline differs from the standard library:
+For z3 games, the layout of the statusline is controlled by the interpreter and not the library. You can only choose between displaying time or score. For z5 and z8 games, PunyInform has its own implementation of the statusline, and it differs a bit from the standard library's implementation:
+
 * The statusline is printed using a lot fewer instructions, making it render noticably faster on slow machines.
 * When the statusline is updated (typically once per turn), the new contents are printed over the existing contents. The standard library prints spaces over the old contents first, making the statusline appear to blink on slow machines.
-* The statusline adapts to different screen widths, selecting one of five different layouts to, in addition to the room name, show score and moves, only score or nothing.
-* The game can remove the score from the statusline by defining OPTIONAL_SL_NO_SCORE. Also, this happens automatically if the game defines NO_SCORE.
-* The game can remove the number of moves from the statusline by defining OPTIONAL_SL_NO_MOVES.
+* The statusline adapts to different screen widths by selecting one of five different layouts to, in addition to the room name, show score and moves, only score or nothing.
+* The game can remove the score from the statusline by defining `OPTIONAL_SL_NO_SCORE`. Also, this happens automatically if the game defines `NO_SCORE`.
+* The game can remove the number of moves from the statusline by defining `OPTIONAL_SL_NO_MOVES`.
 
 ## Scoring
 
@@ -435,7 +436,7 @@ If the game has added points in code, like `score = score + 10;`, The "full scor
 
 If `OPTIONAL_FULL_SCORE` is enabled, you can also choose to define `TASKS_PROVIDED` to enable support for tasks. Read DM4 for details on how to use this.
 
-If constant `NO_SCORE` is defined, no scoring mechanism is included. If it's a z3 game and the statusline is of type "score", a score is displayed on the statusline. The interpreter is responsible for showing the statusline in z3, and it can't be made not to show a value for score, unless it is set to show the time on the statusline. If the constant `NO_SCORE` is defined, the value of this constant (default is 0) is shown as the score on the statusline. Also see [Statusline](#Statusline)
+If constant `NO_SCORE` is defined, no scoring mechanism is included. If it's a z3 game and the statusline is of type "score", a score is displayed on the statusline. The interpreter is responsible for showing the statusline in z3, and it can't be made not to show a value for score, unless it is set to show the time on the statusline. If the constant `NO_SCORE` is defined, the value of this constant (default is 0) is shown as the score on the statusline. Also see chapter [Statusline](#Statusline)
 
 ## Moves / Turns
 
@@ -447,7 +448,7 @@ All system messages that can be replaced can be found in the file messages.h.
 
 PunyInform uses two forms of library messages: static strings and complex messages. A typical static string is `"Taken."`. If a message has parts that vary, if the same message should be shared by several different message identifiers, or a newline should NOT be printed after the message, the message needs to be a complex message. A complex message has its own piece of code to print it.
 
-Each message is defined as either a static string or a complex message in messages.h. You replace a message by defining constants and possibly a LibraryMessages routine before the inclusion of puny.h. 
+Each message is defined as either a static string or a complex message in messages.h. You replace a message by defining constants and possibly a `LibraryMessages` routine before the inclusion of puny.h. 
 
 *NOTE*: A static string message can be replaced by a static string or a complex message, but a complex message can only be replaced by a complex message.
 
@@ -457,20 +458,20 @@ To replace a message with a static string, define a constant with the same name 
 Constant MSG_INSERT_NO_ROOM "It's kinda full already, I'm afraid.";
 ```
 
-To replace a message with a complex message, define a constant with the same name as the message identifier, give it a value in the range 1000-1299 and provide a LibraryMessages routine to handle it, i.e:
+To replace a message with a complex message, define a constant with the same name as the message identifier, give it a value in the range 1000-1299 and provide a `LibraryMessages` routine to handle it, i.e:
 
 ```
 Constant MSG_EXAMINE_NOTHING_SPECIAL 1000;
 
 [LibraryMessages p_msg p_arg_1 p_arg_2;
-	switch(p_msg) {
-	MSG_EXAMINE_NOTHING_SPECIAL:
-		print_ret (The) noun, " looks perfectly normal in every way.";
-	}
+    switch(p_msg) {
+    MSG_EXAMINE_NOTHING_SPECIAL:
+        print_ret (The) noun, " looks perfectly normal in every way.";
+    }
 ];
 ```
 
-The LibraryMessages routine takes three arguments - a message identifier (p_msg) and two optional arguments  (p_arg_1 and p_arg_2) which a few messages use. The return value of this routine is unimportant. 
+The `LibraryMessages` routine takes three arguments - a message identifier (`p_msg`) and two optional arguments  (`p_arg_1` and `p_arg_2`) which a few messages use. The return value of this routine is unimportant. To avoid getting compiler warnings for `p_arg_1` and `p_arg_2` not being used, you may want to do `p_arg_1 = p_arg_2;` at one place in your code where it doesn't affect anything, like just before the `print_ret` in the example above.
 
 IMPORTANT: If you have defined a constant to replace a certain error message with a complex message, you _have to_ print something for this message.
 
