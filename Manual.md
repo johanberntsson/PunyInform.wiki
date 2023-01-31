@@ -746,7 +746,7 @@ The optional parts of PunyLib can be enabled with these constants:
 
 ### Parameters
 
-The parameters listed in the table below can be adjusted in a game by redefining them before globals.h is included.
+The parameters listed in the table below can be adjusted in a game by defining them before globals.h is included.
 
 | **Parameter** | **Default** | **Comment** |
 | --- | - | --- |
@@ -758,8 +758,8 @@ The parameters listed in the table below can be adjusted in a game by redefining
 | MAX_INPUT_WORDS | 20 | Max. number of words in a parsed sentence |
 | MAX_FLOATING_OBJECTS | 32 | Max. number of floating objects |
 | MAX_TIMERS | 32 | Max. number of timers/daemons running at once |
-| MAX_SCOPE | 32 | Max. number of objects to consider when calculating the scope of the player |
-| RUNTIME_ERRORS | 1 or 2 | Runtime error reporting: 0 = minimum, 1 = report all errors using error codes, 2 = report all errors using error messages. Default is 2 in DEBUG mode, and 1 when not in DEBUG mode. |
+| MAX_SCOPE | 32 | Max. number of objects to consider when calculating the scope of the player or another actor |
+| RUNTIME_ERRORS | 1 or 2 | Runtime error reporting: 0 = minimum, 1 = report all errors using error codes, 2 = report all errors using error messages. Default is 2 in `DEBUG` mode, and 1 when not in `DEBUG` mode. |
 
 ### Abbreviations
 
@@ -772,29 +772,27 @@ If you want to compile a game to z3 format, this is what you need to keep in min
 - A game can use no more than 30 common properties. PunyInform defines 27 common properties.
 - A game can use no more than 32 attributes. PunyInform defines 29 attributes (+1 if `OPTIONAL_SCORED` is defined, -1 if `OPTIONAL_NO_DARKNESS` is defined).
 - Arrays in common properties can only hold four values. Arrays in individual properties however, can hold 32 values.
-- When using message passing (like "MyBox.AddWeight(5)" ), no more than one argument may be passed. (In regular Inform, message passing doesn't work at all in z3.)
+- When using message passing (like `MyBox.AddWeight(5)` ), no more than one argument may be passed. (In regular Inform, message passing doesn't work at all in z3.)
 - Routine calls can have no more than three arguments.
 - Dynamic object creation and deletion can not be used.
-- If you need more than four names for an object in a z3 game, give it a parse_name routine. 
-- The room name printed on the statusline is always the object name string. It can't be overridden with short_name in a class or in the same object. Read below for a possible workaround.
+- If you need more than four names for an object in a z3 game, you need to give it a `parse_name` routine. 
+- The room name printed on the statusline is always the object name string. It can't be overridden with `short_name`. Read below for a possible workaround.
 - It is not possible to support the 'undo' verb.
 - There is no support for bold or italic text.
 - The cursor position can't be read or set. Among other things, this makes it impossible to print a menu and let the player move up and down in it with certain keys.
 - It is not possible to wait for the user to press a key, or read a single keypress - you can only read a whole line of input.
 - The interpreter is responsible for displaying the statusline. It will show a score even if you define NO_SCORE. It's not possible to hide the statusline.
 
-When the player is inside an object, in a z5 game, the library will print the name of the object on the statusline, in definite form ("The box"). In a z3 game, the object name string will be printed as-is, typically like "box". This behavior in z3 games is part of the Z-machine specification so it's nothing that the game or the library can change. If you want a z3 game to print a different name for when the player is inside the object, you can set the object name string to the desired name, and override it with short_name for all other uses, like this:
+When the player is inside an object, in a z5 game, the library will print the name of the object on the statusline, in definite form ("The box"). In a z3 game, the object name string will be printed as-is, typically like "box". This behavior in z3 games is part of the Z-machine specification so it's nothing that the game or the library can change. If you want a z3 game to print a different name for when the player is inside the object, you can set the object name string to the desired name, and override it with `short_name` for all other uses, like this:
 
 ```
 Object box "The box"
- with short_name "box"
- has container openable enterable;
+   with short_name "box",
+   has container openable enterable;
 ```
 ## Properties
 
-A property can be used to store a 16-bit value, or an array of values. In z5, a property array can hold up to 32 values. In z3, a property array can only hold 4 values if it is in a common property but 32 values if it is in an individual property.
-
-If a property is declared as additive, the values for an object are concatenated with the values of its class, if any, and put into an array.
+Properties are used to store values in objects.
 
 A property can either be common or individual. Common properties are a little faster to access and use a little less memory than individual properties. A z5 or z8 game can use a maximum of 62 common properties, while a z3 game can use a maximum of 30 common properties. PunyInform uses 27 common properties, so if you're building a z3 game, you can only add three common properties. The value of a common property can always be read, but it can only be written if it has been included in the object declaration. If you don't include it, there is no memory allocated to store a value. If you read the value of such a property, you just get the default value (typically 0).
 
@@ -821,6 +819,10 @@ To check if an object has a value for a property (to see if it can be written if
 ```
 If(Dog provides description) …
 ```
+
+A property can be used to store a 16-bit value, or an array of values. In z5, a property array can hold up to 32 values. In z3, a property array can only hold 4 values if it's in a common property but 32 values if it's in an individual property.
+
+If a property is declared as additive, the values for an object are concatenated with the values of its class(-es), if any, and put into an array.
 
 # Extensions
 
