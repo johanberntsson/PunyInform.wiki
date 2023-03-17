@@ -610,7 +610,7 @@ Object Teleporter "teleporter"
 
 ### Manual Scope Boost
 
-If you are using manual scope updates, there is another option you can benefit from, called Manual Scope Boost. You enable it by defining the constant `OPTIONAL_MANUAL_SCOPE_BOOST`. Enabling this is a good idea if you think the player _will often be in a situation_ where they try many things without changes to what's in scope, and at least one of the following is true:
+If you are using manual scope updates, there is another option you can benefit from, called Manual Scope Boost. You enable it by defining the constant `OPTIONAL_MANUAL_SCOPE_BOOST`. Enabling this is a good idea if you think the player _will often be in a situation_ where they try many things without changes to what's in scope, and _at least one_ of the following is true:
 * No objects in scope provide `react_before`
 * No objects in scope provide `react_after`
 * No objects in scope provide `each_turn`
