@@ -777,7 +777,7 @@ The parameters listed in the table below can be adjusted in a game by defining t
 | MAX_INPUT_WORDS | 20 | Max. number of words in a parsed sentence |
 | MAX_FLOATING_OBJECTS | 32 | Max. number of floating objects |
 | MAX_TIMERS | 32 | Max. number of timers/daemons running at once |
-| MAX_SCOPE | 32 | Max. number of objects to consider when calculating the scope of the player or another actor |
+| MAX_SCOPE | 50 | Max. number of objects to consider when calculating the scope of the player or another actor |
 | RUNTIME_ERRORS | 1 or 2 | Runtime error reporting: 0 = minimum, 1 = report all errors using error codes, 2 = report all errors using error messages. Default is 2 in `DEBUG` mode, and 1 when not in `DEBUG` mode. |
 
 ### Abbreviations
