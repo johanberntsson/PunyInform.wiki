@@ -477,7 +477,7 @@ IMPORTANT: If you have defined a constant to replace a certain error message wit
 
 ## Direction Handling
 
-The Compass and the twelve direction objects, as described in DM4, are not available in PunyInform. Instead, there is a single object called `Directions` and two global variables called `selected_direction` and `selected_direction_index`. This helps in keeping the object count down, which is especially important for z3 games, which can have no more than 255 objects. 
+The Compass and the twelve direction objects, as described in DM4, are not available in PunyInform. Instead, there is a single object called `Directions` and two global variables called `selected_direction` and `selected_direction_index`. Another difference is that PunyInform lacks support for the directions NW, SW, NE and SE by default. To add support for these directions, define the constnant `OPTIONAL_FULL_DIRECTIONS`.
 
 Whenever the player has typed a direction, noun or second is `Directions` and `selected_direction` contains the property number for the direction the player typed. If the player didn't type a direction, `selected_direction` is 0. The name of the `Direction` object is always the currently selected direction, or "direction" if no direction is selected. As an example, let's implement a robot which will stop the player from going north or east:
 
@@ -502,7 +502,7 @@ print direction_properties_array->selected_direction_index;
 print (string) direction_name_array-->selected_direction_index;
 ```
 
-Note that `direction_properties_array` is a byte array and `direction_name_array` is a word array. The number of directions is held in the constant `DIRECTION_COUNT`. This is useful if you're writing a library extension and want to iterate over all directions in a safe manner. Please note that the directions are stored in element 1, 2, 3 .. `DIRECTION_COUNT` in these arrays.
+Note that `direction_properties_array` is a byte array and `direction_name_array` is a word array. The number of defined directions (8 or 12) is held in the constant `DIRECTION_COUNT`. This is useful if you're writing a library extension and want to iterate over all directions in a safe manner. Please note that the directions are stored in element 1, 2, 3 .. `DIRECTION_COUNT` in these arrays.
 
 ### Fake direction objects.
 
@@ -587,7 +587,7 @@ Object -> "apollo"
 Verb 'what' * 'is'/'was' scope=QueryTopic -> Query;
 ```
 
-### Manual Scope
+### Manual Scope (updates)
 
 Normally, PunyInform updates the scope when a turn starts, before the `after` routines are run, before the timers and daemons are run, and before `each_turn` routines are run. To get the best possible performance, you can switch to manual scope updates. You do this by defining the constant `OPTIONAL_MANUAL_SCOPE`. With manual scope enabled, scope is only updated when the program signals that an update may be needed. You signal this by setting the variable `scope_modified` to `true`. A simple rule is to do this anytime you use `move` or `remove` or you alter any of the attributes `open`, `transparent`, `light`. This is already in place in the `PlayerTo` routine as well as in the action routines for ##Open, ##Close etc. Sample usage:
 
@@ -607,6 +607,23 @@ Object Teleporter "teleporter"
         ],
     has container openable transparent;
 ```
+
+### Manual Scope Boost
+
+If you are using manual scope updates, there is another option you can benefit from, called Manual Scope Boost. You enable it by defining the constant `OPTIONAL_MANUAL_SCOPE_BOOST`. Enabling this is a good idea if you think the player _will often be in a situation_ where they try many things without changes to what's in scope, and at least one of the following is true:
+* No objects in scope provide `react_before`
+* No objects in scope provide `react_after`
+* No objects in scope provide `each_turn`
+
+What this features does is remember if there were any objects providing each of these properties last turn, and if scope hasn't changed, can use this information to draw the conclusion that the library doesn't need to check all objects again. This can make entering a new room maybe 1% slower, but consequtive moves in a room can become 10% faster or more.
+
+Let's take some examples:
+
+Game 1: The player has unlimited inventory and will often run around with 20-30 objects, sometimes in rooms with another 10-20 static objects. There's a lot to see in each room, so the player is likely to examine and try a lot of things in each room. The player object (who is always in scope) has an `each_turn` routine, but only one or two stationary object use `react_before` or `react_after`. Analysis: Yay, this is an great candidate! While the `each_turn` step won't benefit from this, the `react_before` and `react_after` steps will.
+
+Game 2: In almost every room there is an object providing `react_before`. The player will almost certainly be holding a parrot which provides `react_after` and `each_turn`. Analysis: In this case it's pointless to use manual scope boost, as all three of these steps will need to be run anyway almost all of the time.
+
+If you want to see how often the different steps can be skipped as you play your game, define both `OPTIONAL_MANUAL_SCOPE_BOOST` and `DEBUG_MANUAL_SCOPE_BOOST`, and you'll get messages saying when these stages are run and when they are skipped.
 
 ## Replacing the Player Object
 
@@ -726,7 +743,9 @@ The optional parts of PunyLib can be enabled with these constants:
 | | | |
 | OPTIONAL_MANUAL_ REACTIVE | -44 | Leave it to the author to set the `reactive` attribute, for faster game start. See [The reactive attribute](#the-reactive-attribute) for instructions on how to use it. |
 | | | |
-| OPTIONAL_MANUAL_ SCOPE | 12 | Let the game code say when scope needs to be updated, for better performance. See [Manual Scope](#manual-scope) for instructions on how to use it. |
+| OPTIONAL_MANUAL_ SCOPE | 12 | Let the game code say when scope needs to be updated, for better performance. See [Manual Scope](#manual-scope--updates-) for instructions on how to use it. |
+| | | |
+| OPTIONAL_MANUAL_ SCOPE_BOOST | 30 | Look for opportunities to skip checking `react_before`, `react_after` and `each_turn`. See [Manual Scope Boost](#manual-scope-boost) for instructions on how to use it. |
 | | | |
 | OPTIONAL_NO_ DARKNESS | -360 | Skip support for light and darkness - there is always light everywhere. Unlike the other optionals, this one makes the game smaller. Also, it stops the library from defining the `light` attribute. |
 | | | |
@@ -917,19 +936,19 @@ Object Library "The Library"
 
 (Can also be used with the standard library)
 
-Flags is a mechanism for keeping track of story progression. If you choose to use flags, four procedures with a total size of about 165 bytes are added to the story file. Also, an eight byte array is added to static memory, and one byte is added to dynamic memory for every eight flags. All in all this is a very memory-efficient way of keeping track of progress.
+Flags is a mechanism for keeping track of story progression. If you choose to use flags, four procedures with a total size of about 165 bytes are added to the story file, and one byte is added to dynamic memory for every eight flags. All in all this is a very memory-efficient way of keeping track of progress.
 
 If you want to use flags, after including globals.h, set the constant `FLAG_COUNT` to the number of flags you need, and then include ext_flags.h.
 
 You then specify a constant for each flag, like this:
 
 ```
-    Constant F_FED_PARROT 0; ! Has the parrot been fed?
-    Constant F_TICKET_OK 1; ! Has Hildegard booked her plane tickets?
-    Constant F_SAVED_CAT 2; ! Has the player saved the cat in the tree?
+    Constant F_FED_PARROT 1; ! Has the parrot been fed?
+    Constant F_TICKET_OK 2; ! Has Hildegard booked her plane tickets?
+    Constant F_SAVED_CAT 3; ! Has the player saved the cat in the tree?
 ```
 
-You get the idea – you give each flag a symbolic name so it's somewhat obvious what it does. Note that the first flag is flag #0, not flag #1.
+You get the idea – you give each flag a symbolic name so it's somewhat obvious what it does. Note that the first flag is flag #1, not flag #0.
 
 Setting a flag on or off means calling the routine `SetFlag` or `ClearFlag`
 
@@ -939,6 +958,8 @@ Testing a flag is accomplished by calling `FlagIsSet` or `FlagIsClear`. So if yo
 `if(FlagIsSet(F_FED_PARROT)) { ... };` statement.
 
 Naturally, you can test if a flag is clear by calling `FlagIsClear` instead.
+
+For all four routines, you can add one or two flags, to do more with a single function call. E.g. `ClearFlag(F_SAVED_CAT, F_TICKET_OK)` clears both flags, and `if(FlagIsClear(F_TALKED_TO_BOB, F_FOUND_TREASURE, F_BROKE_WINDOW))` returns true only if all three flags are clear.
 
 ## talk_menu
 
