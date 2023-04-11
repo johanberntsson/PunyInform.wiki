@@ -863,14 +863,16 @@ PunyInform keeps the library code size down by only providing the most fundament
 
 This library extension provides a way to implement simple scenery objects which can be examined, using just a single object for the entire game. This helps keep both the object count and the dynamic memory usage down. For z3 games, which can only hold a total of 255 objects, this is even more important. To use it, include ext_cheap_scenery.h after globals.h. Then add a property called `cheap_scenery` to the locations where you want to add cheap scenery objects. You can add up to ten cheap scenery objects to one location in this way, and even more with `CS_ADD_LIST` (see below). 
 
-For each scenery object specify three values, in this order: an adjective, a noun, and a reaction string/routine. Instead of an adjective, you may give a synonym to the noun. If no adjective or synonym is needed, use the value `CS_NO_ADJ` ( = 1) in that position. For more complex names, give `CS_PARSE_NAME` ( = 2) in the adjective position and a routine to work like a `parse_name` routine in the noun position. Finally, you can add a list stored in a property in the same or another object, by giving the value `CS_ADD_LIST` ( = 3), followed by an object ID and a property name (put the property name within parentheses to avoid compiler warnings). You typically want to use a list like this to give general descriptions for scenery objects in a group of locations. If you want an exception for a certain scenery object in one location, just give it a different description *before* linking to the general list (See "Example usage" below).
+For each scenery object specify three values, in this order: an adjective, a noun, and a reaction string/routine. Instead of an adjective, you may give a synonym to the noun. If no adjective or synonym is needed, use the value `CS_NO_ADJ` or `1` in that position. If you need multiple synonyms and/or adjectives, you can write a number denoting 10*adjectives+nouns, e.g. a yellow record player might be added as `21 'yellow' 'record' 'player' "It's yellow!"` This means there are two adjectives (yellow and record) and one noun (player). Any combination of adjectives and nouns will be recognized in player input, as long as the adjectives come before the nouns, and and at least one of the nouns is used.
+
+For more complex names, give `CS_PARSE_NAME` in the adjective position and a routine to work like a `parse_name` routine in the noun position. Finally, you can add a list stored in a property in the same or another object, by giving the value `CS_ADD_LIST`, followed by an object ID and a property name (put the property name within parentheses to avoid compiler warnings). You typically want to use a list like this to give general descriptions for scenery objects in a group of locations. If you want an exception for a certain scenery object in one location, just give it a different description *before* linking to the general list (See "Example usage" below).
 
 The reaction string/routine can be either:
 
 * a string to be used as the description of the object
 * a routine which will act as a `before` routine for the object - this can be used to trap the Examine action and print a dynamic description of the object, but also to react to any other actions the player may try to perform on the object.
 
-Note: If you want to use this library extension in a Z-code version 3 game, you must NOT declare `cheap_scenery` as a common property, or it will only be able to hold one scenery object instead of ten. For z5 and z8, you can declare it as a common property if you like, or let it be an individual property.
+Note: If you want to use this library extension in a Z-code version 3 game, you must NOT declare `cheap_scenery` as a common property, or it will only be able to hold one scenery object instead of ten. For z5 and z8, you can declare it as a common property if you like, or let it be an individual property. Using a common property makes for a smaller and faster game.
 
 If you want to use the same reaction string/routine for a scenery object in several locations, declare a constant to hold that string or routine address, and refer to the constant in each location. Note that if this is a routine, you typically want to end it with `default: rfalse;` since a named routine returns true by default, which would lead it to block all actions which the routine doesn't handle.
 
@@ -925,7 +927,7 @@ Object Library "The Library"
             the ceiling.",
         cheap_scenery
             CS_ADD_LIST Library (inside_scenery)
-            'book' 'books' BOOKDESC
+            4 'book' 'books' 'volume' 'volumes' BOOKDESC
             'shelf' 'shelves' "They're full of books."
             CS_PARSE_NAME ParseNameAir "The air is oh so thin here."
             CS_PARSE_NAME [ _i _w;
