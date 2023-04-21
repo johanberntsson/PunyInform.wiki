@@ -1011,6 +1011,7 @@ STATUS [ID]* TOPIC PLAYERSAYS NPCSAYS [FLAGREF|UNLOCKREF|ROUTINE|STRING]*
   * TM_ADD_BEFORE ROUTSTR ROUTSTR
   * TM_ADD_AFTER ROUTSTR ROUTSTR
   * TM_ADD_BEFORE_AND_AFTER ROUTSTR ROUTSTR ROUTSTR
+
   I.e. you can add a routine or string to run/print BEFORE the player's 
   line, AFTER the player's line, or both. To mute the player's line, give 
   it the value TM_NO_LINE
