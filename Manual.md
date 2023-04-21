@@ -863,7 +863,7 @@ PunyInform keeps the library code size down by only providing the most fundament
 
 This library extension provides a way to implement simple scenery objects which can be examined, using just a single object for the entire game. This helps keep both the object count and the dynamic memory usage down. For z3 games, which can only hold a total of 255 objects, this is even more important. To use it, include ext_cheap_scenery.h after globals.h. Then add a property called `cheap_scenery` to the locations where you want to add cheap scenery objects. You can add up to ten cheap scenery objects to one location in this way, and even more with `CS_ADD_LIST` (see below). 
 
-For each scenery object specify three values, in this order: an adjective, a noun, and a reaction string/routine. Instead of an adjective, you may give a synonym to the noun. If no adjective or synonym is needed, use the value `1` in that position. If you need multiple synonyms and/or adjectives, you can write a number between 1 and 99, calculated as 10*adjectives+nouns, e.g. a yellow record player might be added as `21 'yellow' 'record' 'player' "It's yellow!"` This means there are two adjectives (yellow and record) and one noun (player). Any combination of adjectives and nouns will be recognized in player input, as long as the adjectives come before the nouns, and and at least one of the nouns is used.
+For each scenery object specify three values, in this order: an adjective, a noun, and a reaction string/routine. Instead of an adjective, you may give a synonym to the noun. If no adjective or synonym is needed, use the value `1` in that position. If you need multiple synonyms and/or adjectives, you can write a number between 1 and 99, calculated as 10*adjectives+nouns, e.g. a yellow record player might be added as `21 'yellow' 'record' 'player' "It's yellow!"` This means there are two adjectives (yellow and record) and one noun (player). Any combination of adjectives and nouns will be recognized in player input, as long as the adjectives come before the nouns, and at least one of the nouns is used.
 
 For more complex names, give `CS_PARSE_NAME` in the adjective position and a routine to work like a `parse_name` routine in the noun position. Finally, you can add a list stored in a property in the same or another object, by giving the value `CS_ADD_LIST`, followed by an object ID and a property name (put the property name within parentheses to avoid compiler warnings). You typically want to use a list like this to give general descriptions for scenery objects in a group of locations. If you want an exception for a certain scenery object in one location, just give it a different description *before* linking to the general list (See "Example usage" below).
 
@@ -993,7 +993,7 @@ In `Initialise`, add a call to `InitTalk()` (see [talk_menu initilisation](#talk
 A talk topic has the following form:
 
 ```
-STATUS [ID]* TOPIC PLAYERSAYS NPCSAYS [FLAGREF|UNLOCKREF|ROUTINE]*
+STATUS [ID]* TOPIC PLAYERSAYS NPCSAYS [FLAGREF|UNLOCKREF|ROUTINE|STRING]*
 ```
 
 * `[]` = Optional
@@ -1006,18 +1006,27 @@ STATUS [ID]* TOPIC PLAYERSAYS NPCSAYS [FLAGREF|UNLOCKREF|ROUTINE]*
   topics without risk of confusion. One topic can have multiple IDs, and
   multiple topics can use the same ID.
 * *TOPIC* is a string or routine for the topic name
-* *PLAYERSAYS* is a string or routine for what the player says
-* *NPCSAYS* is a string or routine for what the NPC replies
+* *PLAYERSAYS* can be on any of these forms (ROUTSTR means a routine or string):
+  * ROUTSTR
+  * TM_ADD_BEFORE ROUTSTR ROUTSTR
+  * TM_ADD_AFTER ROUTSTR ROUTSTR
+  * TM_ADD_BEFORE_AND_AFTER ROUTSTR ROUTSTR ROUTSTR
+  I.e. you can add a routine or string to run/print BEFORE the player's 
+  line, AFTER the player's line, or both. To mute the player's line, give 
+  it the value TM_NO_LINE
+* *NPCSAYS* is a string or routine for what the NPC replies. To mute it, give
+  it the value TM_NO_LINE
 * *FLAGREF* is a number 32-299 for a flag to be set (In order to use this,
-   you must include ext_flags.h before including ext_talk_menu.h)
+  you must include ext_flags.h before including ext_talk_menu.h)
 * *UNLOCKREF* is either a topic ID (300-600) or a relative reference to a topic
-   (1 to 29) that should be activated by this topic. 1 means the next topic,
-   2 the topic after that etc. The target topic has to have status
-   `TM_INACTIVE` (= 0) or `TM_ACTIVE` (= 30) for this to work. When a topic
-   is used, it is set to status `TM_STALE`, and the only way to change it from
-   status `TM_STALE` is to call `ReActivateTopic` or `ReInactivateTopic`.
+  (1 to 29) that should be activated by this topic. 1 means the next topic,
+  2 the topic after that etc. The target topic has to have status
+  `TM_INACTIVE` (= 0) or `TM_ACTIVE` (= 30) for this to work. When a topic
+  is used, it is set to status `TM_STALE`, and the only way to change it from
+  status `TM_STALE` is to call `ReActivateTopic` or `ReInactivateTopic`.
 * *ROUTINE* is the name of a routine to be run. In this routine, the global variable
-   `current_talker` refers to the NPC being talked to.
+  `current_talker` refers to the NPC being talked to.
+* *STRING* is a string to be printed.
 
 Whenever a routine is used for PLAYERSAYS, NPCSAYS or ROUTINE, it can set the global `talk_menu_talking` to false to end the conversation after the current topic. When doing this, you may want to use ROUTINE to print a suitable message about why the conversation ended.
 
@@ -1028,15 +1037,19 @@ It's possible to use the same ID for several topics. This can be useful to activ
 ### A sample talk_array
 
 Example of an array giving Linda one active topic (Weather), which will
-activate the next topic (Heat) and the topic with ID 300 (Herself):
+activate the next topic (Heat) and the topic with ID 300 (Herself), and if
+you ask about Heat, she'll just end the conversation without answering.
 
 ```
+[ EnoughTalk; talk_menu_talking = false; ];
+
 Array talk_array -->
-TM_NPC Linda
-0 300 "Herself" "Tell me more about yourself!" "I'm just an average girl."
-30 "Weather" "How do you like the weather?" "It's too hot for me." 1 300
-0 "Heat" "Say, don't you like hot weather?" "No, I prefer it cold."
-TM_NPC 0;
+  TM_NPC Linda
+  0 300 "Herself" "Tell me more about yourself!" "I'm just an average girl."
+  30 "Weather" "How do you like the weather?" "It's too hot for me." 1 300
+  0 "Heat" "Say, don't you like hot weather?" TM_NO_LINE EnoughTalk 
+           "Linda looks upset and turns away.^"
+  TM_NPC 0;
 ```
 
 ### Allowing for more flags and/or topic IDs
@@ -1106,6 +1119,19 @@ to (B). This makes the game start a little faster and saves some bytes.
 ### talk_menu example
 
 There is an example game in the PunyInform distribution that uses the talk_menu extension, in the file howto/talk_menu.inf.
+
+### Customizing talk_menu
+
+You can customize the following messages by defining them as strings or routines before including this extension:
+* `TM_MSG_YOU` - The string "You"
+* `TM_MSG_TALK_ABOUT_WHAT` - The prompt asking the player to pick a topic.
+* `TM_MSG_TOPICS_DEPLETED` - The message printed when there are no active topics left.
+* `TM_MSG_EXIT` - The message printed when the player chooses to end the conversation.
+* `TM_MSG_NO_TOPICS` - The message to tell the player they can't talk to the person now, since there are no active topics.
+* `TM_MSG_EXIT_OPTION` - The text for the option to leave the conversation.
+* `TM_MSG_PAGE_OPTION` - The text to indicate that N can be used to see the next page of options.
+
+You can also decide exactly how a line is printed, including the printing of name of the actor saying the line, by defining a routine called `TMPrintLine` before including the extension. To do this, it's easiest to copy this routine from ext_talk_menu.h and use that as a starting point. Note that you don't need to use the `Replace` directive.
 
 ## menu
 
