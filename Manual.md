@@ -1124,6 +1124,7 @@ There is an example game in the PunyInform distribution that uses the talk_menu 
 ### Customizing talk_menu
 
 You can customize the following messages by defining them as strings or routines before including this extension:
+
 * `TM_MSG_YOU` - The string "You"
 * `TM_MSG_TALK_ABOUT_WHAT` - The prompt asking the player to pick a topic.
 * `TM_MSG_TOPICS_DEPLETED` - The message printed when there are no active topics left.
