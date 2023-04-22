@@ -943,6 +943,9 @@ Object Library "The Library"
             1 'ceiling' "The ceiling is quite high up.",
     has light;
 ```
+### cheap_scenery example
+
+There is an example game in the PunyInform distribution that uses the cheap_scenery extension, in the file howto/cheapscenerydemo.inf.
 
 ## flags
 
