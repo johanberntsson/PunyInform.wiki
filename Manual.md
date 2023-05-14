@@ -1724,3 +1724,10 @@ These are the meta verbs. Some are only included when OPTIONAL_EXTENDED_METAVERB
 | version | |
 
 
+# Appendix G: Runtime Error Messages
+
+*PunyInform error #1: Too many timers/daemons!* 
+Too many timers/daemons are running at once. Increase MAX_TIMERS.
+
+*PunyInform error #2: Object lacks required property!*
+Check that all objects with timers have the time_left property, all door objects have the door_dir property, and all non-simple doors have the door_to property.
