@@ -1734,3 +1734,44 @@ Too many timers/daemons are running at once. Increase MAX_TIMERS.
 
 Check that all objects with timers have the time_left property, all door objects have the door_dir property, and all non-simple doors have the door_to property.
 
+**PunyInform error #3: Scope full!** 
+
+PunyInform has run out of room to keep track of objects in scope. Increase MAX_SCOPE. See Game Author's Guide for advice on setting MAX_SCOPE.
+
+**PunyInform error #4: Unknown message#!** 
+
+_PrintMsg was called with an unknown message number. If this happens, it's either due to a library bug, or the game code makes an incorrect call to PrintMsg or _PrintMsg.
+
+**PunyInform error #5: Invalid direction prop in GoSub!**
+
+If this happens, it's most likely due to a library bug.
+
+**PunyInform error #6: Too many floating objects!** 
+
+PunyInform has run out of room to store the floating objects (objects that provide the `found_in` property) in the game. Increase MAX_FLOATING_OBJECTS. E.g. if your game has a total of 50 floating objects, define `Constant MAX_FLOATING_OBJECTS 55;` (leaving some room for floating objects defined by library extensions). If the game starts, with RUNTIME_ERRORS > 0, and no error message is printed, you have set the limit high enough.
+
+**PunyInform error #7: DirPropToFakeObj called with non-dirprop!**
+
+Check the argument in your calls to DirPropToFakeObj. A correct call looks something like: `my_fake_dir = DirPropToFakeObj(e_to);`
+
+**PunyInform error #8: FakeObjToDirProp called with non-fakeobj!** 
+
+Check the argument in your calls to FakeObjToDirProp. A correct call looks something like: `my_dir_prop = FakeObjToDirProp(FAKE_E_OBJ);`
+
+**PunyInform error #9: ChooseObjectsFinal_(Pick or Discard) called with nonexistent array index!**
+
+Your code attempted to pick or discard an array index which doens't exist, e.g. the array holds objects 0-3 and you asked to discard index 4.
+
+**Cheap_scenery error #1: A cheap scenery property of [OBJECT] extends beyond property length - check entries with 3+ words!**
+
+You've made a mistake in a cheap scenery property, which means the cheap_scenery extension is trying to read the last entry but ends up past the end of the list. Note that this could be either in the `cheap_scenery` property, or a property refered to by a CS_ADD_LIST entry. Example of an incorrect cheap scenery list which would lead to this error being printed:
+
+```
+Object Room "Room"
+  with
+    description "There are walls.",
+    cheap_scenery
+      5 'walls' "Very nice walls.", ! We state that there are five words, but only give one!
+  has light;
+```
+
