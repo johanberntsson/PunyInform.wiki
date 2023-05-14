@@ -1723,8 +1723,16 @@ These are the meta verbs. Some are only included when OPTIONAL_EXTENDED_METAVERB
 | verbose long | |
 | version | |
 
+# Appendix G: Runtime Errors
 
-# Appendix G: Runtime Error Messages
+PunyInform has code to check for runtime errors, to detect programming errors either in the library or the game code. To make sure you have the best chances of finding problems in your code during the development and test stages, make it a habit to compile your game with DEBUG defined and RUNTIME_ERRORS either set to 2 or unset (it defaults to 2 if DEBUG is set). This enables all runtime error checking and reporting. Once the game has gone through serious testing and is ready for release, you want to consider setting RUNTIME_ERRORS to 0, to skip as much as possible of the runtime error checking, espescially if you intend to release the game for 8-bit platforms, as this makes the game a little faster and smaller. Before doing so, you should read through the error messages below and decide if you've done enough to make sure that error won't occur.  
+
+The following runtime checks are always active, regardless of the settings of DEBUG and RUNTIME_ERRORS:
+
+* Check for incorrect message number, generating PunyInform error #4 (see below).
+* Check if scope array is full. If RUNTIME_ERRORS is > 0, this condition prints PunyInform error #3 (see below). If RUNTIME_ERRORS = 0, nothing is printed, but objects that don't fit in the scope array are silently ignored. This means the player may be unable to address some of the objects that should be in scope, and they won't be checked for `react_before`, `react_after` or `each_turn` routines.
+
+A few of the error conditions below are only checked in DEBUG mode. These are denoted with *DEBUG*.
 
 **PunyInform error #1: Too many timers/daemons!** 
 
@@ -1791,15 +1799,27 @@ Right after a CS_PARSE_NAME (= 100) element, a routine is expected. If this mess
 
 The very first element of an entry (the part of a cheap scenery list that deals with one cheap scenery item) must always be 1-99 or a vocabulary word. If this is printed, it was found to be 0. Note that this could be either in the `cheap_scenery` property, or a property referred to by a CS_ADD_LIST entry.
 
-**Flags error #1: Tried to use flag [N], but the highest flag number is [N]!**
+**Flags error #1: Tried to use flag [N], but the highest flag number is [N]!** 
 
 You tried to set, clear or read a flag with too high a number. Increase FLAG_COUNT.
 
-**Flags error #2: Warning: Use of flag 0 is deprecated, and will not work as second or third argument to flag functions!**
+**Flags error #2: Warning: Use of flag 0 is deprecated, and will not work as second or third argument to flag functions!** *DEBUG*
 You tried to set, clear or read flag 0. This used to work, but has been deprecated. Flag 1 is now the first flag. When this warning comes up, it means the operation has still gone through, but you need to stop using flag 0. If you happen to use flag 0 as the second or third argument to a flag function, e.g. `SetFlag(5,0,1);` it will just silently fail.
 
 **Quote_box error #1: Tried to print quote wider than [N] characters!**
 
 This is a hard limit of the quote box extension. Reformat your quote to be less wide.
+
+**Talk_menu error #1: Object [N] ([NAME]) [, which has talk topics in talk_array,] doesn't provide talk_start!!**
+
+This object either has topics in talk_array, or a call has been made to RunTalk, to start a conversation with this object, and the object lacks the talk_start property. You need to add it to the object.
+
+**Talk_menu error #2: Action [N] was not understood for [NAME]!**
+
+The topic you just chose has a list of actions to be performed when it's chosen. Each action must be a string, a routine, a flag to be set or a topic to be activated. One of these actions isn't recognized as a valid value of any of these kinds.
+
+**Talk_menu error #3: Could not (in-)activate topic [N] for NPC [NAME]!** *DEBUG*
+
+Activating/inactivativing this topic failed, typically because no topic matching the ID was found. E.g. Linda has topics 300-320 and you've tried to activate topic 350. 
 
 
