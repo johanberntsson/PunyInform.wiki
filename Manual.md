@@ -1730,7 +1730,7 @@ PunyInform has code to check for runtime errors, to detect programming errors ei
 The following runtime checks are always active, regardless of the settings of DEBUG and RUNTIME_ERRORS:
 
 * Check for incorrect message number, generating PunyInform error #4 (see below).
-* Check if scope array is full. If RUNTIME_ERRORS is > 0, this condition prints PunyInform error #3 (see below). If RUNTIME_ERRORS = 0, nothing is printed, but objects that don't fit in the scope array are silently ignored. This means the player may be unable to address some of the objects that should be in scope, and they won't be checked for `react_before`, `react_after` or `each_turn` routines.
+* Check if scope array is full. If RUNTIME_ERRORS is > 0, this condition prints PunyInform error #3 (see below). If RUNTIME_ERRORS = 0, nothing is printed, but objects that don't fit in the scope array are silently ignored. This means the player may be unable to address some of the objects that should be in scope, and these objects won't be checked for `react_before`, `react_after` or `each_turn` routines.
 
 A few of the error conditions below are only checked in DEBUG mode. These are denoted with *DEBUG*.
 
