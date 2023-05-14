@@ -1791,3 +1791,15 @@ Right after a CS_PARSE_NAME (= 100) element, a routine is expected. If this mess
 
 The very first element of an entry (the part of a cheap scenery list that deals with one cheap scenery item) must always be 1-99 or a vocabulary word. If this is printed, it was found to be 0. Note that this could be either in the `cheap_scenery` property, or a property referred to by a CS_ADD_LIST entry.
 
+**Flags error #1: Tried to use flag [N], but the highest flag number is [N]!**
+
+You tried to set, clear or read a flag with too high a number. Increase FLAG_COUNT.
+
+**Flags error #2: Warning: Use of flag 0 is deprecated, and will not work as second or third argument to flag functions!**
+You tried to set, clear or read flag 0. This used to work, but has been deprecated. Flag 1 is now the first flag. When this warning comes up, it means the operation has still gone through, but you need to stop using flag 0. If you happen to use flag 0 as the second or third argument to a flag function, e.g. `SetFlag(5,0,1);` it will just silently fail.
+
+**Quote_box error #1: Tried to print quote wider than [N] characters!**
+
+This is a hard limit of the quote box extension. Reformat your quote to be less wide.
+
+
