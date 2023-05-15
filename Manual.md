@@ -1731,46 +1731,47 @@ The following runtime checks are always active, regardless of the settings of DE
 
 * Check for incorrect message number, generating PunyInform error #4 (see below).
 * Check if scope array is full. If RUNTIME_ERRORS is > 0, this condition prints PunyInform error #3 (see below). If RUNTIME_ERRORS = 0, nothing is printed, but objects that don't fit in the scope array are silently ignored. This means the player may be unable to address some of the objects that should be in scope, and these objects won't be checked for `react_before`, `react_after` or `each_turn` routines.
+* Check if timer/daemon array is full. If RUNTIME_ERRORS is > 0, this condition prints PunyInform error #1 (see below). If RUNTIME_ERRORS = 0, nothing is printed, but the timer/daemon doesn't start.
 
 A few of the error conditions below are only checked in DEBUG mode. These are denoted with *DEBUG*.
 
-**PunyInform error #1: Too many timers/daemons!** 
+**PunyInform error #1: Too many timers/daemons** 
 
 Too many timers/daemons are running at once. Increase MAX_TIMERS.
 
-**PunyInform error #2: Object lacks required property!**
+**PunyInform error #2: Object lacks required property**
 
 Check that all objects with timers have the time_left property, all door objects have the door_dir property, and all non-simple doors have the door_to property.
 
-**PunyInform error #3: Scope full!** 
+**PunyInform error #3: Scope full** 
 
 PunyInform has run out of room to keep track of objects in scope. Increase MAX_SCOPE. See Game Author's Guide for advice on setting MAX_SCOPE.
 
-**PunyInform error #4: Unknown message#!** 
+**PunyInform error #4: Unknown message#** 
 
 _PrintMsg was called with an unknown message number. If this happens, it's either due to a library bug, or the game code makes an incorrect call to PrintMsg or _PrintMsg.
 
-**PunyInform error #5: Invalid direction prop in GoSub!**
+**PunyInform error #5: GoSub called with invalid direction property**
 
 If this happens, it's most likely due to a library bug.
 
-**PunyInform error #6: Too many floating objects!** 
+**PunyInform error #6: Too many floating objects** 
 
 PunyInform has run out of room to store the floating objects (objects that provide the `found_in` property) in the game. Increase MAX_FLOATING_OBJECTS. E.g. if your game has a total of 50 floating objects, define `Constant MAX_FLOATING_OBJECTS 55;` (leaving some room for floating objects defined by library extensions). If the game starts, with RUNTIME_ERRORS > 0, and no error message is printed, you have set the limit high enough.
 
-**PunyInform error #7: DirPropToFakeObj called with non-dirprop!**
+**PunyInform error #7: DirPropToFakeObj called with non-dirprop**
 
 Check the argument in your calls to DirPropToFakeObj. A correct call looks something like: `my_fake_dir = DirPropToFakeObj(e_to);`
 
-**PunyInform error #8: FakeObjToDirProp called with non-fakeobj!** 
+**PunyInform error #8: FakeObjToDirProp called with non-fakeobj** 
 
 Check the argument in your calls to FakeObjToDirProp. A correct call looks something like: `my_dir_prop = FakeObjToDirProp(FAKE_E_OBJ);`
 
-**PunyInform error #9: ChooseObjectsFinal_(Pick or Discard) called with nonexistent array index!**
+**PunyInform error #9: ChooseObjectsFinal_(Pick or Discard) called with nonexistent array index**
 
 Your code attempted to pick or discard an array index which doens't exist, e.g. the array holds objects 0-3 and you asked to discard index 4.
 
-**Cheap_scenery error #1: A cheap scenery property of [OBJECT] extends beyond property length - check entries with 3+ words!**
+**Cheap_scenery error #1: A cheap scenery property of [OBJECT] extends beyond property length - check entries with 3+ words**
 
 You've made a mistake in a cheap scenery property, which means the cheap_scenery extension is trying to read the last entry but ends up past the end of the list. Note that this could be either in the `cheap_scenery` property, or a property refered to by a CS_ADD_LIST entry. Example of an incorrect cheap scenery list which would lead to this error being printed:
 
@@ -1783,42 +1784,42 @@ Object Room "Room"
   has light;
 ```
 
-**Cheap_scenery error #2: Element [N] in a cheap scenery property of [OBJECT] is part of a CS_ADD_LIST entry and should be a valid object ID but isn't!**
+**Cheap_scenery error #2: Element [N] in a cheap scenery property of [OBJECT] is part of a CS_ADD_LIST entry and should be a valid object ID but isn't**
 
 Right after a CS_ADD_LIST (= 101) element, there must be a valid object ID and then a valid property ID. If this message is printed, no valid object ID was found. Note that this could be either in the `cheap_scenery` property, or a property referred to by a CS_ADD_LIST entry.
 
-**Cheap_scenery error #3: Element [N] in a cheap scenery property of [OBJECT] is not a string or routine!**
+**Cheap_scenery error #3: Element [N] in a cheap scenery property of [OBJECT] is not a string or routine**
 
 The value in this position must be a reaction string/routine, and it's not a string or routine. Note that this could be either in the `cheap_scenery` property, or a property referred to by a CS_ADD_LIST entry.
 
-**Cheap_scenery error #4: Element [N] in a cheap scenery property of [OBJECT] should be a parse_name routine but isn't!**
+**Cheap_scenery error #4: Element [N] in a cheap scenery property of [OBJECT] should be a parse_name routine but isn't**
 
 Right after a CS_PARSE_NAME (= 100) element, a routine is expected. If this message is printed, the element found isn't a routine. Note that this could be either in the `cheap_scenery` property, or a property referred to by a CS_ADD_LIST entry.
 
-**Cheap_scenery error #5: First element of entry, at position [N] in a cheap scenery property of [OBJECT] should be a value 1-99, or a vocabulary word, but is 0!**
+**Cheap_scenery error #5: First element of entry, at position [N] in a cheap scenery property of [OBJECT] should be a value 1-99, or a vocabulary word, but is 0**
 
 The very first element of an entry (the part of a cheap scenery list that deals with one cheap scenery item) must always be 1-99 or a vocabulary word. If this is printed, it was found to be 0. Note that this could be either in the `cheap_scenery` property, or a property referred to by a CS_ADD_LIST entry.
 
-**Flags error #1: Tried to use flag [N], but the highest flag number is [N]!** 
+**Flags error #1: Tried to use flag [N], but the highest flag number is [N]** 
 
 You tried to set, clear or read a flag with too high a number. Increase FLAG_COUNT.
 
 **Flags error #2: Warning: Use of flag 0 is deprecated, and will not work as second or third argument to flag functions!** *DEBUG*
 You tried to set, clear or read flag 0. This used to work, but has been deprecated. Flag 1 is now the first flag. When this warning comes up, it means the operation has still gone through, but you need to stop using flag 0. If you happen to use flag 0 as the second or third argument to a flag function, e.g. `SetFlag(5,0,1);` it will just silently fail.
 
-**Quote_box error #1: Tried to print quote wider than [N] characters!**
+**Quote_box error #1: Tried to print quote wider than [N] characters**
 
 This is a hard limit of the quote box extension. Reformat your quote to be less wide.
 
-**Talk_menu error #1: Object [N] ([NAME]) [, which has talk topics in talk_array,] doesn't provide talk_start!!**
+**Talk_menu error #1: Object [N] ([NAME]) [, which has talk topics in talk_array,] doesn't provide talk_start**
 
 This object either has topics in talk_array, or a call has been made to RunTalk, to start a conversation with this object, and the object lacks the talk_start property. You need to add it to the object.
 
-**Talk_menu error #2: Action [N] was not understood for [NAME]!**
+**Talk_menu error #2: Action [N] was not understood for [NAME]**
 
 The topic you just chose has a list of actions to be performed when it's chosen. Each action must be a string, a routine, a flag to be set or a topic to be activated. One of these actions isn't recognized as a valid value of any of these kinds.
 
-**Talk_menu error #3: Could not (in-)activate topic [N] for NPC [NAME]!** *DEBUG*
+**Talk_menu error #3: Could not (in-)activate topic [N] for NPC [NAME]** *DEBUG*
 
 Activating/inactivativing this topic failed, typically because no topic matching the ID was found. E.g. Linda has topics 300-320 and you've tried to activate topic 350. 
 
