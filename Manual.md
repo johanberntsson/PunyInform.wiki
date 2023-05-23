@@ -657,6 +657,46 @@ Parsing a number: `ParseToken(TT_OBJECT, NUMBER_OBJECT)`
 
 Parsing an object that's in a special scope: `ParseToken(TT_SCOPE, MyScopeRoutine)`
 
+## Colours
+
+When writing a game in z5 or z8 format, it's possible to change the colour of text and background. PunyInform provides some support for this. There is an example of how to do this in howto/colours.inf in the PunyInform distribution.
+
+In order to use colours, do the following in `Initialise`:
+
+* Check if the interpreter supports colour: `if(HDR_TERPFLAGS->0 & 1)` . If not, skip the rest of this list.
+* Ask the user if they want to use colour. If they say no, skip the rest of this list, except the call to `ClearScreen` at the end.
+* Set `clr_on` to `true`.
+* Set `clr_bg` and `clr_fg` to the background and foreground colours of your choice.
+* If you want player input to be a different colour, set `clr_fginput` to this colour.
+* If you want the status line to be a different colour, set `clr_fgstatus` to this colour.
+* Call `ClearScreen(WIN_ALL);`. This tells the interpreter to start using the new colours, and clears the screen.
+
+After having done this, if you want to change the text colour for a piece of text in the game, call `ChangeFgColour` with the colour you want to use. This sets `clr_fg` to the new colour and, if `clr_on` is `true`, tells the interpreter to change the colour. To return to the original text colour, call ChangeFgColour again, with the original foreground colour.
+
+The colour values that can be used are:
+
+```
+CLR_BLACK
+CLR_RED
+CLR_GREEN
+CLR_YELLOW
+CLR_BLUE
+CLR_MAGENTA
+CLR_CYAN
+CLR_WHITE
+```
+
+If you intend to release your game for Commodore computers, you should be aware that many colour combinations create artifacts on a real Commodore computer connected to a TV set. These artifacts make the text ugly and hard to read. For this reason, it is recommended you stick to these colour combinations, which all work fine:
+
+* Black background: Red, green, yellow, magenta, cyan, white foreground
+* Red background: White foreground
+* Green background: Black, white foreground
+* Yellow background: Black foreground
+* Blue background: White foreground
+* Magenta background: Black, white foreground
+* Cyan background: Black, white, green foreground
+* White background: Black, red, green, blue, magenta, cyan foreground
+
 ## Unsupported Properties and Attributes
 
 PunyInform lacks support for a few properties and attributes which the standard library support:
