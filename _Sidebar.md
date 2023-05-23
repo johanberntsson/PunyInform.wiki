@@ -37,6 +37,7 @@ TABLE OF CONTENTS
   * [Parser](Manual#parser)
     * [Held tokens and automatic take](Manual#held-tokens-and-automatic-take)
     * [ParseToken](Manual#parsetoken)
+  * [Colours](Manual#colours)
   * [Unsupported Properties and Attributes](Manual#unsupported-properties-and-attributes)
 * [Programming Advice](Manual#programming-advice)
   * [Error Messages](Manual#error-messages)
