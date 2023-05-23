@@ -659,7 +659,7 @@ Parsing an object that's in a special scope: `ParseToken(TT_SCOPE, MyScopeRoutin
 
 ## Colours
 
-When writing a game in z5 or z8 format, it's possible to change the colour of text and background. PunyInform provides some support for this. There is an example of how to do this in howto/colours.inf in the PunyInform distribution.
+When writing a game in z5 or z8 format, it's possible to change the colour of text and background. PunyInform provides some support for this. There is an example of how to do this in howto/colours.inf in the PunyInform distribution. This code also shows how you might go write a game which can be compiled to z3 or z5, with colour support in the z5 version.
 
 In order to use colours, do the following in `Initialise`:
 
@@ -671,7 +671,7 @@ In order to use colours, do the following in `Initialise`:
 * If you want the status line to be a different colour, set `clr_fgstatus` to this colour.
 * Call `ClearScreen(WIN_ALL);`. This tells the interpreter to start using the new colours, and clears the screen.
 
-After having done this, if you want to change the text colour for a piece of text in the game, call `ChangeFgColour` with the colour you want to use. This sets `clr_fg` to the new colour and, if `clr_on` is `true`, tells the interpreter to change the colour. To return to the original text colour, call ChangeFgColour again, with the original foreground colour.
+After having done this, if you want to change the text colour for a piece of text in the game, call `ChangeFgColour` with the colour you want to use. This sets `clr_fg` to the new colour and, if `clr_on` is `true`, tells the interpreter to change the colour. To return to the original text colour, call `ChangeFgColour` again, with the original foreground colour.
 
 The colour values that can be used are:
 
@@ -686,7 +686,7 @@ CLR_CYAN
 CLR_WHITE
 ```
 
-If you intend to release your game for Commodore computers, you should be aware that many colour combinations create artifacts on a real Commodore computer connected to a TV set. These artifacts make the text ugly and hard to read. For this reason, it is recommended you stick to these colour combinations, which all work fine:
+If you intend to release your game for Commodore computers (of course you do!), you should be aware that many colour combinations create artifacts on a real Commodore computer connected to a TV set. These artifacts make the text ugly and hard to read. For this reason, it is recommended you stick to these colour combinations, which all work fine:
 
 * Black background: Red, green, yellow, magenta, cyan, white foreground
 * Red background: White foreground
