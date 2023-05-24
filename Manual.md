@@ -671,9 +671,9 @@ In order to use colours, do the following in `Initialise`:
 * If you want the status line to be a different colour, set `clr_fgstatus` to this colour.
 * Call `ClearScreen(WIN_ALL);`. This tells the interpreter to start using the new colours, and clears the screen.
 
-After having done this, if you want to change the text colour for a piece of text in the game, call `ChangeFgColour` with the colour you want to use. This sets `clr_fg` to the new colour and, if `clr_on` is `true`, tells the interpreter to change the colour. To return to the original text colour, call `ChangeFgColour` again, with the original foreground colour.
+After having done this, if you want to change the text colour for a piece of text in the game, call `ChangeFgColour` with the colour you want to use. This sets `clr_fg` to the new colour and, if `clr_on` is `true`, tells the interpreter to change the colour. To return to the original text colour, call `ChangeFgColour` again, with the original foreground colour. This routine, along with the colour constants shown below, is defined for z3 as well, to aid in writing games that can be compiled to either format. 
 
-The colour values that can be used are:
+The colour constants that can be used are:
 
 ```
 CLR_BLACK
@@ -685,6 +685,8 @@ CLR_MAGENTA
 CLR_CYAN
 CLR_WHITE
 ```
+
+You can also set all colours to `CLR_DEFAULT`, to revert to the interpreter's default colours.
 
 If you intend to release your game for Commodore computers (of course you do!), you should be aware that many colour combinations create artifacts on a real Commodore computer connected to a TV set. These artifacts make the text ugly and hard to read. For this reason, it is recommended you stick to these colour combinations, which all work fine:
 
@@ -1374,6 +1376,8 @@ These routines are supported by both the standard library and PunyInform, but ar
 
 | **Routine Name** | **Comment** |
 | --- | --- |
+| ChangeFgColour | Works for z5. Exists but does nothing for z3. |
+| ClearScreen | Exists for z5 only. Call with argument WIN_ALL, WIN_STATUS or WIN_MAIN |
 | NumberWord | |
 | NumberWords | |
 | PrintOrRun | |
