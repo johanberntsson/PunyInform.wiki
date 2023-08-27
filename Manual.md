@@ -1619,7 +1619,6 @@ These constants are used in the Inform standard library and are listed in DM4, b
 | LOOPOVERSCOPE_REASON | 
 | MMULTI_PE | 
 | MULTI_PE | 
-| NO_PLACES | 
 | NOTHELD_PE | 
 | NOTHING_PE | 
 | NUMBER_PE | 
