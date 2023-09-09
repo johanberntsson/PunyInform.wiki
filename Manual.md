@@ -1094,7 +1094,6 @@ you ask about Heat, she'll just end the conversation without answering.
 [ EnoughTalk; talk_menu_talking = false; ];
 
 Array talk_array_linda -->
-  TM_NPC Linda
   0 300 "Herself" "Tell me more about yourself!" "I'm just an average girl."
   30 "Weather" "How do you like the weather?" "It's too hot for me." 1 300
   0 "Heat" "Say, don't you like hot weather?" TM_NO_LINE EnoughTalk 
