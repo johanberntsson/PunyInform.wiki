@@ -1032,12 +1032,10 @@ This extension lets you define a set of topics for each character which the play
 
 ### Setup
 
-To use this extension, define a word array called `talk_array` somewhere in
-your source code. For each NPC the player should be able to talk to, add a section
-starting with `TM_NPC` and the NPCs object ID. Then add one or more talk
-topics. End the array with `TM_NPC 0`. Also, each NPC which the player should
-be able to talk to must provide the property `talk_start`. 
-In `Initialise`, add a call to `InitTalk()` (see [talk_menu initilisation](#talk_menu-initialisation) for other options).
+To use this extension, define a word array for each NPC that the player should be able
+to talk to. In each NPC object, define a `talk_array` property, with the corresponding
+array name as its value. Add zero or more talk
+topics to the array. End the array with the value TM_END.
 
 ### Talk topics
 
@@ -1050,7 +1048,7 @@ STATUS [ID]* TOPIC PLAYERSAYS NPCSAYS [FLAGREF|UNLOCKREF|ROUTINE|STRING]*
 * `[]` = Optional
 * `*` = can be more than one
 
-* *STATUS* is either 0 ( = `TM_INACTIVE` = not active) or 30 ( = `TM_ACTIVE`  = active) or 31 ( = `TM_STALE`, has been used).
+* *STATUS* is either 0 ( = `TM_INACTIVE` = not active) or 30 ( = `TM_ACTIVE` = active) or 31 ( = `TM_STALE`, has been used).
 * *ID* is a number (300-600) which can be used as a reference to activate
   the topic in code or using an *UNLOCKREF* in `talk_array`. Note that IDs are
   local to the NPC - two different NPCs can use the same ID for different
@@ -1065,9 +1063,9 @@ STATUS [ID]* TOPIC PLAYERSAYS NPCSAYS [FLAGREF|UNLOCKREF|ROUTINE|STRING]*
 
   I.e. you can add a routine or string to run/print BEFORE the player's 
   line, AFTER the player's line, or both. To mute the player's line, give 
-  it the value TM_NO_LINE
-* *NPCSAYS* is a string or routine for what the NPC replies. To mute it, give
-  it the value TM_NO_LINE
+  the value TM_NO_LINE for ROUTSTR for the player's line.
+* *NPCSAYS* is a string or routine for what the NPC replies. To mute the 
+  NPC's line, give the value TM_NO_LINE for ROUTSTR for the NPC's line.
 * *FLAGREF* is a number 32-299 for a flag to be set (In order to use this,
   you must include ext_flags.h before including ext_talk_menu.h)
 * *UNLOCKREF* is either a topic ID (300-600) or a relative reference to a topic
@@ -1086,7 +1084,7 @@ Whenever a routine is used for PLAYERSAYS, NPCSAYS or ROUTINE, it can set the gl
 
 It's possible to use the same ID for several topics. This can be useful to activate or inactivate a group of topics at once. If you never do this, you can set the global `talk_menu_multi_mode = false;` in `Initialise`, to gain a bit of performance. You can also choose to enable it just before making a call and then disable it again, e.g. `talk_menu_multi_mode = true; ActivateTopic(Captain, T_SUBMARINE_GROUP); talk_menu_multi_mode = false;`. Also note that a topic can have multiple IDs, so you can assign it one ID to be used when it's activated or inactivated on its own and another ID for when the whole group is activated or inactivated.
 
-### A sample talk_array
+### A sample talk array
 
 Example of an array giving Linda one active topic (Weather), which will
 activate the next topic (Heat) and the topic with ID 300 (Herself), and if
@@ -1095,13 +1093,18 @@ you ask about Heat, she'll just end the conversation without answering.
 ```
 [ EnoughTalk; talk_menu_talking = false; ];
 
-Array talk_array -->
+Array talk_array_linda -->
   TM_NPC Linda
   0 300 "Herself" "Tell me more about yourself!" "I'm just an average girl."
   30 "Weather" "How do you like the weather?" "It's too hot for me." 1 300
   0 "Heat" "Say, don't you like hot weather?" TM_NO_LINE EnoughTalk 
            "Linda looks upset and turns away."
-  TM_NPC 0;
+  TM_END;
+
+Object Linda "Linda"
+  with
+    talk_array talk_array_linda,
+    ...
 ```
 
 ### Allowing for more flags and/or topic IDs
@@ -1119,7 +1122,7 @@ Should you find that you need both a lot of flags and a lot of topic IDs,
 you can:
 
 1. Make sure all routines you refer to in `talk_array` are defined *after*
-   including all library files.
+   including puny.h.
 2. Set the constant `TM_LAST_ID` to 2000. Instead of 300-600, you can now use
    300-2000 for topic IDs.
 3. In conjuction with this, you can also use `TM_FIRST_ID` to define where
@@ -1131,9 +1134,6 @@ you can:
 Apart from activating topics using UNLOCKREFs in the talk_array, you can also
 use these routines:
 
-* `InitTalk()`:
-  Must be called before the player starts their first conversation, or code
-  calls any of the other procedures. Calling it in Initialise is a good idea.
 * `ActivateTopic(NPC, topic)`, returns true for success, false for fail:
   Activates the topic if it's currently inactive or active (not stale!).
 * `ReActivateTopic(NPC, topic)`, returns true for success, false for fail:
@@ -1145,28 +1145,9 @@ use these routines:
 * `GetTopicStatus(NPC, topic)`, returns topic status (`TM_INACTIVE`, `TM_ACTIVE` or `TM_STALE`)
 
 If you call these routines with `DEBUG` defined *and* `RUNTIME_ERRORS` > 0
-will be notified whenever a problem is detected. As usual, use
+you will be notified whenever a problem is detected. As usual, use
 `RUNTIME_ERRORS = 2` to get the maximum amount of information (This is the
 default when compiling in `DEBUG` mode).
-
-### talk_menu initialisation
-
-To initialise the system, either:
-
-* A: (more convenient) 
-  1. In your Initialise routine , call `InitTalk()`
-    OR
-* B: (better performance):
-  1. Compile the game in `DEBUG` mode
-  2. Run the game and type "TALK SETUP"
-  3. Enter the printed values into the `talk_start` property for each NPC
-  4. In the source code, before including talk_menu.h, define the constant 
-     `NO_INITTALK` to skip the `InitTalk` routine, as it won't be needed.
-  5. If you add or remove any values in `talk_array`, comment out the
-     `NO_INITTALK` constant and go to step 1 again.
-
-Recommendation: Stick to (A) until your game is ready for release, then switch
-to (B). This makes the game start a little faster and saves some bytes.
 
 ### talk_menu example
 
