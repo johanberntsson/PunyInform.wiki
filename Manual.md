@@ -1024,6 +1024,9 @@ Naturally, you can test if a flag is clear by calling `FlagIsClear` instead.
 
 For all four routines, you can add one or two flags, to do more with a single function call. E.g. `ClearFlag(F_SAVED_CAT, F_TICKET_OK)` clears both flags, and `if(FlagIsClear(F_TALKED_TO_BOB, F_FOUND_TREASURE, F_BROKE_WINDOW))` returns true only if all three flags are clear.
 
+There are two more functions, which can be called with two or three arguments each:
+`AnyFlagIsSet(F1, F2, F3)` returns true if any of the flags are set. `AnyFlagIsClear(F1, F2, F3)` returns true if any of the flags are clear.
+
 ## talk_menu
 
 (Can also be used with the standard library, when compiling to Z-code)
