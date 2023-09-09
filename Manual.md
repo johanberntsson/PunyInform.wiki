@@ -903,11 +903,19 @@ PunyInform keeps the library code size down by only providing the most fundament
 
 (Can also be used with the standard library)
 
-This library extension provides a way to implement simple scenery objects which can be examined, using just a single object for the entire game. This helps keep both the object count and the dynamic memory usage down. For z3 games, which can only hold a total of 255 objects, this is even more important. To use it, include ext_cheap_scenery.h after globals.h. Then add a property called `cheap_scenery` to the locations where you want to add cheap scenery objects. You can add up to ten cheap scenery objects to one location in this way, and even more with `CS_ADD_LIST` (see below). 
+This library extension provides a way to implement simple scenery objects which can be examined, using just a single object for the entire game. This helps keep both the object count and the dynamic memory usage down. For z3 games, which can only hold a total of 255 objects, this is even more important. To use it, include ext_cheap_scenery.h after globals.h. Then add a property called `cheap_scenery` to the locations where you want to add cheap scenery objects. You can add up to ten cheap scenery objects to one location in this way, and even more with `CS_ADD_LIST` and  `CS_MAYBE_ADD_LIST` (see below). All in all there are five different record types that can be used in cheap scenery arrays:
 
-For each scenery object specify three values, in this order: an adjective, a noun, and a reaction string/routine. Instead of an adjective, you may give a synonym to the noun. If no adjective or synonym is needed, use the value `1` in that position. If you need multiple synonyms and/or adjectives, you can write a number between 1 and 99, calculated as 10*adjectives+nouns, e.g. a yellow record player might be added as `21 'yellow' 'record' 'player' "It's yellow!"` This means there are two adjectives (yellow and record) and one noun (player). Any combination of adjectives and nouns will be recognized in player input, as long as the adjectives come before the nouns, and at least one of the nouns is used.
+(1) For each scenery object specify three values, in this order: word1, word2, and a reaction string/routine. word1 and word2 are dictionary words. The reaction string/routine is described below.
 
-For more complex names, give `CS_PARSE_NAME` in the adjective position and a routine to work like a `parse_name` routine in the noun position. Finally, you can add a list stored in a property in the same or another object, by giving the value `CS_ADD_LIST`, followed by an object ID and a property name (put the property name within parentheses to avoid compiler warnings). You typically want to use a list like this to give general descriptions for scenery objects in a group of locations. If you want an exception for a certain scenery object in one location, just give it a different description *before* linking to the general list (See "Example usage" below).
+(2) If you only need a single noun, or you need multiple nouns and/or adjectives, you can write a number between 1 and 99, calculated as (10*adjectives)+nouns, e.g. a yellow record player might be added as `21 'yellow' 'record' 'player' "It's yellow!"` This means there are two adjectives (yellow and record) and one noun (player). Any combination of adjectives and nouns will be recognized in player input, as long as the adjectives come before the nouns, and at least one of the nouns is used.
+
+(3) For more complex names, give `CS_PARSE_NAME` as the first value and then a routine to work like a `parse_name` routine. 
+
+(4) You can add a list stored in a property in the same or another object, by giving the value `CS_ADD_LIST`, followed by an object ID and a property name (put the property name within parentheses to avoid compiler warnings). You typically want to use a list like this to give general descriptions for scenery objects in a group of locations, or because you've hit the limitation of 32 values in a property array. If you want an exception for a certain scenery object in one location, just give it a different description *before* linking to the general list (See "Example usage" below).
+
+(5) You can add a conditional list by specifying CS_MAYBE_ADD_LIST, a routine, an object ID and a property name. If the routine returns true, the list stored in that property of that object is added.
+
+For record types 1 and 2 above, you can also precede the record with CS_THEM. If you do, the object is considered a "them"-object by the parser, i.e. the player can type "EXAMINE DOORS. OPEN THEM". If you don't give the CS_THEM value, the object will still be considered a "them"-object if the player input that was matched contained a plural word, i.e. a word like `'books//p'`. For record type 3, the parse_name routine can set the global `parser_action = ##PluralFound` to signal that the object should be considered a "them"-object.
 
 The reaction string/routine can be either:
 
@@ -918,7 +926,7 @@ Note: If you want to use this library extension in a Z-code version 3 game, you 
 
 If you want to use the same reaction string/routine for a scenery object in several locations, declare a constant to hold that string or routine address, and refer to the constant in each location. Note that if this is a routine, you typically want to end it with `default: rfalse;` since a named routine returns true by default, which would lead it to block all actions which the routine doesn't handle.
 
-Before including this extension, you can define a string or routine called `SceneryReply`. If you do, it will be used whenever the player does something to a scenery object other than examining it. If it is a string, it is printed. If it is a routine it is called. If the routine prints something, it should return true, otherwise false. The routine is called with three parameters - `word1`, `word2` and `routine`. If a line using `CS_PARSE_NAME` was matched, `word1` is `CS_PARSE_NAME`, `word2` is `0` and `routine` is the routine address. If the routine set `cs_parse_name_id` to a non-zero value, `routine` holds this value instead of the routine address. If the line matched didn't use `CS_PARSE_NAME`, `word1` is the adjective value, `word2` is the noun value and `routine` is 0. Note that this may not be exactly what the player typed, e.g. the player may have typed "examine water" but the words listed in the property are 'blue' 'water'. In this case, `word1` will be 'blue' and `word2` will be 'water'. 
+Before including this extension, you can define a string or routine called `SceneryReply`. If you do, it will be used whenever the player does something to a scenery object other than examining it. If it is a string, it is printed. If it is a routine it is called. If the routine prints something, it should return true, otherwise false. The routine is called with three parameters - `word1`, `word2` and `routine`. If a line using `CS_PARSE_NAME` was matched, `word1` is `CS_PARSE_NAME`, `word2` is `0` and `routine` is the routine address. If the routine set `cs_parse_name_id` to a non-zero value, `routine` holds this value instead of the routine address. If the line matched didn't use `CS_PARSE_NAME`, `word1` and `word2` hold the first two values of the record, typically two dictionary words. Note that this may not be exactly what the player typed, e.g. the player may have typed "examine water" but the words listed in the property are `'blue' 'water'`. In this case, `word1` will be 'blue' and `word2` will be 'water'. 
 
 Before including this extension, you can also define a string to replace the default answer, called CS_DEFAULT_MSG. This isn't terribly useful for a game programmer, as `SceneryReply` gives you a lot more power, and can be used to replace the default answer as well. However, it may come in handy for someone creating a library extension. Here's how to do it:
 
@@ -976,7 +984,7 @@ Object Library "The Library"
         cheap_scenery
             CS_ADD_LIST Library (inside_scenery)
             4 'book' 'books' 'volume' 'volumes' BOOKDESC
-            'shelf' 'shelves' "They're full of books."
+            CS_THEM 'shelf' 'shelves' "They're full of books."
             CS_PARSE_NAME ParseNameAir "The air is oh so thin here."
             CS_PARSE_NAME [ _i _w;
                 cs_parse_name_id = CSP_LIBRARY;
@@ -987,10 +995,14 @@ Object Library "The Library"
                 return 0;
             ] "It's truly glorious.",
         inside_scenery
-            'wall' 'walls' WallDesc
+            'wall' 'walls//p' WallDesc
             1 'ceiling' "The ceiling is quite high up.",
     has light;
 ```
+### Debugging cheap scenery arrays
+
+To check for incorrect cheap scenery arrays in a game, compile it in DEBUG mode and type the verb "cstest". All cheap scenery arrays in the game will be checked, and any detected problems are printed. Note that the first element in an array is element 0, i.e. if this command reports a problem with element 1, this means it's the second element in the array.
+
 ### cheap_scenery example
 
 There is an example game in the PunyInform distribution that uses the cheap_scenery extension, in the file howto/cheapscenerydemo.inf.
