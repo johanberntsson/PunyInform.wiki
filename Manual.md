@@ -917,6 +917,8 @@ This library extension provides a way to implement simple scenery objects which 
 
 For record types 1 and 2 above, you can also precede the record with CS_THEM. If you do, the object is considered a "them"-object by the parser, i.e. the player can type "EXAMINE DOORS. OPEN THEM". If you don't give the CS_THEM value, the object will still be considered a "them"-object if the player input that was matched contained a plural word, i.e. a word like `'books//p'`. For record type 3, the parse_name routine can set the global `parser_action = ##PluralFound` to signal that the object should be considered a "them"-object.
 
+If what the player typed matches several cheap scenery objects, the object that matches the most words in player input is used. If it's a tie, the first of the tied matches is used.
+
 The reaction string/routine can be either:
 
 * a string to be used as the description of the object
