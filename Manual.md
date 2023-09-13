@@ -907,9 +907,9 @@ This library extension provides a way to implement simple scenery objects which 
 
 (1) For each scenery object specify three values, in this order: word1, word2, and a reaction string/routine. word1 and word2 are dictionary words. The reaction string/routine is described below.
 
-(2) If you only need a single noun, or you need multiple nouns and/or adjectives, you can write a number between 1 and 99, calculated as (10*adjectives)+nouns, e.g. a yellow record player might be added as `21 'yellow' 'record' 'player' "It's yellow!"` This means there are two adjectives (yellow and record) and one noun (player). Any combination of adjectives and nouns will be recognized in player input, as long as the adjectives come before the nouns, and at least one of the nouns is used.
+(2) If you only need a single noun, or you need multiple nouns and/or adjectives, you can write a number between 1 and 99, calculated as (10*adjectives)+nouns, followed by first the adjectives, then the nouns, and finally the reaction string/routine. E.g. a yellow record player might be added as `21 'yellow' 'record' 'player' "It's yellow!"` This means there are two adjectives (yellow and record) and one noun (player). Any combination of adjectives and nouns will be recognized in player input, as long as the adjectives come before the nouns, and at least one of the nouns is used.
 
-(3) For more complex names, give `CS_PARSE_NAME` as the first value and then a routine to work like a `parse_name` routine. 
+(3) For more complex names, give the value `CS_PARSE_NAME`, followed by a routine to work like a `parse_name` routine and then the reaction string/routine.
 
 (4) You can add a list stored in a property in the same or another object, by giving the value `CS_ADD_LIST`, followed by an object ID and a property name (put the property name within parentheses to avoid compiler warnings). You typically want to use a list like this to give general descriptions for scenery objects in a group of locations, or because you've hit the limitation of 32 values in a property array. If you want an exception for a certain scenery object in one location, just give it a different description *before* linking to the general list (See "Example usage" below).
 
