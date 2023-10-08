@@ -783,51 +783,51 @@ The optional parts of PunyLib can be enabled with these constants:
 | | | |
 | CUSTOM_PLAYER_ OBJECT | - | Set it to an object ID and that object will be used as the player object, and the default player object (`selfobj`) won't be created. |
 | | | |
-| NO_SCORE | -310 | Don't include any code for keeping track of score. The value of the constant is shown as the score on the statusline in z3. |
+| NO_SCORE | -254 | Don't include any code for keeping track of score. The value of the constant is shown as the score on the statusline in z3. |
 | | | |
 | OPTIONAL_SL_NO_ SCORE | -40 | Don't show score on the statusline in z5+ games.  Defining `NO_SCORE` will define `OPTIONAL_SL_NO_SCORE` automatically. |
 | | | |
 | OPTIONAL_SL_NO_ MOVES | -36 | Don't show moves on the statusline in z5+ games. |
 | | | |
-| OPTIONAL_ALLOW_ WRITTEN_NUMBERS | 274 | Enable parsing of 'one', 'two' etc as numbers. |
+| OPTIONAL_ALLOW_ WRITTEN_NUMBERS | 260 | Enable parsing of 'one', 'two' etc as numbers. |
 | | | |
-| OPTIONAL_ LANGUAGE_NUMBER | 376 | Add the routine `LanguageNumber(n)` to print a number with words, taking `DIALECT_US` into account. Can be used with `OPTIONAL_LIST_TOGETHER`. See [list_together and LanguageNumber](#list_together-and-LanguageNumber) for some notes on this.|
+| OPTIONAL_ LANGUAGE_NUMBER | 168 | Add the routine `LanguageNumber(n)` to print a number with words, taking `DIALECT_US` into account. Can be used with `OPTIONAL_LIST_TOGETHER`. See [list_together and LanguageNumber](#list_together-and-LanguageNumber) for some notes on this.|
 | | | |
-| OPTIONAL_ EXTENDED_ METAVERBS | 940 | Add a set of less important, but nice to have, meta verbs to the grammar. |
+| OPTIONAL_ EXTENDED_ METAVERBS | 794 | Add a set of less important, but nice to have, meta verbs to the grammar. |
 | | | |
-| OPTIONAL_ EXTENDED_ VERBSET | 2152 | Add a set of less important, but nice to have, verbs to the grammar. |
+| OPTIONAL_ EXTENDED_ VERBSET | 1532 | Add a set of less important, but nice to have, verbs to the grammar. |
 | | | |
-| OPTIONAL_FLEXIBLE_ INVENTORY | 68 | Allow the player to type "inventory tall/wide" to switch inventory mode. |
+| OPTIONAL_FLEXIBLE_ INVENTORY | 64 | Allow the player to type "inventory tall/wide" to switch inventory mode. |
 | | | |
-| OPTIONAL_FULL_ DIRECTIONS | 112 | Include directions NW, SW, NE and SE. Including them also makes the parsing process slightly slower in z3 mode. |
+| OPTIONAL_FULL_ DIRECTIONS | 130 | Include directions NW, SW, NE and SE. Including them also makes the parsing process slightly slower in z3 mode. |
 | | | |
-| OPTIONAL_FULL_ SCORE | 258 | Add the fullscore verb, and optional support for tasks as described in DM4. Size grows by another 78 bytes if `OPTIONAL_SCORED` is defined. |
+| OPTIONAL_FULL_ SCORE | 244 | Add the fullscore verb, and optional support for tasks as described in DM4. Size grows by another 78 bytes if `OPTIONAL_SCORED` is defined. |
 | | | |
-| OPTIONAL_GUESS_ MISSING_NOUN | 290 | Add code to guess missing parts of an incomplete input, such as a door when typing only 'open', and accepting the input with a "(assuming the wooden door)" message. |
+| OPTIONAL_GUESS_ MISSING_NOUN | 406 | Add code to guess missing parts of an incomplete input, such as a door when typing only 'open', and accepting the input with a "(assuming the wooden door)" message. |
 | | | |
-| OPTIONAL_LIST_ TOGETHER | 608 | Support the list_together property for grouping similar objects in lists. See [list_together and LanguageNumber](#list_together-and-LanguageNumber) for some notes on usage. |
+| OPTIONAL_LIST_ TOGETHER | 598 | Support the list_together property for grouping similar objects in lists. See [list_together and LanguageNumber](#list_together-and-LanguageNumber) for some notes on usage. |
 | | | |
 | OPTIONAL_MANUAL_ REACTIVE | -44 | Leave it to the author to set the `reactive` attribute, for faster game start. See [The reactive attribute](#the-reactive-attribute) for instructions on how to use it. |
 | | | |
-| OPTIONAL_MANUAL_ SCOPE | 12 | Let the game code say when scope needs to be updated, for better performance. See [Manual Scope](#manual-scope-updates) for instructions on how to use it. |
+| OPTIONAL_MANUAL_ SCOPE | -4 | Let the game code say when scope needs to be updated, for better performance. See [Manual Scope](#manual-scope-updates) for instructions on how to use it. |
 | | | |
 | OPTIONAL_MANUAL_ SCOPE_BOOST | 30 | Look for opportunities to skip checking `react_before`, `react_after` and `each_turn`. See [Manual Scope Boost](#manual-scope-boost) for instructions on how to use it. |
 | | | |
-| OPTIONAL_NO_ DARKNESS | -360 | Skip support for light and darkness - there is always light everywhere. Unlike the other optionals, this one makes the game smaller. Also, it stops the library from defining the `light` attribute. |
+| OPTIONAL_NO_ DARKNESS | -322 | Skip support for light and darkness - there is always light everywhere. Unlike the other optionals, this one makes the game smaller. Also, it stops the library from defining the `light` attribute. |
 | | | |
-| OPTIONAL_ORDERED_ TIMERS | 104 | Lets you assign an order number (property `timer_order`, default = 100) to each timer or daemon, defining the order of execution - low numbers execute early. |
+| OPTIONAL_ORDERED_ TIMERS | 100 | Lets you assign an order number (property `timer_order`, default = 100) to each timer or daemon, defining the order of execution - low numbers execute early. |
 | | | |
-| OPTIONAL_PRINT_ SCENERY_CONTENTS | 80 | Have 'look' show what is in/on containers and supporters which have the scenery attribute. |
+| OPTIONAL_PRINT_ SCENERY_CONTENTS | 82 | Have 'look' show what is in/on containers and supporters which have the scenery attribute. |
 | | | |
-| OPTIONAL_PROVIDE_ UNDO | 212 | Add undo functionality (z5 and z8 only). |
+| OPTIONAL_PROVIDE_ UNDO | 240 | Add undo functionality (z5 and z8 only). |
 | | | |
-| OPTIONAL_REACTIVE_ PARSE_NAME | 8 | Let objects which provide `parse_name` have the `reactive` attribute. See [The reactive attribute](#the-reactive-attribute) for instructions on how to use it. |
+| OPTIONAL_REACTIVE_ PARSE_NAME | 16 | Let objects which provide `parse_name` have the `reactive` attribute. See [The reactive attribute](#the-reactive-attribute) for instructions on how to use it. |
 | | | |
-| OPTIONAL_SCORED | 28 | Add support for the scored attribute as described in DM4. |
+| OPTIONAL_SCORED | 20 | Add support for the scored attribute as described in DM4. |
 | | | |
 | OPTIONAL_SIMPLE_ DOORS | 86 | Allow for a simpler way of defining doors. This also ends up saving space if you have more than three doors that use this mechanism. See [Doors](#doors) for instructions on how to use it. |
 | | | |
-| OPTIONAL_SHIP_ DIRECTIONS | 92 | Add 'fore', 'aft', 'port' and 'starboard' as directions. See [Ship Directions](#ship-directions) for instructions on how to use it. |
+| OPTIONAL_SHIP_ DIRECTIONS | 88 | Add 'fore', 'aft', 'port' and 'starboard' as directions. See [Ship Directions](#ship-directions) for instructions on how to use it. |
 
 ### Parameters
 
