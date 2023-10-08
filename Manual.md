@@ -779,7 +779,7 @@ The optional parts of PunyLib can be enabled with these constants:
 
 | **Option** | **Bytes** | **Comment** |
 | ---|-|---- |
-| DEBUG | 4068 | Enable some debugging verbs for game development. These include 'scope', 'random', 'pronouns', 'tree', 'purloin', 'gonear', 'routines', 'actions' and 'timers'/'daemons'. |
+| DEBUG | 2304 | Enable some debugging verbs for game development. These include 'scope', 'random', 'pronouns', 'tree', 'purloin', 'gonear', 'routines', 'actions' and 'timers'/'daemons'. |
 | | | |
 | CUSTOM_PLAYER_ OBJECT | - | Set it to an object ID and that object will be used as the player object, and the default player object (`selfobj`) won't be created. |
 | | | |
