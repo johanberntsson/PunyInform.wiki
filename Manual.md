@@ -125,6 +125,16 @@ To take off an item if it's worn, use the `ImplicitDisrobeIfWorn` routine, which
 
 The game can turn off all implicit actions by setting `no_implicit_actions = true`.
 
+### Writing action routines
+
+PunyInform uses a few tricks to make action routines more compact:
+
+* You can have the library print a message after the action routine ends, by returning a message#. I.e. `PrintMsg(MSG_DROP_DROPPED); return;` is equivalent to `return MSG_DROP_DROPPED;`.
+
+* You can have the library run the after routines after the action routine ends, by setting `run_after_routines_msg` to a message number or 1. If you set it to 1, it means "run after routines, don't print a default message." If you set it to a message number, it means "run after routines, print this message if they return false." If this message needs an argument, you give the argument in `run_after_routines_arg_1`.
+
+Note that you can do both of the above in the same action routine. The message number you return is printed first, then the after routines are run. Also note that a message number can be a constant holding a string, or a message number > 1000 that you invented and which your own `LibraryMessages` routine will print.
+
 ## Moving objects
 
 If you move an object into the player's possession in your own code, like `move Screwdriver to player;`, you should always do `update_moved = true;`. This is necessary to have PunyInform update the `moved` attribute and, when applicable, score points for the object being picked up. If you issue a ##Take action or some action that does an implicit take, you don't need to bother with this.
