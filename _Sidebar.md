@@ -11,6 +11,7 @@ TABLE OF CONTENTS
     * [UNDO](Manual#undo)
     * [Implicit Actions](Manual#implicit-actions)
     * [Writing Action Routines](Manual#writing-action-routines)
+    * [Calling Action Routines](Manual#calling-action-routines)
   * [Moving Objects](Manual#moving-objects)
   * [Animate Objects](Manual#animate-objects)
   * [Articles](Manual#articles)
