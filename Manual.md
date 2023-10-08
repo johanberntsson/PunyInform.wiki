@@ -137,7 +137,7 @@ Note that you can do both of the above in the same action routine. The message n
 
 ### Calling action routines
 
-Due to the special handling described in [Writing action routines](#writing-action-routines), you are adviced never to call action routines directly, e.g. Instead of doing `LookSub();`, you're better off doing `<Look>;`, as this will ensure before- and after-routines are run as per the normal rules, and any messages the routine means to print will be printed.
+Due to the special handling described in [Writing action routines](#writing-action-routines), you are adviced never to call action routines directly, e.g. instead of doing `LookSub();`, you're better off doing `<Look>;`, as this will ensure before- and after-routines are run as per the normal rules, and any messages the routine means to print will be printed.
 
 ## Moving objects
 
