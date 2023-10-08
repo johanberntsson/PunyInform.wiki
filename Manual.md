@@ -135,6 +135,10 @@ PunyInform uses a few tricks to make action routines more compact:
 
 Note that you can do both of the above in the same action routine. The message number you return is printed first, then the after routines are run. Also note that a message number can be a constant holding a string, or a message number > 1000 that you invented and which your own `LibraryMessages` routine will print.
 
+### Calling action routines
+
+Due to the special handling described in [Writing action routines](#writing-action-routines), you are adviced never to call action routines directly, e.g. Instead of doing `LookSub();`, you're better off doing `<Look>;`, as this will ensure before- and after-routines are run as per the normal rules, and any messages the routine means to print will be printed.
+
 ## Moving objects
 
 If you move an object into the player's possession in your own code, like `move Screwdriver to player;`, you should always do `update_moved = true;`. This is necessary to have PunyInform update the `moved` attribute and, when applicable, score points for the object being picked up. If you issue a ##Take action or some action that does an implicit take, you don't need to bother with this.
