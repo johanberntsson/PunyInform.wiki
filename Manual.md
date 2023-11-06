@@ -101,7 +101,7 @@ Note: Places and Objects can be disabled by defining the constant NO_PLACES.
 
 ### DEBUG actions
 
-Meta actions: ActionsOn, ActionsOff, **Debug**, GoNear, Pronouns, Purloin, RandomSeed, RoutinesOn, RoutinesOff, Scope, TimersOn, TimersOff, Tree.
+Meta actions: ActionsOn, ActionsOff, **Debug** *, GoNear, Pronouns, Purloin, RandomSeed, RoutinesOn, RoutinesOff, Scope, TimersOn, TimersOff, Tree.
 
 [*] The Debug action is not present in the standard library. It is used to check which objects may need the reactive attribute, when using `OPTIONAL_MANUAL_REACTIVE`.
 
