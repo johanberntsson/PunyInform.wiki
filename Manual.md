@@ -23,7 +23,7 @@ Thanks to Stefan Vogt, Jason Compton, John Wilson, Hugo Labrande, Richard Fairwe
 
 PunyInform is a library written in Inform 6 which allows authors to create text adventures/interactive fiction using the Z-machine virtual machine.
 
-The main goal of PunyInform is to allow for games which are fast and have a small memory footprint. This should make the games run well on older architectures, such as the 8 bit computers of the 1980s. Our main target is to make it suitable for games on the Commodore 64 using Ozmoo (https://github.com/johanberntsson/ozmoo)
+The main goal of PunyInform is to allow for games which are fast and have a small memory footprint. This should make the games run well on older architectures, such as the 8-bit computers of the 1980s. Our main target is to make it suitable for games on the Commodore 64 using Ozmoo (https://github.com/johanberntsson/ozmoo)
 
 PunyInform is based on the Inform 6 standard library, developed by Graham Nelson. In this document DM4 refers to the _Inform_ _Designer's Manual, 4th edition_, which is availble online at: [http://www.inform-fiction.org/manual/html/index.html](http://www.inform-fiction.org/manual/html/index.html)
 
@@ -101,11 +101,13 @@ Note: Places and Objects can be disabled by defining the constant NO_PLACES.
 
 ### DEBUG actions
 
-Meta actions: ActionsOn, ActionsOff, GoNear, Pronouns, Purloin, RandomSeed, RoutinesOn, RoutinesOff, Scope, TimersOn, TimersOff, Tree.
+Meta actions: ActionsOn, ActionsOff, **Debug**, GoNear, Pronouns, Purloin, RandomSeed, RoutinesOn, RoutinesOff, Scope, TimersOn, TimersOff, Tree.
+
+[*] The Debug action is not present in the standard library. It is used to check which objects may need the reactive attribute, when using `OPTIONAL_MANUAL_REACTIVE`.
 
 ### UNDO
 
-Defining OPTIONAL_PROVIDE_UNDO activates the 'undo' command, which can be used on interpreters that support undo. This will also make the library mention undo as an option if the player dies/loses. If DEATH_MENTION_UNDO is defined, the option to use undo is always mentioned when the game ends, even if the player has won. Note that undo is not supported in z3 games.
+Defining `OPTIONAL_PROVIDE_UNDO` activates the 'undo' command, which can be used on interpreters that support undo. This will also make the library mention undo as an option if the player dies/loses. If DEATH_MENTION_UNDO is defined, the option to use undo is always mentioned when the game ends, even if the player has won. Note that undo is not supported in z3 games.
 
 ### Implicit actions
 
@@ -168,7 +170,7 @@ Another difference is that PunyInform doesn't support the `articles` (note the s
 
 ## Plural
 
-PunyInform can handle objects which share names, as long as they don't share all names, e.g. a blue book and a red book. PunyInform does not offer support for indistinguishable objects, but it's possible to customize it enought to provide limited support even for this - see the file howto/indistinguishable.inf in the distribution. The library supports `pluralname` and the plural marking on dictionary words with the `//p` suffix.
+PunyInform can handle objects which share names, as long as they don't share all names, e.g. a blue book and a red book are okay. PunyInform does not offer support for indistinguishable objects, but it's possible to customize it enough to provide limited support even for this - see the file howto/indistinguishable.inf in the distribution. The library supports `pluralname` and the plural marking on dictionary words with the `//p` suffix.
 
 For example
 ```
@@ -854,15 +856,17 @@ PunyInform can use a set of standard abbreviations to make strings more compact.
 
 If you want to compile a game to z3 format, this is what you need to keep in mind:
 
-- A game can use no more than 30 common properties. PunyInform defines 27 common properties.
+- A z3 Z-code file can be no bigger than 128 KB.
+- A game can have no more than 255 objects (classes also count as objects). The language and the library normally defines seven objects/classes, so you can define 248 objects/classes.
+- A game can use no more than 30 common properties. PunyInform normally defines 27 common properties.
 - A game can use no more than 32 attributes. PunyInform defines 29 attributes (+1 if `OPTIONAL_SCORED` is defined, -1 if `OPTIONAL_NO_DARKNESS` is defined).
-- Arrays in common properties can only hold four values. Arrays in individual properties however, can hold 32 values.
-- When using message passing (like `MyBox.AddWeight(5)` ), no more than one argument may be passed. (In regular Inform, message passing doesn't work at all in z3.)
+- Arrays in common properties can only hold four values. Arrays in individual properties however, can hold 32 values. If you need more than four names for an object in a z3 game, you need to give it a `parse_name` routine. 
 - Routine calls can have no more than three arguments.
+- When using message passing (like `MyBox.AddWeight(5)` ), no more than one argument may be passed. (In regular Inform, message passing doesn't work at all in z3.)
 - Dynamic object creation and deletion can not be used.
-- If you need more than four names for an object in a z3 game, you need to give it a `parse_name` routine. 
 - The room name printed on the statusline is always the object name string. It can't be overridden with `short_name`. Read below for a possible workaround.
 - It is not possible to support the 'undo' verb.
+- Player input can't be re-tokenized. This is an advanced technique that is often used with non-English languages in the standard library.
 - There is no support for bold or italic text.
 - The cursor position can't be read or set. Among other things, this makes it impossible to print a menu and let the player move up and down in it with certain keys.
 - It is not possible to wait for the user to press a key, or read a single keypress - you can only read a whole line of input.
