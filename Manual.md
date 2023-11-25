@@ -1050,6 +1050,27 @@ CSPerformAction(##PutOn, 100, -Ball); ! Perform a PutOn action, with:
                                       ! second = cheap scenery object with ID 100
 ```
 
+### Reacting to actions involving cheap scenery objects
+
+Cheap scenery has a global variable called `cs_match_id`. This can be used to react to actions involving cheap scenery objects in code, e.g. in the before routine of a location. Here's sample code to react when the player tries to throw a ball at a window which has been implemented as cheap scenery:
+
+```
+Constant CS_WINDOW 100;
+
+Object DiningRoom "Dining Room"
+    with
+        description "A lovely room.",
+        cheap_scenery
+            'table' 'tables//p' "The tables are made of wood."
+            CS_WINDOW 1 'window' "It's a huge window.",
+    before [;
+        ThrowAt:
+            if(noun == Ball && second == CheapScenery && cs_match_id == CS_WINDOW)
+                "That's too risky, you could break it!";
+    ];
+```
+
+
 ### Debugging cheap scenery arrays
 
 To check for incorrect cheap scenery arrays in a game, compile it in DEBUG mode and type the verb "cstest". All cheap scenery arrays in the game will be checked, and any detected problems are printed. Note that the first element in an array is element 0, i.e. if this command reports a problem with element 1, this means it's the second element in the array.
