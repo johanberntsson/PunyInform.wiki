@@ -972,11 +972,11 @@ Example usage:
 ! Cheap Scenery IDs. Use values 100-500.
 Constant CSP_LIBRARY 100;
 
-[ SceneryReply word1 word2 routine;
+[ SceneryReply word1 word2 id_or_routine;
     ! We can check location, if we want different answers in different rooms
     ! We can also check action, and there's even an implicit switch on action,
     ! so we can do things like: Take: "You're crazy.";
-    switch(routine) {
+    switch(id_or_routine) {
     ParseNameAir:
         "You need the air to breathe, that's all.";
     CSP_LIBRARY:
