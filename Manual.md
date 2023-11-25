@@ -952,22 +952,9 @@ Before including this extension, you can define a string or routine called `Scen
 
 * If a record using `CS_PARSE_NAME` was matched, `word1` is `CS_PARSE_NAME`, `word2` is `0` and if the entry doesn't specify an ID, `id_or_routine` is the routine address. 
 
-* If the record matched starts with a number 1-99 (signaling that it has 0-9 adjectives and 1-9 nouns), `word1` is the first adjective or 0, while `word2` is the first noun.
+* If the record matched starts with a number 1-99 (signaling that it has 0-9 adjectives and 1-9 nouns), `word1` is the first adjective specified in the record or 0, while `word2` is the first noun specified in the record.
 
 * For a "normal" record, holding two dictionary words and a reaction string/routine, `word1` and `word2` hold the two dictionary words specified in the record. Note that this may not be exactly what the player typed, e.g. the player may have typed "examine water" but the words listed in the property are `'blue' 'water'`. In this case, `word1` will be 'blue' and `word2` will be 'water'. 
-
-To perform an action on a cheap scenery object in code, use `CSPerformAction`. The cheap scenery object you want to refer to must be present in the current location and have an ID. You can call this procedure in three ways:
-
-```
-CSPerformAction(##Take, 100);         ! Perform a Take action, with:
-                                      ! noun = cheap scenery object with ID 100
-CSPerformAction(##PutOn, 100, Shelf); ! Perform a PutOn action, with:
-                                      ! noun = cheap scenery object with ID 100
-                                      ! second = Shelf
-CSPerformAction(##PutOn, 100, -Ball); ! Perform a PutOn action, with:
-                                      ! noun = Ball
-                                      ! second = cheap scenery object with ID 100
-```
 
 Note: If you want to use this library extension in a Z-code version 3 game, you must NOT declare `cheap_scenery` as a common property, or it will only be able to hold one scenery object instead of ten. For z5 and z8, you can declare it as a common property if you like, or let it be an individual property. Using a common property makes for a smaller and faster game.
 
@@ -1041,6 +1028,28 @@ Object Library "The Library"
             1 'ceiling' "The ceiling is quite high up.",
     has light;
 ```
+
+### Performing actions involving cheap scenery objects
+
+To perform an action involving a cheap scenery object in code, use `CSPerformAction`. The cheap scenery object you want to refer to must be present in the current location and have an ID. The object may be in a list added using CS_ADD_LIST or CS_MAYBE_ADD_LIST. You can call this procedure in three ways: 
+
+* noun mode: Specify the action and the cheap scenery noun ID
+* noun + second mode: Specify the action, the cheap scenery noun ID and a regular object for `second`
+* reverse noun + second mode: Specify the action, the cheap scenery ID for `second` and (minus) a regular object for `noun`
+
+Examples:
+
+```
+CSPerformAction(##Take, 100);         ! Perform a Take action, with:
+                                      ! noun = cheap scenery object with ID 100
+CSPerformAction(##PutOn, 100, Shelf); ! Perform a PutOn action, with:
+                                      ! noun = cheap scenery object with ID 100
+                                      ! second = Shelf
+CSPerformAction(##PutOn, 100, -Ball); ! Perform a PutOn action, with:
+                                      ! noun = Ball
+                                      ! second = cheap scenery object with ID 100
+```
+
 ### Debugging cheap scenery arrays
 
 To check for incorrect cheap scenery arrays in a game, compile it in DEBUG mode and type the verb "cstest". All cheap scenery arrays in the game will be checked, and any detected problems are printed. Note that the first element in an array is element 0, i.e. if this command reports a problem with element 1, this means it's the second element in the array.
