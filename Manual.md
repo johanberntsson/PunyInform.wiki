@@ -933,20 +933,43 @@ This library extension provides a way to implement simple scenery objects which 
 
 (5) You can add a conditional list by specifying CS_MAYBE_ADD_LIST, a routine, an object ID and a property name. If the routine returns true, the list stored in that property of that object is added.
 
-For record types 1 and 2 above, you can also precede the record with CS_THEM. If you do, the object is considered a "them"-object by the parser, i.e. the player can type "EXAMINE DOORS. OPEN THEM". If you don't give the CS_THEM value, the object will still be considered a "them"-object if the player input that was matched contained a plural word, i.e. a word like `'books//p'`. For record type 3, the parse_name routine can set the global `parser_action = ##PluralFound` to signal that the object should be considered a "them"-object.
+For record types 1 and 2 above, you can also precede the record with an ID between 100 and 500, and/or the value CS_THEM, in this order. If you add an ID, this can be used for performing actions on this cheap scenery object using `CSPerformAction`, or to choose what to do in the `SceneryReply` routine.
 
-If what the player typed matches several cheap scenery objects, the object that matches the most words in player input is used. If it's a tie, the first of the tied matches is used.
+If you add CS_THEM, the object is considered a "them"-object by the parser, i.e. the player can type "EXAMINE DOORS. OPEN THEM". If you don't add CS_THEM, the object will still be considered a "them"-object if the player input that was matched contained a plural word, i.e. a word like `'books//p'`. For record type 3, the parse_name routine can set the global `parser_action = ##PluralFound` to signal that the object should be considered a "them"-object.
+
+If what the player typed matches several cheap scenery records, the record that matches the most words in player input is used. If it's a tie, the first of the tied matches is used.
 
 The reaction string/routine can be either:
 
 * a string to be used as the description of the object
-* a routine which will act as a `before` routine for the object - this can be used to trap the Examine action and print a dynamic description of the object, but also to react to any other actions the player may try to perform on the object.
+* a routine which will act as a `before` routine for the object - this can be used to trap the ##Examine action and print a dynamic description of the object, but also to react to any other actions the player may try to perform on the object.
+
+If you want to use the same reaction string/routine for scenery objects in several locations, declare a constant to hold that string or routine address, and refer to the constant in each location. Note that if this is a routine, you typically want to end it with `default: rfalse;` since a named routine returns true by default, which would lead it to block all actions which the routine doesn't handle.
+
+Before including this extension, you can define a string or routine called `SceneryReply`. If you do, it will be used whenever the player does something to a scenery object which isn't handled by the object. If `SceneryReply` is a string, it is printed. If it is a routine it is called. If the routine prints something, it should return true, otherwise false. The routine is called with three parameters - `word1`, `word2` and `id_or_routine`. 
+
+* If a record which has an ID was matched, `id_or_routine` is set to this ID.
+
+* If a record using `CS_PARSE_NAME` was matched, `word1` is `CS_PARSE_NAME`, `word2` is `0` and if the entry doesn't specify an ID, `id_or_routine` is the routine address. 
+
+* If the record matched starts with a number 1-99 (signaling that it has 0-9 adjectives and 1-9 nouns), `word1` is the first adjective or 0, while `word2` is the first noun.
+
+* For a "normal" record, holding two dictionary words and a reaction string/routine, `word1` and `word2` hold the two dictionary words specified in the record. Note that this may not be exactly what the player typed, e.g. the player may have typed "examine water" but the words listed in the property are `'blue' 'water'`. In this case, `word1` will be 'blue' and `word2` will be 'water'. 
+
+To perform an action on a cheap scenery object in code, use `CSPerformAction`. The cheap scenery object you want to refer to must be present in the current location and have an ID. You can call this procedure in three ways:
+
+```
+CSPerformAction(##Take, 100);         ! Perform a Take action, with:
+                                      ! noun = cheap scenery object with ID 100
+CSPerformAction(##PutOn, 100, Shelf); ! Perform a PutOn action, with:
+                                      ! noun = cheap scenery object with ID 100
+                                      ! second = Shelf
+CSPerformAction(##PutOn, 100, -Ball); ! Perform a PutOn action, with:
+                                      ! noun = Ball
+                                      ! second = cheap scenery object with ID 100
+```
 
 Note: If you want to use this library extension in a Z-code version 3 game, you must NOT declare `cheap_scenery` as a common property, or it will only be able to hold one scenery object instead of ten. For z5 and z8, you can declare it as a common property if you like, or let it be an individual property. Using a common property makes for a smaller and faster game.
-
-If you want to use the same reaction string/routine for a scenery object in several locations, declare a constant to hold that string or routine address, and refer to the constant in each location. Note that if this is a routine, you typically want to end it with `default: rfalse;` since a named routine returns true by default, which would lead it to block all actions which the routine doesn't handle.
-
-Before including this extension, you can define a string or routine called `SceneryReply`. If you do, it will be used whenever the player does something to a scenery object other than examining it. If it is a string, it is printed. If it is a routine it is called. If the routine prints something, it should return true, otherwise false. The routine is called with three parameters - `word1`, `word2` and `routine`. If a line using `CS_PARSE_NAME` was matched, `word1` is `CS_PARSE_NAME`, `word2` is `0` and `routine` is the routine address. If the routine set `cs_parse_name_id` to a non-zero value, `routine` holds this value instead of the routine address. If the line matched didn't use `CS_PARSE_NAME`, `word1` and `word2` hold the first two values of the record, typically two dictionary words. Note that this may not be exactly what the player typed, e.g. the player may have typed "examine water" but the words listed in the property are `'blue' 'water'`. In this case, `word1` will be 'blue' and `word2` will be 'water'. 
 
 Before including this extension, you can also define a string to replace the default answer, called CS_DEFAULT_MSG. This isn't terribly useful for a game programmer, as `SceneryReply` gives you a lot more power, and can be used to replace the default answer as well. However, it may come in handy for someone creating a library extension. Here's how to do it:
 
@@ -959,8 +982,8 @@ If constant `RUNTIME_ERRORS` is defined and has a value greater than 0, the exte
 Example usage:
 
 ```
-! Cheap Scenery Parse Name constants. Use values 1-600.
-Constant CSP_LIBRARY 1;
+! Cheap Scenery IDs. Use values 100-500.
+Constant CSP_LIBRARY 100;
 
 [ SceneryReply word1 word2 routine;
     ! We can check location, if we want different answers in different rooms
@@ -1006,8 +1029,7 @@ Object Library "The Library"
             4 'book' 'books' 'volume' 'volumes' BOOKDESC
             CS_THEM 'shelf' 'shelves' "They're full of books."
             CS_PARSE_NAME ParseNameAir "The air is oh so thin here."
-            CS_PARSE_NAME [ _i _w;
-                cs_parse_name_id = CSP_LIBRARY;
+            CSP_LIBRARY CS_PARSE_NAME [ _i _w;;
                 _w = NextWord();
                 if(_w == 'big') { _i++; _w = NextWord();}
                 if(_w == 'lovely') { _i++; _w = NextWord();}
