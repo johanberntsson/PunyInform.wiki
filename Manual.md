@@ -1623,6 +1623,11 @@ These variables are the same as in DM4.
 | action | |
 | actor | |
 | c_style | |
+| clr_bg | |
+| clr_fg | |
+| clr_fgstatus | |
+| clr_on | |
+| clr_fginput | |
 | consult_from | |
 | consult_words | |
 | deadflag | |
@@ -1631,11 +1636,13 @@ These variables are the same as in DM4.
 | inp1 | |
 | inp2 | |
 | inventory_stage | |
+| inventory_style | |
 | itobj | |
 | keep_silent | |
 | listing_together | |
 | location | |
 | lookmode | |
+| no_implicit_actions | |
 | notify_mode | |
 | num_words | |
 | parsed_number | |
@@ -1643,12 +1650,14 @@ These variables are the same as in DM4.
 | parser_one | |
 | parser_two | |
 | real_location | |
+| receive_action | |
 | scope_reason | TALKING_REASON is not used, see [Scope](#scope) |
 | scope_stage | |
 | score | |
 | second | |
 | special_number | |
 | the_time | |
+| themobj | |
 | verb_word | |
 | verb_wordnum | |
 | wn | |
@@ -1657,11 +1666,21 @@ These variables exist in PunyInform only.
 
 | **Variable** |
 | --- | 
+| clr_fginput | |
+| run_after_routines_msg |
+| run_after_routines_arg_1 |
+| scope_modified |
+| selected_direction |
+| selected_direction_index |
+| |
+| |
+
 
 These variables are used in the Inform standard library and are listed in DM4, but are not used in PunyInform.
 
 | **Variable** | 
 | --- | 
+| clr_bgstatus | |
 | et_flag | 
 | lm_n | 
 | lm_o |
@@ -1670,11 +1689,21 @@ These variables are used in the Inform standard library and are listed in DM4, b
 
 # Appendix E: List of Constants
 
-These constants are the same as in DM4.
+These constants are the same as in the standard library and DM4.
 
 | **Constant Name** |
 | --- |
 | AMUSING_PROVIDED | 
+| CLR_BLACK |
+| CLR_BLUE |
+| CLR_CURRENT |
+| CLR_CYAN |
+| CLR_DEFAULT |
+| CLR_GREEN |
+| CLR_MAGENTA |
+| CLR_RED |
+| CLR_WHITE |
+| CLR_YELLOW |
 | EACH_TURN_REASON |
 | GPR_FAIL | 
 | GPR_MULTIPLE | 
@@ -1704,6 +1733,8 @@ These constants are used in the Inform standard library and are listed in DM4, b
 | ANIMA_PE | 
 | ASKSCOPE_PE | 
 | CANTSEE_PE | 
+| CLR_AZURE |
+| CLR_PURPLE |
 | ELEMENTARY_TT | 
 | EXCEPT_PE | 
 | ITGONE_PE | 
@@ -1723,6 +1754,20 @@ These constants are used in the Inform standard library and are listed in DM4, b
 | USE_MODULES | 
 | VAGUE_PE | 
 | VERB_PE | 
+
+These constants exist in PunyInform only.
+
+| **Constant Name** |
+| --- | 
+| MAX_FLOATING_OBJECTS | 
+| MAX_INPUT_CHARS | 
+| MAX_INPUT_WORDS | 
+| MAX_MULTIPLE_OBJECTS | 
+| MAX_SCOPE | 
+| MAX_WHICH_OBJECTS | 
+| WIN_ALL |
+| WIN_MAIN |
+| WIN_STATUS |
 
 # Appendix F: Grammar
 
