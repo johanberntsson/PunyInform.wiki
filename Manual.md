@@ -588,11 +588,26 @@ The box statement is not available in version 3 games, and the usual menu extens
 
 ## Scope
 
-Scope in PunyInform is a list of things you can interact with. This includes things you can see in the room description, but can also include abstract concepts such as directions and discussion topics. Two library routines enable you to see what's in scope and what isn't. The first, `TestScope(obj, actor)`, simply returns true or false according to whether or not `obj` is in scope. The second is `LoopOverScope(routine, actor)` and calls the given routine for each object in scope. In each case the `actor` given is optional, and if it's omitted, scope is worked out for the player as usual.
+Scope in PunyInform is a list of things the player or another actor can interact with. This includes things you can see in the room description, but can also include abstract concepts such as directions and discussion topics. Two library routines enable you to see what's in scope and what isn't. The first, `TestScope(obj, actor)`, simply returns true or false according to whether or not `obj` is in scope. The second is `LoopOverScope(routine, actor)` and calls the given routine for each object in scope. In each case the `actor` given is optional, and if it's omitted, scope is worked out for the player as usual.
 
 The routines ScopeCeiling, LoopOverScope, ScopeWithin and TestScope are implemented as described in DM4. The `ObjectIsUntouchable(obj, flag)` routine returns true if the `obj` is untouchable from the player's point of view. If `flag` is true, then the routine never writes anything and only returns true or false to say if the object was untouchable or not. If `flag` is false, the routine will also write messages like "You can't because ... is in the way." when a problem was found.
 
-The standard Inform parser uses a number of internal scope variables that are not used in PunyInform, including `scope_reason`. Code that relies on these variables has to be rewritten. However, `scope_stage` is supported and is used when the `scope` grammar token is used, so constructs like the code fragment below work as described in DM4.
+You can use the `InScope` entry point routine to affect what's in scope. It works as documented in DM4, except that TALKING_REASON is never used. Instead, PARSING_REASON is used even when figuring out what actors/objects you can talk to. Also, note that PunyInform tries to avoid figuring out what's in scope as much as possible, for performance reasons. Thus, to make sure `InScope` will actually get a chance to affect scope, you need to provide a routine called `ForceScopeUpdate` which should return true only when you want to force the library to update scope. Use this wisely to limit the forced scope updates as much as possible. E.g. if you want to allow the player to talk to an object called Hal when the player is on the bridge, you might add these routines before including "puny.h":
+
+```
+[ ForceScopeUpdate;
+  if(location == Bridge && scope_reason == PARSING_REASON)
+    rtrue;
+  rfalse;
+];
+
+[ InScope;
+  if(location == Bridge && scope_reason == PARSING_REASON)
+    PlaceInScope(Hal);
+];
+```
+
+The `scope_stage` global variable is supported and is used when the `scope` grammar token is used, so constructs like the code fragment below work as described in DM4.
 
 ```
 Object questions "questions";
@@ -1419,7 +1434,7 @@ These entry point routines are supported by PunyInform, as described in the DM4.
 | GamePostRoutine | |
 | GamePreRoutine | |
 | Initialise | Mandatory. |
-| InScope | The `et_flag` isn't supported. |
+| InScope | The `et_flag` isn't supported. Also see ForceScopeUpdate. |
 | LookRoutine | |
 | NewRoom | |
 | ParseNoun | Unlike in the standard library, this is called _before_ the `parse_name` property. |
@@ -1445,6 +1460,7 @@ These entry point routines are supported by PunyInform, but not by the standard 
 | ChooseObjectsFinal | See [ChooseObjectsFinal](#chooseobjectsfinal) |
 | DebugParseNameObject | See [DebugParseNameObject](#debugparsenameobject) |
 | DisallowTakeAnimate | See [Animate Objects](#animate-objects)|
+| ForceScopeUpdate | See [Scope](#scope)|
 | LibraryMessages | See [Library Messages and Customization](#library-messages-and-customization)|
 
 ## Additional Public Routines
@@ -1602,39 +1618,40 @@ These attributes are used in PunyInform but not in the Inform standard library.
 
 These variables are the same as in DM4.
 
-| **Variable** |
-| --- |
-| action | 
-| actor | 
-| c_style | 
-| consult_from | 
-| consult_words | 
-| deadflag | 
-| herobj | 
-| himobj | 
-| inp1 | 
-| inp2 | 
-| inventory_stage | 
-| itobj | 
-| keep_silent | 
-| listing_together | 
-| location | 
-| lookmode | 
-| notify_mode | 
-| num_words | 
-| parsed_number | 
-| parser_action | 
-| parser_one | 
-| parser_two | 
-| real_location | 
-| scope_stage | 
-| score | 
-| second | 
-| special_number | 
-| the_time | 
-| verb_word | 
-| verb_wordnum | 
-| wn | 
+| **Variable** | **Comment** |
+| --- | --- |
+| action | |
+| actor | |
+| c_style | |
+| consult_from | |
+| consult_words | |
+| deadflag | |
+| herobj | |
+| himobj | |
+| inp1 | |
+| inp2 | |
+| inventory_stage | |
+| itobj | |
+| keep_silent | |
+| listing_together | |
+| location | |
+| lookmode | |
+| notify_mode | |
+| num_words | |
+| parsed_number | |
+| parser_action | |
+| parser_one | |
+| parser_two | |
+| real_location | |
+| scope_reason | TALKING_REASON is not used, see [Scope](#scope) |
+| scope_stage | |
+| score | |
+| second | |
+| special_number | |
+| the_time | |
+| verb_word | |
+| verb_wordnum | |
+| wn | |
 
 These variables exist in PunyInform only.
 
@@ -1648,7 +1665,6 @@ These variables are used in the Inform standard library and are listed in DM4, b
 | et_flag | 
 | lm_n | 
 | lm_o |
-| scope_reason | 
 | standard_interpreter | 
 | vague_object | 
 
@@ -1659,21 +1675,27 @@ These constants are the same as in DM4.
 | **Constant Name** |
 | --- |
 | AMUSING_PROVIDED | 
+| EACH_TURN_REASON |
 | GPR_FAIL | 
 | GPR_MULTIPLE | 
 | GPR_NUMBER | 
 | GPR_PREPOSITION | 
 | GPR_REPARSE | 
 | Headline | 
+| LOOPOVERSCOPE_REASON |
 | MAX_CARRIED | 
 | MAX_SCORE | 
 | MAX_TIMERS | 
 | NUMBER_TASKS | 
 | OBJECT_SCORE | 
+| PARSING_REASON |
+| REACT_AFTER_REASON |
+| REACT_BEFORE_REASON |
 | ROOM_SCORE | 
 | SACK_OBJECT | 
 | Story | 
 | TASKS_PROVIDED | 
+| TESTSCOPE_REASON |
 
 These constants are used in the Inform standard library and are listed in DM4, but are not used in PunyInform. Most of them are parser specific for the standard lib, and the PunyInform parser works differently.
 
@@ -1682,25 +1704,19 @@ These constants are used in the Inform standard library and are listed in DM4, b
 | ANIMA_PE | 
 | ASKSCOPE_PE | 
 | CANTSEE_PE | 
-| EACHTURN_REASON | 
 | ELEMENTARY_TT | 
 | EXCEPT_PE | 
 | ITGONE_PE | 
 | JUNKAFTER_PE | 
-| LOOPOVERSCOPE_REASON | 
 | MMULTI_PE | 
 | MULTI_PE | 
 | NOTHELD_PE | 
 | NOTHING_PE | 
 | NUMBER_PE | 
-| PARSING_REASON | 
-| REACT_AFTER_REASON | 
-| REACT_BEFORE_REASON | 
 | SCENERY_PE | 
 | SCOPE_TT | 
 | STUCK_PE | 
 | TALKING_REASON | 
-| TESTSCOPE_REASON | 
 | TOOFEW_PE | 
 | TOOLIT_PE | 
 | UPTO_PE | 
