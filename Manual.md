@@ -592,15 +592,9 @@ Scope in PunyInform is a list of things the player or another actor can interact
 
 The routines ScopeCeiling, LoopOverScope, ScopeWithin and TestScope are implemented as described in DM4. The `ObjectIsUntouchable(obj, flag)` routine returns true if the `obj` is untouchable from the player's point of view. If `flag` is true, then the routine never writes anything and only returns true or false to say if the object was untouchable or not. If `flag` is false, the routine will also write messages like "You can't because ... is in the way." when a problem was found.
 
-You can use the `InScope` entry point routine to affect what's in scope. In this routine, you typically want to use the `scope_reason` global variable to affect scope only as needed. It works as documented in DM4, except that `scope_reason` will never have the value `TALKING_REASON`. Instead, the value `PARSING_REASON` is used even when figuring out what actors/objects you can talk to. Also, note that PunyInform tries to avoid figuring out what's in scope as much as possible, for performance reasons. Thus, to make sure `InScope` will actually get a chance to affect scope, you need to provide a routine called `ForceScopeUpdate` which should return true only when you want to force the library to update scope. Use this wisely to limit the forced scope updates as much as possible. E.g. if you want to allow the player to talk to an object called Hal when the player is on the bridge, you might add these routines before including "puny.h":
+You can use the `InScope` entry point routine to affect what's in scope. In this routine, you typically want to use the `scope_reason` global variable to affect scope only as needed. It works as documented in DM4, except that `scope_reason` will never have the value `TALKING_REASON`. Instead, the value `PARSING_REASON` is used even when figuring out what actors/objects you can talk to. E.g. if you want to allow the player to talk to an object called Hal when the player is on the bridge, you might add this routine before including "puny.h":
 
 ```
-[ ForceScopeUpdate;
-  if(location == Bridge && scope_reason == PARSING_REASON)
-    rtrue;
-  rfalse;
-];
-
 [ InScope;
   if(location == Bridge && scope_reason == PARSING_REASON)
     PlaceInScope(Hal);
@@ -1434,7 +1428,7 @@ These entry point routines are supported by PunyInform, as described in the DM4.
 | GamePostRoutine | |
 | GamePreRoutine | |
 | Initialise | Mandatory. |
-| InScope | The `et_flag` isn't supported. Also see ForceScopeUpdate. |
+| InScope | The `et_flag` isn't supported. |
 | LookRoutine | |
 | NewRoom | |
 | ParseNoun | Unlike in the standard library, this is called _before_ the `parse_name` property. |
@@ -1460,7 +1454,6 @@ These entry point routines are supported by PunyInform, but not by the standard 
 | ChooseObjectsFinal | See [ChooseObjectsFinal](#chooseobjectsfinal) |
 | DebugParseNameObject | See [DebugParseNameObject](#debugparsenameobject) |
 | DisallowTakeAnimate | See [Animate Objects](#animate-objects)|
-| ForceScopeUpdate | See [Scope](#scope)|
 | LibraryMessages | See [Library Messages and Customization](#library-messages-and-customization)|
 
 ## Additional Public Routines
