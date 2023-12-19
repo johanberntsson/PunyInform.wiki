@@ -594,6 +594,8 @@ The routines ScopeCeiling, LoopOverScope, ScopeWithin and TestScope are implemen
 
 You can use the `InScope` entry point routine to affect what's in scope. In this routine, you typically want to use the `scope_reason` global variable to affect scope only as needed. It works as documented in DM4, except that `scope_reason` will never have the value `TALKING_REASON`. Instead, the value `PARSING_REASON` is used even when figuring out what actors/objects you can talk to. E.g. if you want to allow the player to talk to an object called Hal when the player is on the bridge, you might add this routine before including "puny.h":
 
+PunyInform tries not to update scope more often than absolutely necessary, as this is costly. This means most of the time, a cached copy of what's in scope is used, rather than figuring it out again. Due to this, you should never use the `scope_reason` variable in an `add_to_scope` routine. Even if you test it, and it seems to work, there are probably scenarios that you haven't tested that will make it break. If you make a change in the world which doesn't directly affect what's in scope, but you know that a certain `add_to_scope` routine needs to be run again, you can set `scope_modified = true;` to force a scope update.
+
 ```
 [ InScope;
   if(location == Bridge && scope_reason == PARSING_REASON)
@@ -624,7 +626,7 @@ Verb 'what' * 'is'/'was' scope=QueryTopic -> Query;
 
 ### Manual Scope (updates)
 
-Normally, PunyInform updates the scope when a turn starts, before the `after` routines are run, before the timers and daemons are run, and before `each_turn` routines are run. To get the best possible performance, you can switch to manual scope updates. You do this by defining the constant `OPTIONAL_MANUAL_SCOPE`. With manual scope enabled, scope is only updated when the program signals that an update may be needed. You signal this by setting the variable `scope_modified` to `true`. A simple rule is to do this anytime you use `move` or `remove` or you alter any of the attributes `open`, `transparent`, `light`. This is already in place in the `PlayerTo` routine as well as in the action routines for ##Open, ##Close etc. Sample usage:
+Normally, PunyInform updates the scope one or more times during parsing, and when it needs to check if any objects provide `react_before` or `react_after` or `each_turn`. If the library hasn't done anything that affects scope, and it hasn't executed any user-supplied code since the last time scope was updated, the cached copy of what's in scope is used. Of course, a lot of user-supplied code (e.g. `before`-routines) don't actually change what's in scope, but the library doesn't know which code affects scope and which code doesn't. To get the best possible performance, you can switch to manual scope updates. You do this by defining the constant `OPTIONAL_MANUAL_SCOPE`. With manual scope enabled, scope is only updated when the program signals that an update may be needed. You signal this by setting the variable `scope_modified` to `true`. A simple rule is to do this anytime you use `move` or `remove` or you alter any of the attributes `open`, `transparent`, `light`. This is already in place in the `PlayerTo` routine as well as in the action routines for ##Open, ##Close etc. Sample usage:
 
 ```
 Object Teleporter "teleporter"
