@@ -594,7 +594,9 @@ The routines ScopeCeiling, LoopOverScope, ScopeWithin and TestScope are implemen
 
 You can use the `InScope` entry point routine to affect what's in scope. In this routine, you typically want to use the `scope_reason` global variable to affect scope only as needed. It works as documented in DM4, except that `scope_reason` will never have the value `TALKING_REASON`. Instead, the value `PARSING_REASON` is used even when figuring out what actors/objects you can talk to. E.g. if you want to allow the player to talk to an object called Hal when the player is on the bridge, you might add this routine before including "puny.h":
 
-PunyInform tries not to update scope more often than absolutely necessary, as this is costly. This means most of the time, a cached copy of what's in scope is used, rather than figuring it out again. Due to this, you should never use the `scope_reason` variable in an `add_to_scope` routine. Even if you test it, and it seems to work, there are probably scenarios that you haven't tested that will make it break. If you make a change in the world which doesn't directly affect what's in scope, but you know that a certain `add_to_scope` routine needs to be run again, you can set `scope_modified = true;` to force a scope update.
+PunyInform tries not to update scope more often than absolutely necessary, as this is costly. This means most of the time, a cached copy of what's in scope is used, rather than figuring it out again. Due to this, you should never use the `scope_reason` variable in an `add_to_scope` routine. Even if you test it, and it seems to work, there are probably scenarios that you haven't tested that will make it break. The `InScope` routine is a different story - it is always consulted before deciding whether to use a cached scope copy, so you can safely use `scope_reason` in the `InScope` routine. 
+
+If you make a change in the game world which doesn't directly affect what's in scope, but you know that a certain `add_to_scope` routine needs to be run again, you can set `scope_modified = true;` to force a scope update.
 
 ```
 [ InScope;
