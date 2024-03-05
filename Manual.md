@@ -149,11 +149,11 @@ If you have defined `OPTIONAL_MANUAL_SCOPE` and you do something in code which m
 
 ## Animate objects
 
-If you want to allow the player to take certain animate objects, you can add an entry point routine called DisallowTakeAnimate and have it return false if noun is one of those objects. I.e:
+If you want to allow the player to take certain animate objects, you can add an entry point routine called DisallowTakeAnimate which accepts one parameter and have it return false if the parameter value is one of those objects. I.e:
 
 ```
-[ DisallowTakeAnimate;
-    if (noun ofclass Puppy) rfalse;
+[ DisallowTakeAnimate p_object;
+    if (p_object ofclass Puppy) rfalse;
 ];
 ```
 
