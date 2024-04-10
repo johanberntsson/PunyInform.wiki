@@ -1265,7 +1265,9 @@ You can customize the following messages by defining them as strings or routines
 * `TM_MSG_EXIT` - The message printed when the player chooses to end the conversation.
 * `TM_MSG_NO_TOPICS` - The message to tell the player they can't talk to the person now, since there are no active topics.
 * `TM_MSG_EXIT_OPTION` - The text for the option to leave the conversation.
-* `TM_MSG_PAGE_OPTION` - The text to indicate that N can be used to see the next page of options.
+* `TM_MSG_PAGE_OPTION` (z5 only) - The text to indicate that N can be used to see the next page of options.
+* `TM_MSG_EXIT_OPTION_SHORT` (z5 only) - The text for the option to leave the conversation, for screens with less than 40 columns.
+* `TM_MSG_PAGE_OPTION_SHORT` (z5 only) - The text to indicate that N can be used to see the next page of options, for screens with less than 40 columns.
 
 You can also decide exactly how a line is printed, including the printing of name of the actor saying the line, by defining a routine called `TMPrintLine` before including the extension. To do this, it's easiest to copy this routine from ext_talk_menu.h and use that as a starting point. Note that you don't need to use the `Replace` directive.
 
