@@ -791,7 +791,7 @@ These customizations are described in detail in the following sections.
 
 ### Optionals
 
-The optional parts of PunyLib can be enabled with these constants:
+The optional parts of PunyInform can be enabled with these constants:
 
 | **Option** | **Bytes** | **Comment** |
 | ---|-|---- |
