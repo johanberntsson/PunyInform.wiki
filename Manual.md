@@ -137,6 +137,8 @@ PunyInform uses a few tricks to make action routines more compact:
 
 Note that you can do both of the above in the same action routine. The message number you return is printed first, then the after routines are run. Also note that a message number can be a constant holding a string, or a message number > 1000 that you invented and which your own `LibraryMessages` routine will print.
 
+When writing your own action routine, you are responsible for setting `scope_modified = true;` whenever you do something which may change what's in scope, regardless if you're using `OPTIONAL_MANUAL_SCOPE` or not.
+
 ### Calling action routines
 
 Due to the special handling described in [Writing action routines](#writing-action-routines), you are adviced never to call action routines directly, e.g. instead of doing `LookSub();`, you're better off doing `<Look>;`, as this will ensure before- and after-routines are run as per the normal rules, and any messages the routine means to print will be printed.
@@ -145,7 +147,10 @@ Due to the special handling described in [Writing action routines](#writing-acti
 
 If you move an object into the player's possession in your own code, like `move Screwdriver to player;`, you should always do `update_moved = true;`. This is necessary to have PunyInform update the `moved` attribute and, when applicable, score points for the object being picked up. If you issue a ##Take action or some action that does an implicit take, you don't need to bother with this.
 
-If you have defined `OPTIONAL_MANUAL_SCOPE` and you do something in code which may affect scope (Essentially what the player can see), you need to do `scope_modified = true;`. As a rule of thumb, do this whenever you move an object using `move` or `remove` or you give or remove any of the attributes `open`, `transparent` and `light` for an object. Library routines like PlayerTo and all action routines do this whenever they do any of this.
+If you have defined `OPTIONAL_MANUAL_SCOPE` and you do something in code which may affect scope (Essentially what the player can see), you need to do `scope_modified = true;`. As a rule of thumb, do this whenever you move an object using `move` or `remove` or you give or remove any of the attributes `open`, `transparent` and `light` for an object (as this may make previously invisible objects visible to the player, and vice versa). Library routines like PlayerTo and all action routines do this whenever they do any of this. 
+
+Note that when writing your own action routines, you are responsible for setting `scope_modified = true;` whenever you do something which may change what's in scope, regardless if you're using `OPTIONAL_MANUAL_SCOPE` or not.
+
 
 ## Animate objects
 
@@ -629,7 +634,7 @@ Verb 'what' * 'is'/'was' scope=QueryTopic -> Query;
 
 ### Manual Scope (updates)
 
-Normally, PunyInform updates the scope one or more times during parsing, and when it needs to check if any objects provide `react_before` or `react_after` or `each_turn`. If the library hasn't done anything that affects scope, and it hasn't executed any user-supplied code since the last time scope was updated, the cached copy of what's in scope is used. Of course, a lot of user-supplied code (e.g. `before`-routines) don't actually change what's in scope, but the library doesn't know which code affects scope and which code doesn't. To get the best possible performance, you can switch to manual scope updates. You do this by defining the constant `OPTIONAL_MANUAL_SCOPE`. With manual scope enabled, scope is only updated when the program signals that an update may be needed. You signal this by setting the variable `scope_modified` to `true`. A simple rule is to do this anytime you use `move` or `remove` or you alter any of the attributes `open`, `transparent`, `light`. This is already in place in the `PlayerTo` routine as well as in the action routines for ##Open, ##Close etc. Sample usage:
+Normally, PunyInform updates the scope one or more times during parsing, and when it needs to check if any objects provide `react_before` or `react_after` or `each_turn`. If the library hasn't done anything that affects scope, and it hasn't executed any user-supplied code since the last time scope was updated, the cached copy of what's in scope is used. Of course, a lot of user-supplied code (e.g. `before`-routines) don't actually change what's in scope, but the library doesn't know which code affects scope and which code doesn't. To get the best possible performance, you can switch to manual scope updates. You do this by defining the constant `OPTIONAL_MANUAL_SCOPE`. With manual scope enabled, scope is only updated when the program signals that an update may be needed. You signal this by setting the variable `scope_modified` to `true`. A simple rule is to do this anytime you use `move` or `remove` or you alter any of the attributes `open`, `transparent`, `light` (as this may make previously invisible objects visible to the player, and vice versa). This is already in place in the `PlayerTo` routine as well as in the action routines for ##Open, ##Close etc. Sample usage:
 
 ```
 Object Teleporter "teleporter"
