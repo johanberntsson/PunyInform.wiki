@@ -828,7 +828,7 @@ The optional parts of PunyInform can be enabled with these constants:
 | | | |
 | OPTIONAL_LIST_ TOGETHER | 598 | Support the list_together property for grouping similar objects in lists. See [list_together and LanguageNumber](#list_together-and-LanguageNumber) for some notes on usage. |
 | | | |
-| OPTIONAL_MANUAL_ REACTIVE | -44 | Leave it to the author to set the `reactive` attribute, for faster game start. See [The reactive attribute](#the-reactive-attribute) for instructions on how to use it. |
+| OPTIONAL_MANUAL_ REACTIVE | -42 | Leave it to the author to set the `reactive` attribute, for faster game start. See [The reactive attribute](#the-reactive-attribute) for instructions on how to use it. |
 | | | |
 | OPTIONAL_MANUAL_ SCOPE | -4 | Let the game code say when scope needs to be updated, for better performance. See [Manual Scope](#manual-scope-updates) for instructions on how to use it. |
 | | | |
