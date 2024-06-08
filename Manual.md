@@ -814,6 +814,8 @@ The optional parts of PunyInform can be enabled with these constants:
 | | | |
 | OPTIONAL_ LANGUAGE_NUMBER | 168 | Add the routine `LanguageNumber(n)` to print a number with words, taking `DIALECT_US` into account. Can be used with `OPTIONAL_LIST_TOGETHER`. See [list_together and LanguageNumber](#list_together-and-LanguageNumber) for some notes on this.|
 | | | |
+| OPTIONAL_NON_ FLASHING_STATUSLINE | -44 | Use an alternate statutsline routine for z5, which doesn't fill the statusline with reverse spaces before printing the statusline information. This alternate version is slightly faster, but it's not compatible with some old interpreters (MaxZip on MacOS and Infocom's interpreter for Amiga, maybe others as well.)|
+| | | |
 | OPTIONAL_ EXTENDED_ METAVERBS | 794 | Add a set of less important, but nice to have, meta verbs to the grammar. |
 | | | |
 | OPTIONAL_ EXTENDED_ VERBSET | 1532 | Add a set of less important, but nice to have, verbs to the grammar. |
@@ -834,7 +836,7 @@ The optional parts of PunyInform can be enabled with these constants:
 | | | |
 | OPTIONAL_MANUAL_ SCOPE_BOOST | 30 | Look for opportunities to skip checking `react_before`, `react_after` and `each_turn`. See [Manual Scope Boost](#manual-scope-boost) for instructions on how to use it. |
 | | | |
-| OPTIONAL_NO_ DARKNESS | -322 | Skip support for light and darkness - there is always light everywhere. Unlike the other optionals, this one makes the game smaller. Also, it stops the library from defining the `light` attribute. |
+| OPTIONAL_NO_ DARKNESS | -322 | Skip support for light and darkness - there is always light everywhere. Unlike most of the optionals, this one makes the game smaller. Also, it stops the library from defining the `light` attribute. |
 | | | |
 | OPTIONAL_ORDERED_ TIMERS | 100 | Lets you assign an order number (property `timer_order`, default = 100) to each timer or daemon, defining the order of execution - low numbers execute early. |
 | | | |
