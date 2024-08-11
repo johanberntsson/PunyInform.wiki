@@ -1,7 +1,7 @@
 TABLE OF CONTENTS
 
 * [Introduction](Manual#introduction)
-* [Comparison with the Inform Standard Library](Manual#comparison-with-the-inform-6-standard-library)
+* [Comparison with the Inform 6 Standard Library](Manual#comparison-with-the-inform-6-standard-library)
   * [Getting Started](Manual#getting-started)
   * [Actions](Manual#actions)
     * [The Basic Actions](Manual#the-basic-actions)
