@@ -33,6 +33,7 @@ TABLE OF CONTENTS
   * [Look](Manual#look)
   * [Box Statements and Menus](Manual#box-statements-and-menus)
   * [Scope](Manual#scope)
+    * [Scope Routines](Manual#scope-routines)
     * [Manual Scope Updates](Manual#manual-scope-updates)
     * [Manual Scope Boost](Manual#manual-scope-boost)
   * [Replacing the Player Object](Manual#replacing-the-player-object)
