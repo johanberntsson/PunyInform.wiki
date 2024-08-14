@@ -153,6 +153,17 @@ If you have defined `OPTIONAL_MANUAL_SCOPE` and you do something in code which m
 
 Note that when writing your own action routines, you are responsible for setting `scope_modified = true;` whenever you do something which may change what's in scope, regardless if you're using `OPTIONAL_MANUAL_SCOPE` or not.
 
+## Floating Objects
+
+Just like the Inform 6 library, PunyInform expects the found_in property to hold either a routine or an array of values. If it's an array of values, each value can be either:
+
+(a) a room, meaning the floating object is present if `location` is this room
+(b) a non-room object, meaning that the floating object is present if the parent of the non-room object is `location`
+(c) a class, meaning that the floating object is present if `location` belongs to this class
+
+The modern-day Inform 6 library supports all of these cases, but DM4 doesn't mention case (c) above.
+
+Also, just like the Inform 6 library, giving a floating object the attribute `absent` overrides all of this and makes the object non-present in all rooms.
 
 ## Animate objects
 
