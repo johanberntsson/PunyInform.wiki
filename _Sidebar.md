@@ -37,7 +37,6 @@ TABLE OF CONTENTS
     * [Manual Scope Updates](Manual#manual-scope-updates)
     * [Manual Scope Boost](Manual#manual-scope-boost)
   * [Parser](Manual#parser)
-    * [Implicit Actions](Manual#implicit-actions)
     * [ChooseObjectsFinal](Manual#chooseobjectsfinal)
     * [ParseToken](Manual#parsetoken)
   * [Colours](Manual#colours)
