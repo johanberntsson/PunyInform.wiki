@@ -20,7 +20,6 @@ TABLE OF CONTENTS
   * [Printing the Contents of an Object](Manual#printing-the-contents-of-an-object)
   * [Giving Orders](Manual#giving-orders)
   * [Changing the Player](Manual#changing-the-player)
-  * [Replacing the Player Object](Manual#replacing-the-player-object)
   * [Capacity](Manual#capacity)
   * [Doors](Manual#doors)
   * [Daemons and Timers](Manual#daemons-and-timers)
