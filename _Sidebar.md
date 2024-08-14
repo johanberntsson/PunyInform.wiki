@@ -22,6 +22,8 @@ TABLE OF CONTENTS
   * [Changing the Player](Manual#changing-the-player)
   * [Capacity](Manual#capacity)
   * [Doors](Manual#doors)
+    * [Simple Doors](Manual#simple-doors)
+    * [The with_key property](Manual#the-with_key-property)
   * [Daemons and Timers](Manual#daemons-and-timers)
   * [The reactive attribute](Manual#the-reactive-attribute)
   * [Statusline](Manual#statusline)
