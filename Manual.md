@@ -522,11 +522,11 @@ Each fake direction object is just a constant. PunyInform recognizes these const
 
 Note that `AllowPushDir` isn't supported. See the pushdir.inf file in the howto folder for an example on how to implement pushing in PunyInform.
 
-### Disabling directions
+### Disabling Directions
 
 If you (perhaps temporarily) don't want the game to recognize the standard directions, you can set the global variable `normal_directions_enabled` to false.
 
-### Ship directions
+### Ship Directions
 
 If you define the constant `OPTIONAL_SHIP_DIRECTIONS`, the parser will recognize 'fore' and 'f' as synonyms for north, 'aft' and 'a' as synonyms for south, 'port' and 'p' as synonyms for west, and 'starboard' and 'sb' as synonyms for east.
 
@@ -569,7 +569,7 @@ If the PunyInform library does something that may affect scope, e.g. moves the p
 
 If you write an action routine of your own, or a property routine for your own use, which the library is unaware of, you too need to set `scope_modified` as appropriate, e.g. if you write the action routine PaintSub, which may cause a transparent container to lose its transparency, the action routine must set `scope_modified` when this happens.
 
-### Scope routines
+### Scope Routines
 
 The routines ScopeCeiling, LoopOverScope, ScopeWithin, TestScope and ObjectIsUntouchable are implemented as described in DM4.
 
