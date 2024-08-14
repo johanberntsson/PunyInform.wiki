@@ -145,7 +145,7 @@ When writing your own action routine, you are responsible for setting `scope_mod
 
 Due to the special handling described in [Writing action routines](#writing-action-routines), you are adviced never to call action routines directly, e.g. instead of doing `LookSub();`, you're better off doing `<Look>;`, as this will ensure before- and after-routines are run as per the normal rules, and any messages the routine means to print will be printed.
 
-## Moving objects
+## Moving Objects
 
 If you move an object into the player's possession in your own code, like `move Screwdriver to player;`, you should always do `update_moved = true;`. This is necessary to have PunyInform update the `moved` attribute and, when applicable, score points for the object being picked up. If you issue a ##Take action or some action that does an implicit take, you don't need to bother with this.
 
@@ -165,7 +165,7 @@ The modern-day Inform 6 library supports all of these cases, but DM4 doesn't men
 
 Also, just like the Inform 6 library, giving a floating object the attribute `absent` overrides all of this and makes the object non-present in all rooms.
 
-## Animate objects
+## Animate Objects
 
 If you want to allow the player to take certain animate objects, you can add an entry point routine called DisallowTakeAnimate which accepts one parameter and have it return false if the parameter value is one of those objects. I.e:
 
