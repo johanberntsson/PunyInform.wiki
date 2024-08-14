@@ -157,9 +157,9 @@ Note that when writing your own action routines, you are responsible for setting
 
 Just like the Inform 6 library, PunyInform expects the found_in property to hold either a routine or an array of values. If it's an array of values, each value can be either:
 
-(a) a room, meaning the floating object is present if `location` is this room
-(b) a non-room object, meaning that the floating object is present if the parent of the non-room object is `location`
-(c) a class, meaning that the floating object is present if `location` belongs to this class
+a) a room, meaning the floating object is present if `location` is this room
+a) a non-room object, meaning that the floating object is present if the parent of the non-room object is `location`
+a) a class, meaning that the floating object is present if `location` belongs to this class
 
 The modern-day Inform 6 library supports all of these cases, but DM4 doesn't mention case (c) above.
 
