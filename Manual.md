@@ -302,11 +302,7 @@ When giving an order to an non-player character, for example "john, give me the 
 
 ## Changing the Player
 
-A PunyInform game by default defines an object `selfobj` representing the player, and sets the `player` variable to this object, but the game author can define their own customized player object, or even switch player objects mid-game. By setting `CUSTOM_PLAYER_OBJECT` to an object, the game will set `player` to this object instead. For an example on how to switch `player` mid-game, see the change_player.inf file in the howto folder.
-
-## Replacing the Player Object
-
-If you want to define your own player object, you can do so, and define the constant `CUSTOM_PLAYER_OBJECT`, setting it to the object ID of the player object you created. The library will then refrain from creating the default player object (`selfobj`).
+A PunyInform game by default defines an object `selfobj` representing the player, and sets the `player` variable to this object, but the game author can define their own customized player object, or even switch player objects mid-game. By setting `CUSTOM_PLAYER_OBJECT` to an object, the game will set `player` to this object instead, and never create the default player object. For an example on how to switch `player` mid-game, see the change_player.inf file in the howto folder.
 
 ## Capacity
 
