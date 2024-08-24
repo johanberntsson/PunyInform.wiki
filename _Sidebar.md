@@ -10,6 +10,7 @@ TABLE OF CONTENTS
     * [DEBUG Actions](Manual#debug-actions)
     * [UNDO](Manual#undo)
     * [Implicit Actions](Manual#implicit-actions)
+    * [Detecting Implicit Actions](Manual#detecting-implicit-actions)
     * [Writing Action Routines](Manual#writing-action-routines)
     * [Calling Action Routines](Manual#calling-action-routines)
   * [Moving Objects](Manual#moving-objects)
