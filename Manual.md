@@ -133,7 +133,7 @@ The game can turn off all implicit actions by setting `no_implicit_actions = tru
 
 The library can generate implicit actions, as described above. This can even happen in two different circumstances - when the parser encounters a HELD token and the matched object isn't held, or when an action has been issued and the action routine decides to try to pick up an object or take off a worn object. Additionally, user code can also generate actions, e.g. `<<Take Ball>>;`. PunyInform has a mechanism to help decide if the action currently being processed was issued by the parser (based on player input), if it's an implicit action issued by the parser, or an action issued by an action routine, a before rule etc.
 
-This is done with four global variables:
+This is done with five global variables:
 
 ```
 action_to_be
@@ -144,7 +144,7 @@ input_direction
 ```
 
 * While the parser is working out what the player means to say, `input_action` is set to a value < 0.
-* `action_to_be` is initially set to -1 when the parser starts its work.
+* `action_to_be` is initially set to -1, when the parser starts its work.
 * When the parser has come far enough to consider different grammar lines, `action_to_be` is set to the currently considered action (a value >= 0).
 * When the parser is ready to issue the action the player seems to intend, `action_to_be` is once again set to a value < 0, and `input_action`, `input_noun`, `input_second` and `input_direction` are set to the values of `action`, `noun`, `second` and `selected_direction` respectively.
 
