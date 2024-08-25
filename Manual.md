@@ -389,7 +389,7 @@ Object -> BlueDoor "blue door"
 
 Note: `OPTIONAL_SIMPLE_DOORS` adds 86 bytes to the library size, but it saves 22 bytes per door which uses both of the features. So if you use these features for at least four doors, they save space.
 
-### DoorTo and DoorDir routines
+### DoorTo and DoorDir Routines
 
 With the inclusion of Simple Doors, it becomes harder for game authors to figure out where a certain door leads, or in which direction it lies. To help with this, the library provides two new routines:
 
