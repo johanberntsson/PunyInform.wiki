@@ -389,6 +389,15 @@ Object -> BlueDoor "blue door"
 
 Note: `OPTIONAL_SIMPLE_DOORS` adds 86 bytes to the library size, but it saves 22 bytes per door which uses both of the features. So if you use these features for at least four doors, they save space.
 
+### DoorTo and DoorDir routines
+
+With the inclusion of Simple Doors, it becomes harder for game authors to figure out where a certain door leads, or in which direction it lies. To help with this, the library provides two new routines:
+
+* `DoorTo(door_object)`: returns the object number of the room on the other side of the door, or 1 if a door_to routine was encountered, and the routine returned 1, meaning the routine printed a reply saying why it's not possible to go through the door.
+* `DoorDir(door_object)`: returns the direction in which the door lies.
+
+These routines work for regular doors as well as simple doors. 
+
 ### The with_key Property
 
 Just as in the standard library, you can use the `with_key` property to say which key fits the lock for a lockable object. As an alternative to specifying an object as a value, PunyInform allows you to specify a routine. The routine should return false or the object id of the key that fits the lock. When this routine is called, `second` holds the object currently being considered as a key. This can be used to allow multiple keys fit a lock. Example:
@@ -403,6 +412,8 @@ Object RedDoor "red door"
         ...
     has static door lockable locked; 
 ```
+
+Note: Of course PunyInform also supports the standard way of using `with_key`, like: `with_key RedKey,`
 
 ## Daemons and Timers
 
