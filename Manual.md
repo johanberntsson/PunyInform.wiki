@@ -9,7 +9,7 @@ usepackage{longtable}\setlength{\LTleft}{2em}
 
 _An Inform library for writing compact and fast text adventures._
 
-Version 5.5, 8 June 2024
+Version 5.6, 25 August 2024
 
 &nbsp;
 
