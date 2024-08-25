@@ -25,6 +25,7 @@ TABLE OF CONTENTS
   * [Capacity](Manual#capacity)
   * [Doors](Manual#doors)
     * [Simple Doors](Manual#simple-doors)
+    * [DoorTo and DoorDir Routines](Manual#doorto-and-doordir-routines)
     * [The with_key Property](Manual#the-with_key-property)
   * [Daemons and Timers](Manual#daemons-and-timers)
   * [The reactive Attribute](Manual#the-reactive-attribute)
