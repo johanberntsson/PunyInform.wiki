@@ -9,7 +9,7 @@ usepackage{longtable}\setlength{\LTleft}{2em}
 
 _An Inform library for writing compact and fast text adventures._
 
-Version 5.6, 25 August 2024
+Version 5.7, 28 September 2024
 
 &nbsp;
 
@@ -215,7 +215,7 @@ Another difference is that PunyInform doesn't support the `articles` (note the s
 
 ## Plural
 
-PunyInform can handle objects which share names, as long as they don't share all names, e.g. a blue book and a red book are okay. PunyInform does not offer support for indistinguishable objects, but it's possible to customize it enough to provide limited support even for this - see the file howto/indistinguishable.inf in the distribution. The library supports `pluralname` and the plural marking on dictionary words with the `//p` suffix.
+PunyInform can handle objects which share names, as long as they don't share all names, e.g. a blue book and a red book are okay. PunyInform does not offer support for indistinguishable objects, but it's possible to customize it enough to provide limited support even for this - see the file howto/indistinguishable.inf in the distribution. The library supports `pluralname` and the plural marking on dictionary words with the `//p` suffix. It also supports specifying a number of objects, such as "take two coins" which will only take up to two indistiguishable objects, even if more such objects are in scope.
 
 For example
 ```
@@ -749,6 +749,8 @@ The ParseToken library routine may be of limited use, but DM4 gives two examples
 Parsing a number: `ParseToken(TT_OBJECT, NUMBER_OBJECT)`
 
 Parsing an object that's in a special scope: `ParseToken(TT_SCOPE, MyScopeRoutine)`
+
+DM4 writes that ParseToken may return GPR_FAIL, GPR_PREPOSITION, GPR_NUMBER, GPR_MULTIPLE or GPR_REPARSE. In addition to this the Inform 6 standard library also supports GPR_NOUN, GPR_HELD, GPR_MULTI, GPR_MULTIHELD, GPR_MULTIEXCEPT, GPR_MULTIINSIDE, and GPR_CREATURE. These return values are also supported in PunyInform and cause the parser to try to reparse the current token as a NOUN_OBJECT for GPR_NOUN, as a HELD_OBJECT for GRP_HELD and so on.
 
 ## Colours
 
@@ -1775,6 +1777,13 @@ These constants are the same as in the standard library and DM4.
 | GPR_NUMBER | 
 | GPR_PREPOSITION | 
 | GPR_REPARSE | 
+| GPR_NOUN | 
+| GPR_CREATURE | 
+| GPR_HELD | 
+| GPR_MULTI | 
+| GPR_MULTIHELD | 
+| GPR_MULTIEXCEPT | 
+| GPR_MULTIINSIDE | 
 | Headline | 
 | LOOPOVERSCOPE_REASON |
 | MAX_CARRIED | 
