@@ -1166,7 +1166,7 @@ There is an example game in the PunyInform distribution that uses the cheap_scen
 
 (Can also be used with the standard library)
 
-Flags is a mechanism for keeping track of story progression. If you choose to use flags, four procedures with a total size of about 165 bytes are added to the story file, and one byte is added to dynamic memory for every eight flags. All in all this is a very memory-efficient way of keeping track of progress.
+Flags is a mechanism for keeping track of story progression. If you choose to use flags, six procedures with a total size of about 330 bytes are added to the story file, and one byte is added to dynamic memory for every eight flags. All in all this is a very memory-efficient way of keeping track of progress.
 
 If you want to use flags, after including globals.h, set the constant `FLAG_COUNT` to the number of flags you need, and then include ext_flags.h.
 
@@ -1193,6 +1193,8 @@ For all four routines, you can add one or two flags, to do more with a single fu
 
 There are two more functions, which can be called with two or three arguments each:
 `AnyFlagIsSet(F1, F2, F3)` returns true if any of the flags are set. `AnyFlagIsClear(F1, F2, F3)` returns true if any of the flags are clear.
+
+For all these routines, you can provide a negative flag ID, and this makes the call do the opposite setting or check. E.g. `SetFlag(F1, -F2);` will set flag F1 and clear flag F2, while `FlagIsSet(F1,F2,-F3)` returns true if flags F1 and F2 are set *and* flag F3 is clear.
 
 ## talk_menu
 
