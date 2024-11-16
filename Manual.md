@@ -101,7 +101,7 @@ Note: Places and Objects can be disabled by defining the constant NO_PLACES.
 
 ### DEBUG actions
 
-Meta actions: ActionsOn, ActionsOff, **Debug** *, GoNear, Pronouns, Purloin, RandomSeed, RoutinesOn, RoutinesOff, Scope, TimersOn, TimersOff, Tree.
+Meta actions: ActionsOn, ActionsOff, **Debug** *, Forest, GoNear, Goto, Pronouns, Purloin, RandomSeed, Rooms, RoutinesOn, RoutinesOff, Scope, TimersOn, TimersOff, Tree.
 
 [*] The Debug action is not present in the standard library. It is used to check which objects may need the reactive attribute, when using `OPTIONAL_MANUAL_REACTIVE`.
 
@@ -814,9 +814,17 @@ The Inform standard veneer routine for printing informative messages for all sor
 By defining the constant `DEBUG` (or adding -D to the inform 6 compiler commandline), the game is compiled in debug mode. This means a number of meta verbs are available for inspecting the game world and examining which routines and actions are executed. These are the debug verbs supplied:
 
 *TREE* : Show the object tree for the current location.
-*TREE [object]* : Show the object tree for this object.
+*TREE [object]* : Show the object tree for this object. (Can't be used on rooms)
+*TREE [number]* : Show the object tree for this object/room.
+
+*FOREST* : Show all object trees.
 
 *GONEAR [object]* : Teleport to the location of the object.
+
+*GOTO [room name]* : Teleport to the room. Room name has to be an exact match, except casing is unimportant.
+*GOTO [number]* : Teleport to the room.
+
+*ROOMS* : Show all objects that seem to be rooms. May show some objects which lack a parent but aren't in fact rooms.
 
 *SCOPE [actor]* : List the objects which are currently in scope for the actor. Actor defaults to player.
 
@@ -860,7 +868,7 @@ The optional parts of PunyInform can be enabled with these constants:
 
 | **Option** | **Bytes** | **Comment** |
 | ---|-|---- |
-| DEBUG | 2304 | Enable some debugging verbs for game development. These include 'scope', 'random', 'pronouns', 'tree', 'purloin', 'gonear', 'routines', 'actions' and 'timers'/'daemons'. |
+| DEBUG | 3250 | Enable some debugging verbs for game development. These include 'scope', 'random', 'pronouns', 'tree', 'forest', 'purloin', 'gonear', 'goto', 'rooms', 'routines', 'actions' and 'timers'/'daemons'. |
 | | | |
 | CUSTOM_PLAYER_ OBJECT | - | Set it to an object ID and that object will be used as the player object, and the default player object (`selfobj`) won't be created. |
 | | | |
@@ -1937,10 +1945,13 @@ This set of PunyInform debug verbs are not included by default, but can be added
 | --- | --- |
 | actions | DEBUG |
 | debug | DEBUG |
+| forest | DEBUG |
 | gonear | DEBUG |
+| goto | DEBUG |
 | pronouns nouns | DEBUG |
 | purloin |  DEBUG |
 | random |  DEBUG |
+| rooms | DEBUG |
 | routines messages |  DEBUG |
 | scope |  DEBUG |
 | timers daemons | DEBUG |
@@ -1952,7 +1963,6 @@ These debug verbs defined in the library are not supported by PunyInform.
 | --- | --- |
 | abstract | not in PunyInform |
 | changes | not in PunyInform |
-| goto | not in PunyInform |
 | showobj | not in PunyInform |
 | showverb | not in PunyInform |
 | trace | not in PunyInform |
