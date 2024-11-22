@@ -2038,6 +2038,10 @@ Check the argument in your calls to FakeObjToDirProp. A correct call looks somet
 
 Your code attempted to pick or discard an array index which doens't exist, e.g. the array holds objects 0-3 and you asked to discard index 4.
 
+**PunyInform error #10: Buffer overrun: Printing too many characters to a buffer**
+
+You issued a GOTO command in debug mode. The library prints the name of each object into a memory buffer to compare it with what you typed. This error means an object name was found to be longer than the buffer length, so now part of dynamic memory is corrupted. The default buffer size is 80 bytes. If you need a bigger buffer, define the constant GOTOSUB_BUFFER_SIZE and set it to the number of bytes you need. 
+
 **Cheap_scenery error #1: A cheap scenery property of [OBJECT] extends beyond property length - check entries with 3+ words**
 
 You've made a mistake in a cheap scenery property, which means the cheap_scenery extension is trying to read the last entry but ends up past the end of the list. Note that this could be either in the `cheap_scenery` property, or a property refered to by a CS_ADD_LIST entry. Example of an incorrect cheap scenery list which would lead to this error being printed:
