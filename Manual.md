@@ -1249,11 +1249,11 @@ STATUS [ID]* TOPIC PLAYERSAYS NPCSAYS [FLAGREF|UNLOCKREF|ROUTINE|STRING]*
 * *FLAGREF* is a number 32-299 for a flag to be set (In order to use this,
   you must include ext_flags.h before including ext_talk_menu.h)
 * *UNLOCKREF* is either a topic ID (300-600) or a relative reference to a topic
-  (1 to 29) that should be activated by this topic. 1 means the next topic,
+  (1 to 20) that should be activated by this topic. 1 means the next topic,
   2 the topic after that etc. The target topic has to have status
-  `TM_INACTIVE` (= 0) or `TM_ACTIVE` (= 30) for this to work. When a topic
-  is used, it is set to status `TM_STALE`, and the only way to change it from
-  status `TM_STALE` is to call `ReActivateTopic` or `ReInactivateTopic`.
+  `TM_INACTIVE` (= 0) for this to work. When a topic is used, it is set to 
+   status `TM_STALE`, and the only way to change it from status `TM_STALE` 
+   is to call `ReActivateTopic` or `ReInactivateTopic`.
 * *ROUTINE* is the name of a routine to be run. In this routine, the global variable
   `current_talker` refers to the NPC being talked to.
 * *STRING* is a string to be printed.
@@ -1285,6 +1285,44 @@ Object Linda "Linda"
     talk_array talk_array_linda,
     ...
 ```
+
+### Add list
+
+Instead of specifying a talk topic, you can add a line to conditionally add another array to the list of topics. This is how it's done:
+
+```
+TM_MAYBE_ADD_LIST ROUTINE ARRAY
+```
+* *TM_MAYBE_ADD_LIST* is a special value, which you just type exactly like that.
+
+* *ROUTINE* is the name of a routine. If it returns true, the specified array is included.
+
+* *ARRAY* is the address of an array to (maybe) include. Typically, you put the name of an array here.
+
+Limitations:
+* You can not add arrays in several levels. I.e. an array you add in this way can't itself contain an add list instruction.
+* The routine specified should never alter the state of the game, and it should never use random numbers.
+* A relative topic reference that is placed before an add list line, may not refer to a topic that comes after the add list line.
+* A relative topic reference in a sub-array added this way may only refer to a topic within the same sub-array.
+
+Sample usage:
+```
+Constnant F_WILL_REPAIR_PLOW ID_BOB_BYE = 32; ! A flag
+Constant ID_BOB_BYE = 300;
+
+[ AtWorkplace; if(location ofclass Workplace) rtrue; else rfalse; ];
+
+Array bob_work_topics -->
+  30 "Repair plow" "So, can you help me repair a plow?" "Sure can!" 1 F_WILL_REPAIR_PLOW ID_BOB_BYE
+  0 "Cost" "How much will it cost to repair the plow?" "Don't worry, it won't cost much"
+  TM_END;
+
+Array bob_talk -->
+  30 "Name" "What's your name?" "I'm Bob" ID_BOB_BYE
+  TM_MAYBE_ADD_LIST AtWorkPlace bob_work_topics
+  0 ID_BOB_BYE "Bye" "I wish you all the best. Bye now!" "Thanks, bye!"
+  TM_END;
+ ```
 
 ### Allowing for more flags and/or topic IDs
 
