@@ -1313,7 +1313,7 @@ Limitations:
 
 Sample usage:
 ```
-Constnant F_WILL_REPAIR_PLOW ID_BOB_BYE = 32; ! A flag
+Constant F_WILL_REPAIR_PLOW = 32; ! A flag
 Constant ID_BOB_BYE = 300;
 
 [ AtWorkplace; if(location ofclass Workplace) rtrue; else rfalse; ];
@@ -1549,7 +1549,7 @@ These entry point routines are supported by PunyInform, as described in the DM4.
 | AfterLife | |
 | AfterPrompt | |
 | Amusing | |
-| BeforeParsing | |
+| BeforeParsing |See below |
 | ChooseObjects | |
 | DarkToDark | |
 | DeathMessage | |
@@ -1566,6 +1566,15 @@ These entry point routines are supported by PunyInform, as described in the DM4.
 | PrintVerb | |
 | TimePasses | |
 | UnknownVerb | |
+
+`BeforeParsing` is sometimes used in the standard library to change some words into other words, and then re-tokenize input. This is also possible in PunyInform, when compiling to z5+. In Z-machine version 3, there is no `@tokenise` opcode. Still, BeforeParsing can be useful, regardless of Z-machine version. E.g. let's say you have a set of microscopes in your game, and you want the parser to understand GET MICROSCOPE as well as GET MICROSCOPES, but you would need at least 11 characters of dictionary resolution to make "microscope" and "microscopes" two different dictionary words, something that the Z-machine can't provide. One solution would be to have `BeforeParsing` recognize "microscopes" in player input, and change the parse table entry so it appears as if the player typed a shorter synonym for the microscopes, e.g. `'scopes//p'`:
+```
+[ BeforeParsing _i;
+    for(_i = NumberWords(): _i > 0 : _i--)
+        if(WordValue(_i) == 'microscope' && WordLength(_i) == 11 && WordAddress(_i)->10 == 's')
+            (parse-2)-->(_i*2) = 'scopes//p';
+];
+```
 
 These entry point routines are not supported
 
