@@ -1214,7 +1214,7 @@ For all these routines, you can provide a negative flag ID, and this makes the c
 
 (Can also be used with the standard library, when compiling to Z-code)
 
-This extension lets you define a set of topics for each character which the player can talk to him or her about. The player can type "TALK TO (someone)" and get a menu of topics they can talk about. Each topic can unlock new topics, set flags (if you include ext_flags.h), and run routines.
+This extension lets you define a set of conversation topics for each character which the player can talk to the character about. If the player types "TALK TO (someone)" they get a list of currently active topics, and can choose one to talk about. Picking a topic can activate new topics, inactivate topics, set flags (if you include ext_flags.h), print strings, and run routines.
 
 ### Setup
 
@@ -1228,38 +1228,47 @@ topics to the array. End the array with the value TM_END.
 A talk topic has the following form:
 
 ```
-STATUS [ID]* TOPIC PLAYERSAYS NPCSAYS [FLAGREF|UNLOCKREF|ROUTINE|STRING]*
+STATUS [ID]* TOPIC PLAYERSAYS NPCSAYS [FLAGREF|ACTIVATEREF|INACTIVATEREF|ROUTINE|STRING]*
 ```
 
 * `[]` = Optional
 * `*` = can be more than one
 
-* *STATUS* is either 0 ( = `TM_INACTIVE` = not active) or 30 ( = `TM_ACTIVE` = active) or 31 ( = `TM_STALE`, has been used).
-* *ID* is a number (300-600) which can be used as a reference to activate
-  the topic in code or using an *UNLOCKREF* in `talk_array`. Note that IDs are
-  local to the NPC - two different NPCs can use the same ID for different
+* *STATUS* is one of the following values:
+  * `TM_INACTIVE`, i.e. not active. The value 0 is the same as `TM_INACTIVE`.
+  * `TM_ACTIVE`, i.e. active. The value 30 is the same as `TM_ACTIVE`.
+  * `TM_STALE`, i.e. has been used and will typically never be active again.
+* *ID* is a number (300-600) which can be used as a reference to activate/inactivate
+  the topic in code or using an *ACTIVATEREF* or *INACTIVATEREF* in `talk_array`. 
+  Note that IDs are local to the NPC - two different NPCs can use the same ID for different
   topics without risk of confusion. One topic can have multiple IDs, and
   multiple topics can use the same ID.
 * *TOPIC* is a string or routine for the topic name
 * *PLAYERSAYS* can be on any of these forms (ROUTSTR means a routine or string):
   * ROUTSTR
-  * TM_ADD_BEFORE ROUTSTR ROUTSTR
-  * TM_ADD_AFTER ROUTSTR ROUTSTR
-  * TM_ADD_BEFORE_AND_AFTER ROUTSTR ROUTSTR ROUTSTR
+  * `TM_ADD_BEFORE` ROUTSTR ROUTSTR
+  * `TM_ADD_AFTER` ROUTSTR ROUTSTR
+  * `TM_ADD_BEFORE_AND_AFTER` ROUTSTR ROUTSTR ROUTSTR
 
   I.e. you can add a routine or string to run/print BEFORE the player's 
   line, AFTER the player's line, or both. To mute the player's line, give 
-  the value TM_NO_LINE for ROUTSTR for the player's line.
+  the value `TM_NO_LINE` for ROUTSTR for the player's line.
 * *NPCSAYS* is a string or routine for what the NPC replies. To mute the 
   NPC's line, give the value TM_NO_LINE for ROUTSTR for the NPC's line.
 * *FLAGREF* is a number 32-299 for a flag to be set (In order to use this,
   you must include ext_flags.h before including ext_talk_menu.h)
-* *UNLOCKREF* is either a topic ID (300-600) or a relative reference to a topic
-  (1 to 20) that should be activated by this topic. 1 means the next topic,
-  2 the topic after that etc. The target topic has to have status
-  `TM_INACTIVE` (= 0) for this to work. When a topic is used, it is set to 
-   status `TM_STALE`, and the only way to change it from status `TM_STALE` 
-   is to call `ReActivateTopic` or `ReInactivateTopic`.
+* *ACTIVATEREF* is the keyword `TM_ACTIVATE` followed be either a 
+  topic ID (300-600) or a relative reference to a topic (1 to 20, or 
+  -1 to -20) that is activated by this topic. 1 means the next topic,
+  2 the topic after that etc. The keyword `TM_ACTIVATE` can be omitted,
+  unless the reference number is negative. Note that a negative number
+  in an array has to be enclosed in parentheses, or the compiler gets 
+  confused. Also note that when a topic is picked by the player, it 
+  gets the status `TM_STALE`, and the only way to change it from this 
+  status is to call `ReActivateTopic` or `ReInactivateTopic`.
+*INACTIVATEREF* is the keyword `TM_INACTIVATE` followed by either a 
+  topic ID (300-600) or a relative reference to a topic (1 to 20, or 
+  -1 to -20) that is inactivated by this topic.
 * *ROUTINE* is the name of a routine to be run. In this routine, the global variable
   `current_talker` refers to the NPC being talked to.
 * *STRING* is a string to be printed.
@@ -1297,21 +1306,21 @@ Object Linda "Linda"
 Instead of specifying a talk topic, you can add a line to conditionally add another array to the list of topics. This is how it's done:
 
 ```
-TM_MAYBE_ADD_LIST ROUTINE ARRAY
+TM_MAYBE_ADD_LIST FLAGREF|ROUTINE ARRAY
 ```
-* *TM_MAYBE_ADD_LIST* is a special value, which you just type exactly like that.
-
+* *TM_MAYBE_ADD_LIST* is a special value, which you just type as it is: `TM_MAYBE_ADD_LIST`.
+* *FLAGREF* is a flag number (32-299). If it returns true, the specified array is included.
 * *ROUTINE* is the name of a routine. If it returns true, the specified array is included.
-
-* *ARRAY* is the address of an array to (maybe) include. Typically, you put the name of an array here.
+* *ARRAY* is the name of an array to (maybe) include.
 
 Limitations:
-* You can not add arrays in several levels. I.e. an array you add in this way can't itself contain an add list instruction.
-* The routine specified should never alter the state of the game, and it should never use random numbers.
+* An array you add in this way can't itself contain an add list line.
+* The routine specified must not alter the state of the game, and it must not use random numbers.
 * A relative topic reference that is placed before an add list line, may not refer to a topic that comes after the add list line.
+* A relative topic reference that is placed after an add list line, may not refer to a topic that comes before the add list line.
 * A relative topic reference in a sub-array added this way may only refer to a topic within the same sub-array.
 
-Sample usage:
+Sample usage of TM_MAYBE_ADD_LIST:
 ```
 Constant F_WILL_REPAIR_PLOW = 32; ! A flag
 Constant ID_BOB_BYE = 300;
