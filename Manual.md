@@ -1381,6 +1381,12 @@ you will be notified whenever a problem is detected. As usual, use
 `RUNTIME_ERRORS = 2` to get the maximum amount of information (This is the
 default when compiling in `DEBUG` mode).
 
+### Debugging talk_menu arrays
+
+To check for incorrect talk_menu arrays in a game, compile it in DEBUG mode and type the verb "tmtest". All objects that have a talk_menu array will be checked, and any detected problems reported. Note that the first element in an array is element 0, i.e. if this command reports a problem with element 1, this means it's the second element in the array.
+
+To test a single NPC, type e.g. "tmtest bob"
+
 ### talk_menu example
 
 There is an example game in the PunyInform distribution that uses the talk_menu extension, in the file howto/talk_menu.inf.
