@@ -1367,11 +1367,11 @@ Apart from activating topics using UNLOCKREFs in the talk_array, you can also
 use these routines:
 
 * `ActivateTopic(NPC, topic)`, returns true for success, false for fail:
-  Activates the topic if it's currently inactive or active (not stale!).
+  Activates the topic, unless it's stale.
 * `ReActivateTopic(NPC, topic)`, returns true for success, false for fail:
   Activates the topic, regardless of its status.
 * `InactivateTopic(NPC, topic)`, returns true for success, false for fail:
-  Inactivates the topic if it's currently inactive or active (not stale!).
+  Inactivates the topic, unless it's stale.
 * `ReInactivateTopic(NPC, topic)`, returns true for success, false for fail:
   Inactivates the topic, regardless of its status.
 * `GetTopicStatus(NPC, topic)`, returns topic status (`TM_INACTIVE`, `TM_ACTIVE` or `TM_STALE`)
