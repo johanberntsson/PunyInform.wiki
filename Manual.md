@@ -1266,7 +1266,7 @@ STATUS [ID]* TOPIC PLAYERSAYS NPCSAYS [FLAGREF|ACTIVATEREF|INACTIVATEREF|ROUTINE
   confused. Also note that when a topic is picked by the player, it 
   gets the status `TM_STALE`, and the only way to change it from this 
   status is to call `ReActivateTopic` or `ReInactivateTopic`.
-*INACTIVATEREF* is the keyword `TM_INACTIVATE` followed by either a 
+* *INACTIVATEREF* is the keyword `TM_INACTIVATE` followed by either a 
   topic ID (300-600) or a relative reference to a topic (1 to 20, or 
   -1 to -20) that is inactivated by this topic.
 * *ROUTINE* is the name of a routine to be run. In this routine, the global variable
