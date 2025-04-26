@@ -794,6 +794,12 @@ If you intend to release your game for Commodore computers (of course you do!), 
 * Cyan background: Black, white, green foreground
 * White background: Black, red, green, blue, magenta, cyan foreground
 
+## In-Game Comment Support
+
+If a line of input begins with an asterisk (\*), it will be treated as a comment and ignored by the game. The game will simply display a message and prompt the player for another input.
+
+This feature is primarily useful during testing, especially when transcript mode is active. Comments will be included in the transcript, making it easy to search for them and review both the notes and the gameplay context in which they were added.
+
 ## Unsupported Properties and Attributes
 
 PunyInform lacks support for a few properties and attributes which the standard library support:
