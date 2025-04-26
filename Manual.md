@@ -41,7 +41,7 @@ A game written in PunyInform is very similar to a game written with the Inform 6
 
 ## Getting Started
 
-To compile a game, unpack the files, place the Inform 6 compiler binary (Get the source or an executable at [http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6.html](http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6.html)) in the base directory, and type e.g. `inform6 +lib -v3 -s -e library_of_horror.inf` (type `inform6 -h2` for an explanation of all commandline switches). PunyInform requires at least version v6.36 of the compiler.
+To compile a game, unpack the files, place the Inform 6 compiler binary (Get the source or an executable at [http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6.html](http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6.html)) in the base directory, and type e.g. `inform6 +lib -v3 -s -e library_of_horror.inf` (type `inform6 -h2` for an explanation of all commandline switches). PunyInform requires at least version v6.42 of the compiler.
 
 You can use the minimal.inf file, supplied with PunyInform, as a starting point for developing a new game.
 
