@@ -1550,7 +1550,7 @@ These library routines are supported by PunyInform, as described in DM4.
 | Banner | |
 | CommonAncestor | |
 | DrawStatusLine | Not available in z3 games. Also note: this routine has an added resposibility compared to the standard library, see [DrawStatusLine: Printing newlines](#drawstatusline-printing-newlines). |
-| LanguageNumber | Optional. See [list_together and LanguageNumber](#list-together-and-languagenumber). |
+| LanguageNumber | Optional. See [list_together and LanguageNumber](#list_together-and-languagenumber). |
 | IndirectlyContains | |
 | LoopOverScope | |
 | MoveFloatingObjects | |
