@@ -462,11 +462,26 @@ Include "puny.h";
 
 For z3 games, the layout of the statusline is controlled by the interpreter and not the library. You can only choose between displaying time or score. For z5 and z8 games, PunyInform has its own implementation of the statusline, and it differs a bit from the standard library's implementation:
 
+* The statusline routine has the responsibility of printing newline characters when the game starts. See [DrawStatusLine: Printing newlines](#drawstatusline-printing-newlines)
 * The statusline is printed using a lot fewer instructions, making it render noticably faster on slow machines.
-* When the statusline is updated (typically once per turn), the new contents are printed over the existing contents. The standard library prints spaces over the old contents first, making the statusline appear to blink on slow machines.
+* PunyInform's statusline routine can be made to print the new contents of the statusline without printing spaces over the old contents first, to eliminate the blinking appearance on slower machines. To do this, define `OPTIONAL_NON_BLINKING_STATUSLINE`. Unfortunately, the code for this version of the statusline routine must read the cursor position, something that a few of Infocom's interpreters can't do correctly. So, for maximum compatibility, stick with the default statusline.
 * The statusline adapts to different screen widths by selecting one of five different layouts to, in addition to the room name, show score and moves, only score or nothing.
 * The game can remove the score from the statusline by defining `OPTIONAL_SL_NO_SCORE`. Also, this happens automatically if the game defines `NO_SCORE`.
 * The game can remove the number of moves from the statusline by defining `OPTIONAL_SL_NO_MOVES`.
+
+### DrawStatusLine: Printing newlines
+
+Note that `DrawStatusLine` has a responsibility in PunyInform, which it lacks in the standard library. If called with `DrawStatusLine(true)`, it must print the number of newline characters required to make sure the initial text of the game isn't accidentally covered by the statusline. E.g. for a statusline routine that shows a statusline which is two lines high, the start of the routine might look like this:
+```
+[ DrawStatusLine print_newlines;
+  if(print_newlines) { "^"; } ! Print two newlines and exit
+```
+For maximum compatibility with Infocom's interpreters, there should be no procedure calls which include values for more parameters than there are local variables in the routine being called. Thus, if you want to get rid of the statusline altogether, you may replace the statusline routine with a routine like this:
+```
+[ DrawStatusLine x; x = 0; ]; ! Must accept one parameter. Assignment to get rid of compiler warning
+```
+
+
 
 ## Scoring
 
@@ -1534,7 +1549,7 @@ These library routines are supported by PunyInform, as described in DM4.
 | --- | --- |
 | Banner | |
 | CommonAncestor | |
-| DrawStatusLine | Not available in version 3 games |
+| DrawStatusLine | * See note below |
 | LanguageNumber | Optional. See [list_together and LanguageNumber]. |
 | IndirectlyContains | |
 | LoopOverScope | |
@@ -1554,6 +1569,8 @@ These library routines are supported by PunyInform, as described in DM4.
 | WordLength | |
 | WordValue | |
 | YesOrNo | |
+
+`DrawStatusLine` isn't available in z3 games. Also note that this routine had an added resposibility compared to the standard library, see [DrawStatusLine: Printing newlines](#drawstatusline-printing-newlines).
 
 These library routines are not supported
 
