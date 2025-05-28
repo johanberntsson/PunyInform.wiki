@@ -464,7 +464,7 @@ For z3 games, the layout of the statusline is controlled by the interpreter and 
 
 * The statusline routine has the responsibility of printing newline characters when the game starts. See [DrawStatusLine: Printing newlines](#drawstatusline-printing-newlines).
 * The statusline is printed using a lot fewer instructions, making it render noticably faster on slow machines.
-* PunyInform's statusline routine can be made to print the new contents of the statusline without printing spaces over the old contents first, to eliminate the blinking appearance on slower machines. To do this, define `OPTIONAL_NON_BLINKING_STATUSLINE`. Unfortunately, the code for this version of the statusline routine must read the cursor position, something that a few of Infocom's interpreters can't do correctly. So, for maximum compatibility, stick with the default statusline.
+* PunyInform's statusline routine can be made to print the new contents of the statusline without printing spaces over the old contents first, to eliminate the blinking appearance on slower machines. To do this, define `OPTIONAL_NON_FLASHING_STATUSLINE`. Unfortunately, the code for this version of the statusline routine must read the cursor position, something that a few older interpreters can't do correctly. So, for maximum compatibility, stick with the default statusline.
 * The statusline adapts to different screen widths by selecting one of five different layouts to, in addition to the room name, show score and moves, only score or nothing.
 * The game can remove the score from the statusline by defining `OPTIONAL_SL_NO_SCORE`. Also, this happens automatically if the game defines `NO_SCORE`.
 * The game can remove the number of moves from the statusline by defining `OPTIONAL_SL_NO_MOVES`.
