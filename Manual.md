@@ -1663,6 +1663,7 @@ These public routines are provided by PunyInform, but not by the standard librar
 | PrintContentsFromR | See [Printing the Contents of an Object](#printing-the-contents-of-an-object) |
 | PrintMsg | |
 | RunTimeError | |
+| SingularS | Printing-rule |
 
 # Appendix B: List of Properties
 
