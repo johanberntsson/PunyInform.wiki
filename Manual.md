@@ -462,7 +462,7 @@ Include "puny.h";
 
 For z3 games, the layout of the statusline is controlled by the interpreter and not the library. You can only choose between displaying time or score. For z5 and z8 games, PunyInform has its own implementation of the statusline, and it differs a bit from the standard library's implementation:
 
-* The statusline routine has the responsibility of printing newline characters when the game starts. See [DrawStatusLine: Printing newlines](#drawstatusline-printing-newlines).
+* The statusline routine is responsible for printing newline characters when the game starts. See [DrawStatusLine: Printing newlines](#drawstatusline-printing-newlines).
 * The statusline is printed using a lot fewer instructions, making it render noticably faster on slow machines.
 * PunyInform's statusline routine can be made to print the new contents of the statusline without printing spaces over the old contents first, to eliminate the blinking appearance on slower machines. To do this, define `OPTIONAL_NON_FLASHING_STATUSLINE`. Unfortunately, the code for this version of the statusline routine must read the cursor position, something that a few older interpreters can't do correctly. So, for maximum compatibility, stick with the default statusline.
 * The statusline adapts to different screen widths by selecting one of five different layouts to, in addition to the room name, show score and moves, only score or nothing.
@@ -471,7 +471,7 @@ For z3 games, the layout of the statusline is controlled by the interpreter and 
 
 ### DrawStatusLine: Printing newlines
 
-Note that `DrawStatusLine` has a responsibility in PunyInform, which it lacks in the standard library. If called with `DrawStatusLine(true)`, it must print the number of newline characters required to make sure the initial text of the game isn't accidentally covered by the statusline. E.g. for a statusline routine that shows a statusline which is two lines high, the start of the routine might look like this:
+Note that `DrawStatusLine` has a requirement in PunyInform, which it lacks in the standard library. If called with `DrawStatusLine(true)`, it must print the number of newline characters required to make sure the initial text of the game isn't accidentally covered by the statusline. E.g. for a statusline routine that shows a statusline which is two lines high, the start of the routine might look like this:
 ```
 [ DrawStatusLine print_newlines;
   if(print_newlines) "^"; ! Print two newlines and exit
