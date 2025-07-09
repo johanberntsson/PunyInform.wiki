@@ -1676,8 +1676,9 @@ These public routines are provided by PunyInform, but not by the standard librar
 | FastSpaces | Prints the specified number of spaces in an efficient manner. |
 | ImplicitDisrobeIfWorn | Take off the object if worn by actor, which must be player |
 | ImplicitGrabIfNotHeld | Take the object if not held by actor, which must be player |
-| OnOff | Printing-rule |
 | ObjectCapacity | See [Capacity](#capacity) |
+| ObjIs | Printing-rule |
+| OnOff | Printing-rule |
 | PrintContents | See [Printing the Contents of an Object](#printing-the-contents-of-an-object) |
 | PrintContentsFromR | See [Printing the Contents of an Object](#printing-the-contents-of-an-object) |
 | PrintMsg | |
