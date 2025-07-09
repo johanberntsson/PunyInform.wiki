@@ -779,6 +779,7 @@ In order to use colours, do the following in `Initialise`:
 * Set `clr_bg` and `clr_fg` to the background and foreground colours of your choice.
 * If you want player input to be a different colour, set `clr_fginput` to this colour.
 * If you want the status line to be a different colour, set `clr_fgstatus` to this colour.
+* If you're using the talk_menu extension, you can set `clr_talk_menu` to a colour if you want to have the menu appear in a different colour.
 * Call `ClearScreen(WIN_ALL);`. This tells the interpreter to start using the new colours, and clears the screen.
 
 After having done this, if you want to change the text colour for a piece of text in the game, call `ChangeFgColour` with the colour you want to use. This sets `clr_fg` to the new colour and, if `clr_on` is `true`, tells the interpreter to change the colour. To return to the original text colour, call `ChangeFgColour` again, with the original foreground colour. This routine, along with the colour constants shown below, is defined for z3 as well, to aid in writing games that can be compiled to either format. 
@@ -808,6 +809,21 @@ If you intend to release your game for Commodore computers (of course you do!), 
 * Magenta background: Black, white foreground
 * Cyan background: Black, white, green foreground
 * White background: Black, red, green, blue, magenta, cyan foreground
+
+Additionally, if the game is played on the Ozmoo Z-code interpreter for Commodore computers, there are another eight colours you can use:
+```
+CLR_OZMOO_ORANGE
+CLR_OZMOO_BROWN
+CLR_OZMOO_LIGHT_RED
+CLR_OZMOO_DARK_GREY
+CLR_OZMOO_MEDIUM_GREY
+CLR_OZMOO_LIGHT_GREEN
+CLR_OZMOO_LIGHT_BLUE
+CLR_OZMOO_LIGHT_GREY
+```
+To combine these colours in a screen-safe way with the others, only use them where the other colour is white or black, and the one which gives the higher contrast. E.g. use orange and brown with white, use light red with black etc.
+
+To decide if the game is running on Ozmoo and has the eight extra colours available, you can call `OzmooColoursAvailable()` - if it returns true, you can use these colours.
 
 ## In-Game Comment Support
 
@@ -1427,6 +1443,8 @@ You can customize the following messages by defining them as strings or routines
 * `TM_MSG_PAGE_OPTION_SHORT` (z5 only) - The text to indicate that N can be used to see the next page of options, for screens with less than 40 columns.
 
 You can also decide exactly how a line is printed, including the printing of name of the actor saying the line, by defining a routine called `TMPrintLine` before including the extension. To do this, it's easiest to copy this routine from ext_talk_menu.h and use that as a starting point. Note that you don't need to use the `Replace` directive.
+
+If you want to have the menu appear in a different colour than normal game text, you can set `clr_talk_menu` to a colour of your choice. This requires setting some other variables for colours as well. See [Colours](#colours) and the code sample `howto/talk_menu.inf`.
 
 ## menu
 
