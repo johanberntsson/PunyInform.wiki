@@ -859,7 +859,8 @@ By defining the constant `DEBUG` (or adding -D to the inform 6 compiler commandl
 *GONEAR [object]* : Teleport to the location of the object.
 
 *GOTO [room name]* : Teleport to the room. Room name has to be an exact match, except casing is unimportant. You can use an asterisk at the end of the string as a wildcard, e.g. "GOTO HALL*" will teleport you to the first room that starts with "HALL".
-*GOTO [number]* : Teleport to the room.
+
+*GOTO [number]* : Teleport to the room with this object ID.
 
 *ROOMS* : Show all objects that seem to be rooms. May show some objects which lack a parent but aren't in fact rooms.
 
