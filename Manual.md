@@ -604,7 +604,9 @@ If you (temporarily) don't want the game to recognize ship directions, you can s
 
 When performing a Look action, PunyInform, just like the standard library, prints the room name, a newline and then the description of the room, held in the `description` property.
 
-The standard library has a deprecated feature, allowing you to write the text describing the location in the `describe` property of the location object rather than the standard `description` property. This is not supported by PunyInform.
+The standard library has a deprecated feature, allowing you to write the text describing the location in the `describe` property of the location object rather than the standard `description` property. This is not supported by PunyInform. PunyInform supports the `describe` property for normal objects, but not for locations.
+
+Before even the room name is printed, the standard library prints an empty line. PunyInform, being used more for games which are expected to be played on smaller screens, doesn't do this by default. If you want an empty line before the room name, use `LibraryMessages` to replace the message `MSG_LOOK_BEFORE_ROOMNAME` with code that prints a single newline character. This message is printed whenever Look is called because either the player has specifically requested to look, or the player has made a movement using the `##Go` action, e.g. "GO EAST" or "N". Specifically, if you call `<Look>` in code, the `MSG_LOOK_BEFORE_ROOMNAME` message is not printed.
 
 When deciding how to show objects, these are the rules that apply in PunyInform:
 
