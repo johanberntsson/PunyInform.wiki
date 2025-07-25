@@ -1723,7 +1723,7 @@ These are the properties defined by the library:
 | react_before | |
 | s_to | |
 | se_to | |
-| short_name | |
+| short_name | Y |
 | sw_to | |
 | time_left | |
 | time_out | |
@@ -1743,6 +1743,8 @@ The properties articles, number, plural and short_name_indef, which are supporte
 * `list_together` is only used if `OPTIONAL_LIST_TOGETHER` is defined. It is a common property, unless you declare it as an individual property using `Property individual list_together;`. Read more about list_together in [list_together](#list_together).
 
 * The `parse_name` property works as described in DM4 except that, since PunyInform doesn't support identical objects, it is never called to check whether or not two objects which share the same parse_name routine are identical. 
+
+* When `short_name` is called, the global `caps_mode` is set to true if the call is made in the context of the (The) printing rule. This can be used to make a `proper` object print different versions of its name. By default, it is used by the player object (`selfobj`) to print the name as either "You" or "yourself".
 
 * `timer_order` is only used if `OPTIONAL_ORDERED_TIMERS` is defined. It is an individual property, unless you declare it as a common property using `Property timer_order;`. Read more about ordered timers in [Daemons and timers](#daemons-and-timers).
 
