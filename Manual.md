@@ -207,11 +207,15 @@ If you want to allow the player to take certain animate objects, you can add an 
 PunyInform, unlike the Inform standard library, will not figure out when an object should have the indefinite article "an". You need to specify it using the `article` property every time it should be "an". Example:
 ```
 Object Umbrella "umbrella"
-	with
-		name 'umbrella',
-		article "an";
+  with
+    name 'umbrella',
+    article "an";
 ```
 Another difference is that PunyInform doesn't support the `articles` (note the s) property. This was only added to the Inform library because it's useful for some languages other than English.
+
+## short_name
+
+Whenever a `short_name` routine is called, the global variable `caps_mode` is set to true if the call is made in the context of the printing rule `(The)`. This can be used by an object with the `proper` attribute to print the name differently depending on the situation. The default player object `selfobj` uses this to print either "You" or "yourself".
 
 ## Plural
 
