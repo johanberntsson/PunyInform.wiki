@@ -17,6 +17,7 @@ TABLE OF CONTENTS
   * [Floating Objects](Manual#floating-objects)
   * [Animate Objects](Manual#animate-objects)
   * [Articles](Manual#articles)
+  * [short_name](Manual#short_name)
   * [Inventory](Manual#inventory)
   * [list_together and LanguageNumber](#list_together-and-LanguageNumber)
   * [Printing the Contents of an Object](Manual#printing-the-contents-of-an-object)
