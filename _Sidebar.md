@@ -49,6 +49,7 @@ TABLE OF CONTENTS
     * [ChooseObjectsFinal](Manual#chooseobjectsfinal)
     * [ParseToken](Manual#parsetoken)
   * [Colours](Manual#colours)
+  * [In-Game Comment Support](Manual#in-game-comment-support)
   * [Unsupported Properties and Attributes](Manual#unsupported-properties-and-attributes)
 * [Programming Advice](Manual#programming-advice)
   * [Error Messages](Manual#error-messages)
