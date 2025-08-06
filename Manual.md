@@ -27,7 +27,7 @@ The main goal of PunyInform is to allow for games which are fast and have a smal
 
 PunyInform is based on the Inform 6 standard library, developed by Graham Nelson. In this document DM4 refers to the _Inform_ _Designer's Manual, 4th edition_, which is availble online at: [http://www.inform-fiction.org/manual/html/index.html](http://www.inform-fiction.org/manual/html/index.html)
 
-A PunyInform game can be compiled to Z-code version 3, 5 or 8 (z3, z5 or z8), but not Glulx. To compile games using PunyInform, you need the official Inform compiler maintained by David Kinder, at [https://github.com/DavidKinder/Inform6](https://github.com/DavidKinder/Inform6). Binaries can be found at [if-archive](http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6Xexecutables.html). Please note that PunyInform uses features that were introduced in Inform v6.36 and using earlier versions of the compiler will cause errors. We recommend using the latest stable release of the compiler.
+A PunyInform game can be compiled to Z-code version 3, 5 or 8 (z3, z5 or z8), but not Glulx. To compile games using PunyInform, you need the official Inform compiler maintained by David Kinder, at [https://github.com/DavidKinder/Inform6](https://github.com/DavidKinder/Inform6). Binaries can be found at [if-archive](http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6Xexecutables.html). Please note that PunyInform uses features that were introduced in Inform v6.43 and using earlier versions of the compiler will cause errors. We recommend using the latest stable release of the compiler.
 
 Apart from this manual, you need to know about two more documents, both available in the documentation folder of the PunyInform distribution:
 
@@ -41,7 +41,7 @@ A game written in PunyInform is very similar to a game written with the Inform 6
 
 ## Getting Started
 
-To compile a game, unpack the files, place the Inform 6 compiler binary (Get the source or an executable at [http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6.html](http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6.html)) in the base directory, and type e.g. `inform6 +lib -v3 -s -e library_of_horror.inf` (type `inform6 -h2` for an explanation of all commandline switches). PunyInform requires at least version v6.42 of the compiler.
+To compile a game, unpack the files, place the Inform 6 compiler binary (Get the source or an executable at [http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6.html](http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6.html)) in the base directory, and type e.g. `inform6 +lib -v3 -s -e library_of_horror.inf` (type `inform6 -h2` for an explanation of all commandline switches). PunyInform requires at least version v6.43 of the compiler.
 
 You can use the minimal.inf file, supplied with PunyInform, as a starting point for developing a new game.
 
@@ -939,6 +939,8 @@ The optional parts of PunyInform can be enabled with these constants:
 | OPTIONAL_FULL_ SCORE | 244 | Add the fullscore verb, and optional support for tasks as described in DM4. Size grows by another 78 bytes if `OPTIONAL_SCORED` is defined. |
 | | | |
 | OPTIONAL_GUESS_ MISSING_NOUN | 406 | Add code to guess missing parts of an incomplete input, such as a door when typing only 'open', and accepting the input with a "(assuming the wooden door)" message. |
+| | | |
+| OPTIONAL_GUESS_KEY | 110 | If OPTIONAL_GUESS_MISSING_NOUN has been defined, also allow the parser to automatically select the correct key for actions `##Lock` and `##Unlock`. |
 | | | |
 | OPTIONAL_LIST_ TOGETHER | 598 | Support the list_together property for grouping similar objects in lists. See [list_together and LanguageNumber](#list_together-and-LanguageNumber) for some notes on usage. |
 | | | |
