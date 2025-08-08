@@ -773,6 +773,29 @@ Parsing an object that's in a special scope: `ParseToken(TT_SCOPE, MyScopeRoutin
 
 DM4 writes that ParseToken may return GPR_FAIL, GPR_PREPOSITION, GPR_NUMBER, GPR_MULTIPLE or GPR_REPARSE. In addition to this the Inform 6 standard library also supports GPR_NOUN, GPR_HELD, GPR_MULTI, GPR_MULTIHELD, GPR_MULTIEXCEPT, GPR_MULTIINSIDE, and GPR_CREATURE. These return values are also supported in PunyInform and cause the parser to try to reparse the current token as a NOUN_OBJECT for GPR_NOUN, as a HELD_OBJECT for GRP_HELD and so on.
 
+### Making some grammar lines meta
+
+The library defines some verbs as *meta*, i.e. which happen outside the game world, and don't take up a turn. Technically, this is a flag which is stored in the dictionary word for the verb. This is what it looks like in grammar:
+
+```
+Verb meta 'save'
+  * -> Save;
+```
+
+So, what if you want some grammar lines for a verb to lead to a meta action, and some to a non-meta action? Before compiler version 6.42 and PunyInform v6.0, this simply wasn't possible, but now there's a way. You set the compiler flag GRAMMAR_META_FLAG=1, e.g. write this as the first line of your source code: 
+
+```
+!% $GRAMMAR_META_FLAG=1
+```
+
+Now you can mark individual grammar lines as meta. Note that this marks the _action_ as meta, so if one grammar line marks an action as meta, that action is always meta. This is how you might declare your grammar with this flag enabled:
+
+```
+Extend 'save' replace
+  * -> Save meta
+  * 'energy' -> SaveEnergy;
+```
+
 ## Colours
 
 When writing a game in z5 or z8 format, it's possible to change the colour of text and background. PunyInform provides some support for this. There is an example of how to do this in howto/colours.inf in the PunyInform distribution. This code also shows how you might go about writing a game which can be compiled to z3 or z5, with colour support in the z5 version.
