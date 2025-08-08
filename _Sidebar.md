@@ -48,6 +48,7 @@ TABLE OF CONTENTS
   * [Parser](Manual#parser)
     * [ChooseObjectsFinal](Manual#chooseobjectsfinal)
     * [ParseToken](Manual#parsetoken)
+    * [Making some grammar lines meta](#making-some-grammar-lines-meta)
   * [Colours](Manual#colours)
   * [In-Game Comment Support](Manual#in-game-comment-support)
   * [Unsupported Properties and Attributes](Manual#unsupported-properties-and-attributes)
