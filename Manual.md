@@ -9,7 +9,7 @@ usepackage{longtable}\setlength{\LTleft}{2em}
 
 _An Inform library for writing compact and fast text adventures._
 
-Version 5.14, 10 June 2025
+Version 6.0.2, 11 September 2025
 
 &nbsp;
 
@@ -27,7 +27,7 @@ The main goal of PunyInform is to allow for games which are fast and have a smal
 
 PunyInform is based on the Inform 6 standard library, developed by Graham Nelson. In this document DM4 refers to the _Inform_ _Designer's Manual, 4th edition_, which is availble online at: [http://www.inform-fiction.org/manual/html/index.html](http://www.inform-fiction.org/manual/html/index.html)
 
-A PunyInform game can be compiled to Z-code version 3, 5 or 8 (z3, z5 or z8), but not Glulx. To compile games using PunyInform, you need the official Inform compiler maintained by David Kinder, at [https://github.com/DavidKinder/Inform6](https://github.com/DavidKinder/Inform6). Binaries can be found at [if-archive](http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6Xexecutables.html). Please note that PunyInform uses features that were introduced in Inform v6.43 and using earlier versions of the compiler will cause errors. We recommend using the latest stable release of the compiler.
+A PunyInform game can be compiled to Z-code version 3, 5 or 8 (z3, z5 or z8), but not Glulx. To compile games using PunyInform, you need the official Inform compiler maintained by David Kinder, at [https://github.com/DavidKinder/Inform6](https://github.com/DavidKinder/Inform6). Binaries can be found at [if-archive](http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6Xexecutables.html). Please note that PunyInform uses features that were introduced in Inform v6.44 and using earlier versions of the compiler will cause errors. We recommend using the latest stable release of the compiler.
 
 Apart from this manual, you need to know about two more documents, both available in the documentation folder of the PunyInform distribution:
 
@@ -41,7 +41,7 @@ A game written in PunyInform is very similar to a game written with the Inform 6
 
 ## Getting Started
 
-To compile a game, unpack the files, place the Inform 6 compiler binary (Get the source or an executable at [http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6.html](http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6.html)) in the base directory, and type e.g. `inform6 +lib -v3 -s -e library_of_horror.inf` (type `inform6 -h2` for an explanation of all commandline switches). PunyInform requires at least version v6.43 of the compiler.
+To compile a game, unpack the files, place the Inform 6 compiler binary (Get the source or an executable at [http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6.html](http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6.html)) in the base directory, and type e.g. `inform6 +lib -v3 -s -e library_of_horror.inf` (type `inform6 -h2` for an explanation of all commandline switches). PunyInform requires at least version v6.44 of the compiler.
 
 You can use the minimal.inf file, supplied with PunyInform, as a starting point for developing a new game.
 
