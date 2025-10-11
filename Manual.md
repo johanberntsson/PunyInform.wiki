@@ -1118,7 +1118,7 @@ In the `SceneryReply` routine, there are three special routines you can use to e
 
 * `CSHasNoun('xyz')` - returns true if `xyz` is one of the nouns that can be used to refer to this cheap scenery object.    
 * `CSHasAdjective('xyz')` - returns true if `xyz` is one of the adjectives that can be used to refer to this cheap scenery object.    
-* `CSHasNoun('xyz')` - returns true if `xyz` is one of the nouns or adjectives that can be used to refer to this cheap scenery object.    
+* `CSHasWord('xyz')` - returns true if `xyz` is one of the nouns or adjectives that can be used to refer to this cheap scenery object.    
 
 Note: If you want to use this library extension in a Z-code version 3 game, you must NOT declare `cheap_scenery` as a common property, or it will only be able to hold one scenery object instead of ten. For z5 and z8, you can declare it as a common property if you like, or let it be an individual property. Using a common property makes for a smaller and faster game.
 
