@@ -887,11 +887,11 @@ By defining the constant `DEBUG` (or adding -D to the inform 6 compiler commandl
 
 *GONEAR [object]* : Teleport to the location of the object.
 
-*GOTO [room name]* : Teleport to the room. Room name has to be an exact match, except casing is unimportant. You can use an asterisk at the end of the string as a wildcard, e.g. "GOTO HALL*" will teleport you to the first room that starts with "HALL".
+*GOTO [room name]* : Teleport to the room. Room name can be any sequence of characters that appear in the room name, e.g. "GOTO HALL" will teleport you to the first room that contains the letters "HALL". If the game refuses to let you teleport to a certain room, see [DebugIsARoom](#debugisaroom) for a remedy.
 
-*GOTO [number]* : Teleport to the room with this object ID.
+*GOTO [number]* : Teleport to the room with this object ID. Also see [DebugIsARoom](#debugisaroom).
 
-*ROOMS* : Show all objects that seem to be rooms. May show some objects which lack a parent but aren't in fact rooms.
+*ROOMS* [[room name]] : Show all objects that seem to be rooms. If room name is given, it shows only rooms that have this in their names. May show some objects which lack a parent but aren't in fact rooms, and may miss some rooms because they have surprising properties or attributes. See [DebugIsARoom](#debugisaroom) for a remedy.
 
 *SCOPE [actor]* : List the objects which are currently in scope for the actor. Actor defaults to player.
 
@@ -909,6 +909,26 @@ By defining the constant `DEBUG` (or adding -D to the inform 6 compiler commandl
 
 *DEBUG REACTIVE* : Show which object have the reactive attribute but shouldn't and which don't have it but probably should. See [The reactive attribute](#the-reactive-attribute).
 
+### DebugIsARoom
+
+The debug verbs 'goto' and 'rooms' try to assess which objects are in fact rooms. They do this by checking if the object has a parent, and whether it has certain properties and attributes. If you have aliased properties and attributes to take on new meanings, some rooms may be incorrectly dismissed as non-rooms. Conversely, some objects may lack a parent at times, and may not have any properties or attributes that makes it look like a non-room.
+
+If you type "rooms" in your game (which has been compiled with -D), and you notice non-rooms listed as rooms, or rooms that are missing in the list, you can supply an entry point routine to fix this: `DebugIsARoom`. The library will call it with two parameters - an object ID and a verdict. If verdict is 0, it means the library doesn't think it's a room. If it's 1, the library thinks it's a room. You should return any of these values from the routine:
+* 0 to accept the library's verdict
+* 1 to decide it's a room
+* 2 to decide it's not a room
+
+Example implementation, for a game where you have created your own Room class:
+```
+#Ifdef DEBUG;
+[ DebugIsARoom p_obj p_verdict;
+    if(p_obj ofclass Room) return 1;
+    return 2;
+];
+#Endif;
+```
+
+
 ### DebugParseNameObject
 
 Some debug verbs take an object or an actor as an argument. The scope for these verbs is unlimited - they can refer to objects which are in a different location or even in no location. It can be hard or even impossible for the parser to decide if an object which doesn't have a parent is a room or a normal object. This causes problems when an object has a `parse_name` routine. If you have problems referring to an object which has a `parse_name` routine and may lack a parent in the object tree, you can create a routine called `DebugParseNameObject(obj)` to help out. It should return true for every such object and false for other objects. It's okay if it returns true for other normal objects, but it must never return true for a room. Example implementation which returns true for the three objects in the list and false for all other objects:
@@ -920,7 +940,6 @@ Some debug verbs take an object or an actor as an argument. The scope for these 
     else rfalse;
 ];
 #Endif;
-
 ```
 
 ## Customizing the Library
