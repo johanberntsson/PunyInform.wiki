@@ -16,6 +16,7 @@ TABLE OF CONTENTS
   * [Moving Objects](Manual#moving-objects)
   * [Floating Objects](Manual#floating-objects)
   * [Animate Objects](Manual#animate-objects)
+  * [Room Objects](Manual#room-objects)
   * [Articles](Manual#articles)
   * [short_name](Manual#short_name)
   * [Plural](Manual#plural)
