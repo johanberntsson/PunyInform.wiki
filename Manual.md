@@ -202,6 +202,23 @@ If you want to allow the player to take certain animate objects, you can add an 
 ];
 ```
 
+### Room Objects
+
+The verb 'places' (part of the extended meta-verb set), and the debug verbs 'goto' and 'rooms' try to assess which objects are in fact rooms. They do this by checking if the object has a parent, and whether it has certain properties and attributes. If you have aliased properties and attributes to take on new meanings, some rooms may be incorrectly dismissed as non-rooms. Conversely, some objects may lack a parent at times, and may not have any properties or attributes that makes it look like a non-room.
+
+If you type "rooms" in your game (which has been compiled with -D), and you notice non-rooms listed as rooms, or rooms that are missing in the list, you can supply an entry point routine to fix this: `IsARoom`. The library will call it with two parameters - an object ID and a verdict. If verdict is 0, it means the library doesn't think it's a room. If it's 1, the library thinks it's a room. You should return any of these values from the routine:
+* 0 to accept the library's verdict
+* 1 to decide it's a room
+* 2 to decide it's not a room
+
+Example implementation, for a game where you have created your own Room class:
+```
+[ IsARoom p_obj p_verdict;
+    if(p_obj ofclass Room) return 1;
+    return 2;
+];
+```
+
 ## Articles
 
 PunyInform, unlike the Inform standard library, will not figure out when an object should have the indefinite article "an". You need to specify it using the `article` property every time it should be "an". Example:
@@ -887,11 +904,11 @@ By defining the constant `DEBUG` (or adding -D to the inform 6 compiler commandl
 
 *GONEAR [object]* : Teleport to the location of the object.
 
-*GOTO [room name]* : Teleport to the room. Room name can be any sequence of characters that appear in the room name, e.g. "GOTO HALL" will teleport you to the first room that contains the letters "HALL". If the game refuses to let you teleport to a certain room, see [DebugIsARoom](#debugisaroom) for a remedy.
+*GOTO [room name]* : Teleport to the room. Room name can be any sequence of characters that appear in the room name, e.g. "GOTO HALL" will teleport you to the first room that contains the letters "HALL". If the game refuses to let you teleport to a certain room, see [Room Objects](#room-objects) for a remedy.
 
-*GOTO [number]* : Teleport to the room with this object ID. Also see [DebugIsARoom](#debugisaroom).
+*GOTO [number]* : Teleport to the room with this object ID. Also see [Room Objects](#room-objects).
 
-*ROOMS* [[room name]] : Show all objects that seem to be rooms. If room name is given, it shows only rooms that have this in their names. May show some objects which lack a parent but aren't in fact rooms, and may miss some rooms because they have surprising properties or attributes. See [DebugIsARoom](#debugisaroom) for a remedy.
+*ROOMS* [[room name]] : Show all objects that seem to be rooms. If room name is given, it shows only rooms that have this in their names. May show some objects which lack a parent but aren't in fact rooms, and may miss some rooms because they have surprising properties or attributes. See [Room Objects](#room-objects) for a remedy.
 
 *SCOPE [actor]* : List the objects which are currently in scope for the actor. Actor defaults to player.
 
@@ -908,26 +925,6 @@ By defining the constant `DEBUG` (or adding -D to the inform 6 compiler commandl
 *TIMERS [on/off]* : Show which timers and daemons are being executed.
 
 *DEBUG REACTIVE* : Show which object have the reactive attribute but shouldn't and which don't have it but probably should. See [The reactive attribute](#the-reactive-attribute).
-
-### DebugIsARoom
-
-The debug verbs 'goto' and 'rooms' try to assess which objects are in fact rooms. They do this by checking if the object has a parent, and whether it has certain properties and attributes. If you have aliased properties and attributes to take on new meanings, some rooms may be incorrectly dismissed as non-rooms. Conversely, some objects may lack a parent at times, and may not have any properties or attributes that makes it look like a non-room.
-
-If you type "rooms" in your game (which has been compiled with -D), and you notice non-rooms listed as rooms, or rooms that are missing in the list, you can supply an entry point routine to fix this: `DebugIsARoom`. The library will call it with two parameters - an object ID and a verdict. If verdict is 0, it means the library doesn't think it's a room. If it's 1, the library thinks it's a room. You should return any of these values from the routine:
-* 0 to accept the library's verdict
-* 1 to decide it's a room
-* 2 to decide it's not a room
-
-Example implementation, for a game where you have created your own Room class:
-```
-#Ifdef DEBUG;
-[ DebugIsARoom p_obj p_verdict;
-    if(p_obj ofclass Room) return 1;
-    return 2;
-];
-#Endif;
-```
-
 
 ### DebugParseNameObject
 
@@ -1695,8 +1692,9 @@ These entry point routines are supported by PunyInform, but not by the standard 
 | --- | --- |
 | ChooseObjectsFinal | See [ChooseObjectsFinal](#chooseobjectsfinal) |
 | DebugParseNameObject | See [DebugParseNameObject](#debugparsenameobject) |
-| DisallowTakeAnimate | See [Animate Objects](#animate-objects)|
-| LibraryMessages | See [Library Messages and Customization](#library-messages-and-customization)|
+| DisallowTakeAnimate | See [Animate Objects](#animate-objects) |
+| IsARoom | See [Room Objects](#room-objects) |
+| LibraryMessages | See [Library Messages and Customization](#library-messages-and-customization) |
 
 ## Additional Public Routines
 
