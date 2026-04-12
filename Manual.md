@@ -875,8 +875,8 @@ To decide if the game is running on Ozmoo and has the eight extra colours availa
 
 Inform 6 has a standard way of deciding if a value can be the address of a routine or a string: `value ofclass Routine` and `value ofclass String` respectively. Unfortunately, this uses quite a few instructions. PunyInform offers a faster way, using two routines:
 
-`IsARoutine(value)` : Returns true if the value can be a routine
-`IsAString(value): Returns true if the value can be a string.
+* `IsARoutine(value)` : Returns true if the value can be a routine
+* `IsAString(value): Returns true if the value can be a string.
 
 NOTE: The Z-machine lacks typing as such, so we can't say for sure if a value is of a certain kind. What these routines are guaranteed to be able to distinguish between is:
 * Values -1, 0, 1, and object numbers
