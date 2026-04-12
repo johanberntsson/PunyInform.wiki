@@ -871,6 +871,20 @@ To combine these colours in a screen-safe way with the others, only use them whe
 
 To decide if the game is running on Ozmoo and has the eight extra colours available, you can call `OzmooColoursAvailable()` - if it returns true, you can use these colours.
 
+## IsARoutine and IsAString routines
+
+Inform 6 has a standard way of deciding if a value can be the address of a routine or a string: `value ofclass Routine` and `value ofclass String` respectively. Unfortunately, this uses quite a few instructions. PunyInform offers a faster way, using two routines:
+
+`IsARoutine(value)` : Returns true if the value can be a routine
+`IsAString(value): Returns true if the value can be a string.
+
+NOTE: The Z-machine lacks typing as such, so we can't say for sure if a value is of a certain kind. What these routines are guaranteed to be able to distinguish between is:
+* Values -1, 0, 1, and object numbers
+* Routine addresses
+* String addresses
+
+I.e. If you give it the valkue -1, or 5, the routine will know it's neither a routine address or a string address. But if you give it the value -2, it will actually assume it's a string address.
+
 ## In-Game Comment Support
 
 If a line of input begins with an asterisk (\*), it will be treated as a comment and ignored by the game. The game will simply display a message and prompt the player for another input.
