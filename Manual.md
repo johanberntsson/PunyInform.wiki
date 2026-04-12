@@ -1738,6 +1738,8 @@ These public routines are provided by PunyInform, but not by the standard librar
 | FastSpaces | Prints the specified number of spaces in an efficient manner. |
 | ImplicitDisrobeIfWorn | Take off the object if worn by actor, which must be player |
 | ImplicitGrabIfNotHeld | Take the object if not held by actor, which must be player |
+| IsARoutine | See [IsARoutine and IsAString routines](isaroutine-and-isastring-routines) |
+| IsAString | See [IsARoutine and IsAString routines](isaroutine-and-isastring-routines) |
 | ObjectCapacity | See [Capacity](#capacity) |
 | ObjIs | Printing-rule |
 | OnOff | Printing-rule |
