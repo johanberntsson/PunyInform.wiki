@@ -234,6 +234,10 @@ Another difference is that PunyInform doesn't support the `articles` (note the s
 
 Whenever a `short_name` routine is called, the global variable `caps_mode` is set to true if the call is made in the context of the printing rule `(The)`. This can be used by an object with the `proper` attribute to print the name differently depending on the situation. The default player object `selfobj` uses this to print either "You" or "yourself".
 
+## describe
+
+A `describe` property can either hold the value 2, or a routine which returns 2, to signal that the object hasn't been printed, and it shouldn't be printed in any form in this room description. This ensures that the Look routine won't think that it has printed an object and later print "You can **also** see..." when listing any remaining objects.
+
 ## Plural
 
 PunyInform can handle objects which share names, as long as they don't share all names, e.g. a blue book and a red book are okay. PunyInform does not offer support for indistinguishable objects, but it's possible to customize it enough to provide limited support even for this - see the file howto/indistinguishable.inf in the distribution. The library supports `pluralname` and the plural marking on dictionary words with the `//p` suffix. It also supports specifying a number of objects, such as "take two coins" which will only take up to two indistiguishable objects, even if more such objects are in scope.
@@ -627,7 +631,7 @@ Before even the room name is printed, the standard library prints an empty line.
 
 When deciding how to show objects, these are the rules that apply in PunyInform:
 
-* If the object provides `describe`, print or run it. If it's a string, or it's a routine and it returns true, the object will not be described any further. Note that this string or routine should start by printing a newline, unless it's a routine which decides not to print anything at all.
+* If the object provides `describe`, print or run it. If it's a string, or it's a routine and it returns true or 2 (see [describe](#describe)), the object will not be described any further. Note that this string or routine should start by printing a newline, unless it's a routine which decides not to print anything at all.
 * We will now figure out which the current description property of the object is:
   * If the object is a container or a door, it's `when_open` or `when_closed`, depending on its state. 
   * If the object is a switchable object, it's `when_on` or `when_off`, depending on its state.
@@ -1780,7 +1784,7 @@ These are the properties defined by the library:
 | capacity | Y |
 | d_to | |
 | daemon | | 
-| describe | | 
+| describe | Y | 
 | description | |
 | door_dir | |
 | door_to | |
@@ -1821,6 +1825,8 @@ These are the properties defined by the library:
 The properties articles, number, plural and short_name_indef, which are supported by the Inform 6 library, are not supported by PunyInform.
 
 * The `capacity` property doesn't have a default value in PunyInform. To check the capacity of an object, call `ObjectCapacity(object)`. If the object has a value, it's returned (unless the value is a routine, in which case it is executed and the return value is returned). If the object doesn't have a value for capacity, the value `DEFAULT_CAPACITY` is returned. This value is 100, unless you have defined it to be something else.
+
+* The `describe` property has the option of returning 2 in PunyInform, to say that the game hasn't been printed, nor should it be. See [describe](#describe).
 
 * The `grammar` property is potentially dangerous in the standard library, but safe in PunyInform, if the author sets `parser_one = 1` before returning a verb value, or `parser_one = -1` before returning a (-verb) value. See [Grammar property](#grammar-property).
 
