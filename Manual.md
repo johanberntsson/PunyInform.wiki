@@ -790,6 +790,23 @@ Parsing an object that's in a special scope: `ParseToken(TT_SCOPE, MyScopeRoutin
 
 DM4 writes that ParseToken may return GPR_FAIL, GPR_PREPOSITION, GPR_NUMBER, GPR_MULTIPLE or GPR_REPARSE. In addition to this the Inform 6 standard library also supports GPR_NOUN, GPR_HELD, GPR_MULTI, GPR_MULTIHELD, GPR_MULTIEXCEPT, GPR_MULTIINSIDE, and GPR_CREATURE. These return values are also supported in PunyInform and cause the parser to try to reparse the current token as a NOUN_OBJECT for GPR_NOUN, as a HELD_OBJECT for GRP_HELD and so on.
 
+### Grammar property
+
+Just like in the standard librart, the grammar property can return false, true, (verb) or (-verb). And just like in the standard library, there is a problem with this - if the dictionary is straddling the address $8000, it may be impossible for the parser tell if a certain value is of type (verb) or type (-verb). The solution in PunyInform, is for the game author to *also* set `parser_one = 1` when returning (verb), and set `parser_one = -1` when returning (-verb). If the routine returns a (verb) or (-verb) without setting `parser_one`, and the game has been compiled with `DEBUG` defined and with `RUNTIME_ERRORS` > 0, an error will be printed. The parser will still make its best guess as to what is meant, but this is a strong signal that the author need to update this routine.
+
+Example:
+```
+Object Shredder "shredder"
+  with
+    name 'shredder',
+    grammar [;
+      if(verb_word == 'take') {
+        parser_one = -1;
+        return -'destroy';
+      }
+    ];
+```
+
 ### Making some grammar lines meta
 
 The library defines some verbs as *meta*, i.e. which happen outside the game world, and don't take up a turn. Technically, this is a flag which is stored in the dictionary word for the verb. This is what it looks like in grammar:
@@ -1770,6 +1787,7 @@ These are the properties defined by the library:
 | each_turn | |
 | e_to | |
 | found_in | |
+| grammar | Y |
 | in_to | |
 | initial | |
 | inside_description | |
@@ -1803,6 +1821,8 @@ These are the properties defined by the library:
 The properties articles, number, plural and short_name_indef, which are supported by the Inform 6 library, are not supported by PunyInform.
 
 * The `capacity` property doesn't have a default value in PunyInform. To check the capacity of an object, call `ObjectCapacity(object)`. If the object has a value, it's returned (unless the value is a routine, in which case it is executed and the return value is returned). If the object doesn't have a value for capacity, the value `DEFAULT_CAPACITY` is returned. This value is 100, unless you have defined it to be something else.
+
+* The `grammar` property is potentially dangerous in the standard library, but safe in PunyInform, if the author sets `parser_one = 1` before returning a verb value, or `parser_one = -1` before returning a (-verb) value. See [Grammar property](#grammar-property).
 
 * `list_together` is only used if `OPTIONAL_LIST_TOGETHER` is defined. It is a common property, unless you declare it as an individual property using `Property individual list_together;`. Read more about list_together in [list_together](#list_together).
 
@@ -2217,6 +2237,10 @@ Your code attempted to pick or discard an array index which doens't exist, e.g. 
 **PunyInform error #10: Buffer overrun: Printing too many characters to a buffer**
 
 You issued a GOTO command in debug mode. The library prints the name of each object into a memory buffer to compare it to what you typed. This error means an object name was found to be longer than the buffer length, so now part of dynamic memory is corrupted. The default buffer size is 80 bytes. If you need a bigger buffer, define the constant GOTOSUB_BUFFER_SIZE and set it to the number of bytes you need. 
+
+**PunyInform error #11: Unsafe usage of grammar property**
+
+A `grammar` property routine returned a verb or (-verb) value, without setting `parser_one` accordingly. See [Grammar property](#grammar-property).
 
 **Cheap_scenery error #1: A cheap scenery property of [OBJECT] extends beyond property length - check entries with 3+ words**
 
