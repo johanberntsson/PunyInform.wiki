@@ -19,6 +19,7 @@ TABLE OF CONTENTS
   * [Room Objects](Manual#room-objects)
   * [Articles](Manual#articles)
   * [short_name](Manual#short_name)
+  * [describe](Manual#describe)
   * [Plural](Manual#plural)
   * [Inventory](Manual#inventory)
   * [list_together and LanguageNumber](#list_together-and-LanguageNumber)
