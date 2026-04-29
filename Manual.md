@@ -792,7 +792,7 @@ DM4 writes that ParseToken may return GPR_FAIL, GPR_PREPOSITION, GPR_NUMBER, GPR
 
 ### Grammar property
 
-Just like in the standard librart, the grammar property can return false, true, (verb) or (-verb). And just like in the standard library, there is a problem with this - if the dictionary is straddling the address $8000, it may be impossible for the parser tell if a certain value is of type (verb) or type (-verb). The solution in PunyInform, is for the game author to *also* set `parser_one = 1` when returning (verb), and set `parser_one = -1` when returning (-verb). If the routine returns a (verb) or (-verb) without setting `parser_one`, and the game has been compiled with `DEBUG` defined and with `RUNTIME_ERRORS` > 0, an error will be printed. The parser will still make its best guess as to what is meant, but this is a strong signal that the author need to update this routine.
+Just like in the standard library, the grammar property can return false, true, (verb) or (-verb). And just like in the standard library, there is a problem with this - if the dictionary is straddling the address $8000, it may be impossible for the parser tell if a certain value is of type (verb) or type (-verb). The solution in PunyInform, is for the game author to *also* set `parser_one = 1` when returning (verb), and set `parser_one = -1` when returning (-verb). If the routine returns a (verb) or (-verb) without setting `parser_one`, and the game has been compiled with `DEBUG` defined and with `RUNTIME_ERRORS` > 0, an error will be printed. The parser will still make its best guess as to what is meant, but this is a strong signal that the author needs to update this routine.
 
 Example:
 ```
