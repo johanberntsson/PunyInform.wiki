@@ -49,6 +49,7 @@ TABLE OF CONTENTS
   * [Parser](Manual#parser)
     * [ChooseObjectsFinal](Manual#chooseobjectsfinal)
     * [ParseToken](Manual#parsetoken)
+    * [Grammar property](Manual#grammar-property)
     * [Making some grammar lines meta](Manual#making-some-grammar-lines-meta)
   * [Colours](Manual#colours)
   * [IsARoutine and IsAString routines](Manual#isaroutine-and-isastring-routines)
