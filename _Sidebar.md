@@ -61,6 +61,7 @@ TABLE OF CONTENTS
   * [Debugging](Manual#debugging)
   * [Customizing the Library](Manual#customizing-the-library)
   * [Limitations for z3](Manual#limitations-for-z3)
+  * [Limitations for z4](Manual#limitations-for-z4)
   * [Properties](Manual#properties)
 * [Extensions](Manual#extensions)
   * [cheap_scenery](Manual#cheap_scenery)
