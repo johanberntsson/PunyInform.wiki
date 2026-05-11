@@ -27,7 +27,7 @@ The main goal of PunyInform is to allow for games which are fast and have a smal
 
 PunyInform is based on the Inform 6 standard library, developed by Graham Nelson. In this document DM4 refers to the _Inform_ _Designer's Manual, 4th edition_, which is availble online at: [http://www.inform-fiction.org/manual/html/index.html](http://www.inform-fiction.org/manual/html/index.html)
 
-A PunyInform game can be compiled to Z-code version 3, 5 or 8 (z3, z5 or z8), but not Glulx. To compile games using PunyInform, you need the official Inform compiler maintained by David Kinder, at [https://github.com/DavidKinder/Inform6](https://github.com/DavidKinder/Inform6). Binaries can be found at [if-archive](http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6Xexecutables.html). Please note that PunyInform uses features that were introduced in Inform v6.44 and using earlier versions of the compiler will cause errors. We recommend using the latest stable release of the compiler.
+A PunyInform game can be compiled to Z-code version 3, 4, 5 or 8 (z3, z4, z5 or z8), but not Glulx. To compile games using PunyInform, you need the official Inform compiler maintained by David Kinder, at [https://github.com/DavidKinder/Inform6](https://github.com/DavidKinder/Inform6). Binaries can be found at [if-archive](http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6Xexecutables.html). Please note that PunyInform uses features that were introduced in Inform v6.44 and using earlier versions of the compiler will cause errors. We recommend using the latest stable release of the compiler.
 
 Apart from this manual, you need to know about two more documents, both available in the documentation folder of the PunyInform distribution:
 
@@ -107,7 +107,7 @@ Meta actions: ActionsOn, ActionsOff, **Debug** *, Forest, GoNear, Goto, Pronouns
 
 ### UNDO
 
-Defining `OPTIONAL_PROVIDE_UNDO` activates the 'undo' command, which can be used on interpreters that support undo. This will also make the library mention undo as an option if the player dies/loses. If DEATH_MENTION_UNDO is defined, the option to use undo is always mentioned when the game ends, even if the player has won. Note that undo is not supported in z3 games.
+Defining `OPTIONAL_PROVIDE_UNDO` activates the 'undo' command, which can be used on interpreters that support undo. This will also make the library mention undo as an option if the player dies/loses. If DEATH_MENTION_UNDO is defined, the option to use undo is always mentioned when the game ends, even if the player has won. Note that undo is not supported in z3 or z4 games.
 
 ### Implicit actions
 
@@ -485,7 +485,7 @@ Include "puny.h";
 ];
 ```
 
-For z3 games, the layout of the statusline is controlled by the interpreter and not the library. You can only choose between displaying time or score. For z5 and z8 games, PunyInform has its own implementation of the statusline, and it differs a bit from the standard library's implementation:
+For z3 games, the layout of the statusline is controlled by the interpreter and not the library. You can only choose between displaying time or score. For z4, z5 and z8 games, PunyInform has its own implementation of the statusline, and it differs a bit from the standard library's implementation:
 
 * The statusline routine is responsible for printing newline characters when the game starts. See [DrawStatusLine: Printing newlines](#drawstatusline-printing-newlines).
 * The statusline is printed using a lot fewer instructions, making it render noticably faster on slow machines.
@@ -836,7 +836,7 @@ Extend 'save' replace
 
 ## Colours
 
-When writing a game in z5 or z8 format, it's possible to change the colour of text and background. PunyInform provides some support for this. There is an example of how to do this in howto/colours.inf in the PunyInform distribution. This code also shows how you might go about writing a game which can be compiled to z3 or z5, with colour support in the z5 version.
+When writing a game in z5 or z8 format, it's possible to change the colour of text and background. PunyInform provides some support for this. There is an example of how to do this in howto/colours.inf in the PunyInform distribution. This code also shows how you might go about writing a game which can be compiled to z3, z4 or z5, with colour support in the z5 version only.
 
 In order to use colours, do the following in `Initialise`:
 
@@ -849,7 +849,7 @@ In order to use colours, do the following in `Initialise`:
 * If you're using the talk_menu extension, you can set `clr_talk_menu` to a colour if you want to have the menu appear in a different colour.
 * Call `ClearScreen(WIN_ALL);`. This tells the interpreter to start using the new colours, and clears the screen.
 
-After having done this, if you want to change the text colour for a piece of text in the game, call `ChangeFgColour` with the colour you want to use. This sets `clr_fg` to the new colour and, if `clr_on` is `true`, tells the interpreter to change the colour. To return to the original text colour, call `ChangeFgColour` again, with the original foreground colour. This routine, along with the colour constants shown below, is defined for z3 as well, to aid in writing games that can be compiled to either format. 
+After having done this, if you want to change the text colour for a piece of text in the game, call `ChangeFgColour` with the colour you want to use. This sets `clr_fg` to the new colour and, if `clr_on` is `true`, tells the interpreter to change the colour. To return to the original text colour, call `ChangeFgColour` again, with the original foreground colour. This routine, along with the colour constants shown below, is defined for z3 and z4 as well, to aid in writing games that can be compiled to either format. 
 
 The colour constants that can be used are:
 
@@ -992,15 +992,15 @@ The optional parts of PunyInform can be enabled with these constants:
 | | | |
 | NO_SCORE | -254 | Don't include any code for keeping track of score. The value of the constant is shown as the score on the statusline in z3. |
 | | | |
-| OPTIONAL_SL_NO_ SCORE | -40 | Don't show score on the statusline in z5+ games.  Defining `NO_SCORE` will define `OPTIONAL_SL_NO_SCORE` automatically. |
+| OPTIONAL_SL_NO_ SCORE | -40 | Don't show score on the statusline in z4+ games.  Defining `NO_SCORE` will define `OPTIONAL_SL_NO_SCORE` automatically. |
 | | | |
-| OPTIONAL_SL_NO_ MOVES | -36 | Don't show moves on the statusline in z5+ games. |
+| OPTIONAL_SL_NO_ MOVES | -36 | Don't show moves on the statusline in z4+ games. |
 | | | |
 | OPTIONAL_ALLOW_ WRITTEN_NUMBERS | 260 | Enable parsing of 'one', 'two' etc as numbers. |
 | | | |
 | OPTIONAL_ LANGUAGE_NUMBER | 168 | Add the routine `LanguageNumber(n)` to print a number with words, taking `DIALECT_US` into account. Can be used with `OPTIONAL_LIST_TOGETHER`. See [list_together and LanguageNumber](#list_together-and-LanguageNumber) for some notes on this.|
 | | | |
-| OPTIONAL_ NON_FLASHING_ STATUSLINE | 44 | Use an alternate statutsline routine for z5, which doesn't fill the statusline with reverse spaces before printing the statusline information. This alternate version is slightly faster, but it's not compatible with some old interpreters (MaxZip on MacOS and Infocom's interpreter for Amiga, maybe others as well.)|
+| OPTIONAL_ NON_FLASHING_ STATUSLINE | 44 | Use an alternate statutsline routine for z4+ format, which doesn't fill the statusline with reverse spaces before printing the statusline information. This alternate version is slightly faster, but it's not compatible with some old interpreters (MaxZip on MacOS and Infocom's interpreter for Amiga, maybe others as well.)|
 | | | |
 | OPTIONAL_ EXTENDED_ METAVERBS | 794 | Add a set of less important, but nice to have, meta verbs to the grammar. |
 | | | |
@@ -1081,18 +1081,27 @@ If you want to compile a game to z3 format, this is what you need to keep in min
 - It is not possible to wait for the user to press a key, or read a single keypress - you can only read a whole line of input.
 - The interpreter is responsible for displaying the statusline. It will show a score even if you define NO_SCORE. It's not possible to hide the statusline.
 
-When the player is inside an object, in a z5 game, the library will print the name of the object on the statusline, in definite form ("The box"). In a z3 game, the object name string will be printed as-is, typically like "box". This behavior in z3 games is part of the Z-machine specification so it's nothing that the game or the library can change. If you want a z3 game to print a different name for when the player is inside the object, you can set the object name string to the desired name, and override it with `short_name` for all other uses, like this:
+When the player is inside an object, in a z4+ game, the library will print the name of the object on the statusline, in definite form ("The box"). In a z3 game, the object name string will be printed as-is, typically like "box". This behavior in z3 games is part of the Z-machine specification so it's nothing that the game or the library can change. If you want a z3 game to print a different name for when the player is inside the object, you can set the object name string to the desired name, and override it with `short_name` for all other uses, like this:
 
 ```
 Object box "The box"
    with short_name "box",
    has container openable enterable;
 ```
+## Limitations for z4
+
+If you want to compile a game to z4 format, these are the limitations you have to consider, compared to z5 format:
+
+- When using message passing (like `MyBox.AddWeight(5)` ), no more than one argument may be passed. (In regular Inform, message passing doesn't work at all in z4.)
+- Dynamic object creation and deletion can not be used.
+- It is not possible to support the 'undo' verb.
+- Player input can't be re-tokenized. This is an advanced technique that is often used with non-English languages in the standard library.
+
 ## Properties
 
 Properties are used to store values in objects.
 
-A property can either be common or individual. Common properties are a little faster to access and use a little less memory than individual properties. A z5 or z8 game can use a maximum of 62 common properties, while a z3 game can use a maximum of 30 common properties. PunyInform uses 27 common properties, so if you're building a z3 game, you can only add three common properties. The value of a common property can always be read, but it can only be written if it has been included in the object declaration. If you don't include it, there is no memory allocated to store a value. If you read the value of such a property, you just get the default value (typically 0).
+A property can either be common or individual. Common properties are a little faster to access and use a little less memory than individual properties. A z4, z5 or z8 game can use a maximum of 62 common properties, while a z3 game can use a maximum of 30 common properties. PunyInform uses 27 common properties, so if you're building a z3 game, you can only add three common properties. The value of a common property can always be read, but it can only be written if it has been included in the object declaration. If you don't include it, there is no memory allocated to store a value. If you read the value of such a property, you just get the default value (typically 0).
 
 A common property is created by declaring it with
 
@@ -1118,7 +1127,7 @@ To check if an object has a value for a property (to see if it can be written if
 If(Dog provides description) …
 ```
 
-A property can be used to store a 16-bit value, or an array of values. In z5, a property array can hold up to 32 values. In z3, a property array can only hold 4 values if it's in a common property but 32 values if it's in an individual property.
+A property can be used to store a 16-bit value, or an array of values. In z4/z5/z8, a property array can hold up to 32 values. In z3, a property array can only hold 4 values if it's in a common property but 32 values if it's in an individual property.
 
 If a property is declared as additive, the values for an object are concatenated with the values of its class(-es), if any, and put into an array.
 
@@ -1171,7 +1180,7 @@ In the `SceneryReply` routine, there are three special routines you can use to e
 * `CSHasAdjective('xyz')` - returns true if `xyz` is one of the adjectives that can be used to refer to this cheap scenery object.    
 * `CSHasWord('xyz')` - returns true if `xyz` is one of the nouns or adjectives that can be used to refer to this cheap scenery object.    
 
-Note: If you want to use this library extension in a Z-code version 3 game, you must NOT declare `cheap_scenery` as a common property, or it will only be able to hold one scenery object instead of ten. For z5 and z8, you can declare it as a common property if you like, or let it be an individual property. Using a common property makes for a smaller and faster game.
+Note: If you want to use this library extension in a Z-code version 3 game, you must NOT declare `cheap_scenery` as a common property, or it will only be able to hold one scenery object instead of ten. For z4, z5 and z8, you can declare it as a common property if you like, or let it be an individual property. Using a common property makes for a smaller and faster game.
 
 Before including this extension, you can also define a string to replace the default answer, called CS_DEFAULT_MSG. This isn't terribly useful for a game programmer, as `SceneryReply` gives you a lot more power, and can be used to replace the default answer as well. However, it may come in handy for someone creating a library extension. Here's how to do it:
 
@@ -1521,9 +1530,9 @@ You can customize the following messages by defining them as strings or routines
 * `TM_MSG_EXIT` - The message printed when the player chooses to end the conversation.
 * `TM_MSG_NO_TOPICS` - The message to tell the player they can't talk to the person now, since there are no active topics.
 * `TM_MSG_EXIT_OPTION` - The text for the option to leave the conversation.
-* `TM_MSG_PAGE_OPTION` (z5 only) - The text to indicate that N can be used to see the next page of options.
-* `TM_MSG_EXIT_OPTION_SHORT` (z5 only) - The text for the option to leave the conversation, for screens with less than 40 columns.
-* `TM_MSG_PAGE_OPTION_SHORT` (z5 only) - The text to indicate that N can be used to see the next page of options, for screens with less than 40 columns.
+* `TM_MSG_PAGE_OPTION` (z4+ only) - The text to indicate that N can be used to see the next page of options.
+* `TM_MSG_EXIT_OPTION_SHORT` (z4+ only) - The text for the option to leave the conversation, for screens with less than 40 columns.
+* `TM_MSG_PAGE_OPTION_SHORT` (z4+ only) - The text to indicate that N can be used to see the next page of options, for screens with less than 40 columns.
 
 You can also decide exactly how a line is printed, including the printing of name of the actor saying the line, by defining a routine called `TMPrintLine` before including the extension. To do this, it's easiest to copy this routine from ext_talk_menu.h and use that as a starting point. Note that you don't need to use the `Replace` directive.
 
@@ -1574,7 +1583,7 @@ The second routine, `HelpInfo` above, should simply look at `menu_item` (1 to 3 
 ## quote_box
 
 This is an extension to let games show a simple quote box.
-For z5+ games, the extension will try to center the quote box on the screen,
+For z4+ games, the extension will try to center the quote box on the screen,
 by reading the screen width reported by the interpreter in the header.
 
 For z3, this information is not available. Instead, it can do it in two ways:
@@ -1704,7 +1713,7 @@ These entry point routines are supported by PunyInform, as described in the DM4.
 | TimePasses | |
 | UnknownVerb | |
 
-`BeforeParsing` is sometimes used in the standard library to change some words into other words, and then re-tokenize input. This is also possible in PunyInform, when compiling to z5+. In Z-machine version 3, there is no `@tokenise` opcode. Still, BeforeParsing can be useful, regardless of Z-machine version. E.g. let's say you have a set of microscopes in your game, and you want the parser to understand GET MICROSCOPE as well as GET MICROSCOPES, but you would need at least 11 characters of dictionary resolution to make "microscope" and "microscopes" two different dictionary words, something that the Z-machine can't provide. One solution would be to have `BeforeParsing` recognize "microscopes" in player input, and change the parse table entry so it appears as if the player typed a shorter synonym for the microscopes, e.g. `'scopes//p'`:
+`BeforeParsing` is sometimes used in the standard library to change some words into other words, and then re-tokenize input. This is also possible in PunyInform, when compiling to z5+. In Z-machine version 3 and 4, there is no `@tokenise` opcode. Still, BeforeParsing can be useful, regardless of Z-machine version. E.g. let's say you have a set of microscopes in your game, and you want the parser to understand GET MICROSCOPE as well as GET MICROSCOPES, but you would need at least 11 characters of dictionary resolution to make "microscope" and "microscopes" two different dictionary words, something that the Z-machine can't provide. One solution would be to have `BeforeParsing` recognize "microscopes" in player input, and change the parse table entry so it appears as if the player typed a shorter synonym for the microscopes, e.g. `'scopes//p'`:
 ```
 [ BeforeParsing _i;
     for(_i = NumberWords(): _i > 0 : _i--)
@@ -1737,8 +1746,8 @@ These routines are supported by both the standard library and PunyInform, but ar
 
 | **Routine Name** | **Comment** |
 | --- | --- |
-| ChangeFgColour | Works for z5. Exists but does nothing for z3. |
-| ClearScreen | Exists for z5 only. Call with argument WIN_ALL, WIN_STATUS or WIN_MAIN |
+| ChangeFgColour | Works for z5+. Exists but does nothing for z3 and z4. |
+| ClearScreen | Exists for z5+ only. Call with argument WIN_ALL, WIN_STATUS or WIN_MAIN |
 | NumberWord | |
 | NumberWords | |
 | PrintOrRun | |
