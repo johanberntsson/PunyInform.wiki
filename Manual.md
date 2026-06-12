@@ -900,6 +900,7 @@ Inform 6 has a standard way of deciding if a value can be the address of a routi
 * `IsAString(value)`: Returns true if the value can be a string.
 
 NOTE: The Z-machine lacks typing as such, so we can't say for sure if a value is of a certain kind. What these routines are guaranteed to be able to distinguish between is:
+
 * Values -1, 0, 1, and object numbers
 * Routine addresses
 * String addresses
