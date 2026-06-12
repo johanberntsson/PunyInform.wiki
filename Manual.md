@@ -1024,6 +1024,8 @@ The optional parts of PunyInform can be enabled with these constants:
 | | | |
 | OPTIONAL_MANUAL_ SCOPE_BOOST | 30 | Look for opportunities to skip checking `react_before`, `react_after` and `each_turn`. See [Manual Scope Boost](#manual-scope-boost) for instructions on how to use it. |
 | | | |
+| OPTIONAL_NO_ ADD_TO_SCOPE | -288 | Skip support for the `add_to_scope` property. This makes the game smaller. Also, it stops the library from defining the `add_to_scope` property. |
+| | | |
 | OPTIONAL_NO_ DARKNESS | -322 | Skip support for light and darkness - there is always light everywhere. Unlike most of the optionals, this one makes the game smaller. Also, it stops the library from defining the `light` attribute. |
 | | | |
 | OPTIONAL_ORDERED_ TIMERS | 100 | Lets you assign an order number (property `timer_order`, default = 100) to each timer or daemon, defining the order of execution - low numbers execute early. |
