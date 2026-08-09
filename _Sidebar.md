@@ -70,6 +70,7 @@ TABLE OF CONTENTS
   * [menu](Manual#menu)
   * [quote_box](Manual#quote_box)
   * [waittime](Manual#waittime)
+  * [z6graphics](Manual#z6graphics)
 * [Appendix A: List of Routines](Manual#appendix-a-list-of-routines)
   * [Library Routines](Manual#library-routines)
   * [Entry Point Routines](Manual#entry-point-routines)

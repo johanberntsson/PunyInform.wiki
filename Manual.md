@@ -9,7 +9,7 @@ usepackage{longtable}\setlength{\LTleft}{2em}
 
 _An Inform library for writing compact and fast text adventures._
 
-Version 6.7, 12 June 2026
+Version 6.8, 9 August 2026
 
 &nbsp;
 
@@ -27,7 +27,7 @@ The main goal of PunyInform is to allow for games which are fast and have a smal
 
 PunyInform is based on the Inform 6 standard library, developed by Graham Nelson. In this document DM4 refers to the _Inform_ _Designer's Manual, 4th edition_, which is availble online at: [http://www.inform-fiction.org/manual/html/index.html](http://www.inform-fiction.org/manual/html/index.html)
 
-A PunyInform game can be compiled to Z-code version 3, 4, 5 or 8 (z3, z4, z5 or z8), but not Glulx. To compile games using PunyInform, you need the official Inform compiler maintained by David Kinder, at [https://github.com/DavidKinder/Inform6](https://github.com/DavidKinder/Inform6). Binaries can be found at [if-archive](http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6Xexecutables.html). Please note that PunyInform uses features that were introduced in Inform v6.44 and using earlier versions of the compiler will cause errors. We recommend using the latest stable release of the compiler.
+A PunyInform game can be compiled to Z-code version 3, 4, 5, 6 or 8 (z3, z4, z5, z6 or z8), but not Glulx. To compile games using PunyInform, you need the official Inform compiler maintained by David Kinder, at [https://github.com/DavidKinder/Inform6](https://github.com/DavidKinder/Inform6). Binaries can be found at [if-archive](http://www.ifarchive.org/indexes/if-archiveXinfocomXcompilersXinform6Xexecutables.html). Please note that PunyInform uses features that were introduced in Inform v6.44 and using earlier versions of the compiler will cause errors. We recommend using the latest stable release of the compiler.
 
 Apart from this manual, you need to know about two more documents, both available in the documentation folder of the PunyInform distribution:
 
@@ -77,7 +77,7 @@ After including puny.h, you add game code and an `Initialise` routine, as in oth
 
 ## Actions
 
-PunyInform has most of the actions that the standard library has, but they are divided into four sets + the undo action. The basic set of actions is part of the core library. Then there is a set of normal actions which can be enabled by defining the constant OPTIONAL_EXTENDED_VERBSET and a set of meta actions which can be enabled by defining OPTIONAL_EXTENDED_METAVERBS. OPTIONAL_PROVIDE_UNDO provides the undo verb (z5 and z8 only).  Finally, just as in the standard library, there is a set of debug verbs, which can be enabled by defining the symbol DEBUG.
+PunyInform has most of the actions that the standard library has, but they are divided into four sets + the undo action. The basic set of actions is part of the core library. Then there is a set of normal actions which can be enabled by defining the constant OPTIONAL_EXTENDED_VERBSET and a set of meta actions which can be enabled by defining OPTIONAL_EXTENDED_METAVERBS. OPTIONAL_PROVIDE_UNDO provides the undo verb (z5, z6 and z8 only).  Finally, just as in the standard library, there is a set of debug verbs, which can be enabled by defining the symbol DEBUG.
 
 ### The basic actions
 
@@ -485,7 +485,7 @@ Include "puny.h";
 ];
 ```
 
-For z3 games, the layout of the statusline is controlled by the interpreter and not the library. You can only choose between displaying time or score. For z4, z5 and z8 games, PunyInform has its own implementation of the statusline, and it differs a bit from the standard library's implementation:
+For z3 games, the layout of the statusline is controlled by the interpreter and not the library. You can only choose between displaying time or score. For z4, z5, z6 and z8 games, PunyInform has its own implementation of the statusline, and it differs a bit from the standard library's implementation:
 
 * The statusline routine is responsible for printing newline characters when the game starts. See [DrawStatusLine: Printing newlines](#drawstatusline-printing-newlines).
 * The statusline is printed using a lot fewer instructions, making it render noticably faster on slow machines.
@@ -836,7 +836,7 @@ Extend 'save' replace
 
 ## Colours
 
-When writing a game in z5 or z8 format, it's possible to change the colour of text and background. PunyInform provides some support for this. There is an example of how to do this in howto/colours.inf in the PunyInform distribution. This code also shows how you might go about writing a game which can be compiled to z3, z4 or z5, with colour support in the z5 version only.
+When writing a game in z5 or z8 format, it's possible to change the colour of text and background (z6 can also do this but it's very different, [z6graphics](#z6graphics) below). PunyInform provides some support for this. There is an example of how to do this in howto/colours.inf in the PunyInform distribution. This code also shows how you might go about writing a game which can be compiled to z3, z4 or z5, with colour support in the z5 version only.
 
 In order to use colours, do the following in `Initialise`:
 
@@ -1033,7 +1033,7 @@ The optional parts of PunyInform can be enabled with these constants:
 | | | |
 | OPTIONAL_PRINT_ SCENERY_CONTENTS | 82 | Have 'look' show what is in/on containers and supporters which have the scenery attribute. |
 | | | |
-| OPTIONAL_PROVIDE_ UNDO | 240 | Add undo functionality (z5 and z8 only). |
+| OPTIONAL_PROVIDE_ UNDO | 240 | Add undo functionality (z5, z6 and z8 only). |
 | | | |
 | OPTIONAL_REACTIVE_ PARSE_NAME | 16 | Let objects which provide `parse_name` have the `reactive` attribute. See [The reactive attribute](#the-reactive-attribute) for instructions on how to use it. |
 | | | |
@@ -1104,7 +1104,7 @@ If you want to compile a game to z4 format, these are the limitations you have t
 
 Properties are used to store values in objects.
 
-A property can either be common or individual. Common properties are a little faster to access and use a little less memory than individual properties. A z4, z5 or z8 game can use a maximum of 62 common properties, while a z3 game can use a maximum of 30 common properties. PunyInform uses 27 common properties, so if you're building a z3 game, you can only add three common properties. The value of a common property can always be read, but it can only be written if it has been included in the object declaration. If you don't include it, there is no memory allocated to store a value. If you read the value of such a property, you just get the default value (typically 0).
+A property can either be common or individual. Common properties are a little faster to access and use a little less memory than individual properties. A z4, z5, z6 or z8 game can use a maximum of 62 common properties, while a z3 game can use a maximum of 30 common properties. PunyInform uses 27 common properties, so if you're building a z3 game, you can only add three common properties. The value of a common property can always be read, but it can only be written if it has been included in the object declaration. If you don't include it, there is no memory allocated to store a value. If you read the value of such a property, you just get the default value (typically 0).
 
 A common property is created by declaring it with
 
@@ -1130,7 +1130,7 @@ To check if an object has a value for a property (to see if it can be written if
 If(Dog provides description) …
 ```
 
-A property can be used to store a 16-bit value, or an array of values. In z4/z5/z8, a property array can hold up to 32 values. In z3, a property array can only hold 4 values if it's in a common property but 32 values if it's in an individual property.
+A property can be used to store a 16-bit value, or an array of values. In z4/z5/z6/z8, a property array can hold up to 32 values. In z3, a property array can only hold 4 values if it's in a common property but 32 values if it's in an individual property.
 
 If a property is declared as additive, the values for an object are concatenated with the values of its class(-es), if any, and put into an array.
 
@@ -1183,7 +1183,7 @@ In the `SceneryReply` routine, there are three special routines you can use to e
 * `CSHasAdjective('xyz')` - returns true if `xyz` is one of the adjectives that can be used to refer to this cheap scenery object.    
 * `CSHasWord('xyz')` - returns true if `xyz` is one of the nouns or adjectives that can be used to refer to this cheap scenery object.    
 
-Note: If you want to use this library extension in a Z-code version 3 game, you must NOT declare `cheap_scenery` as a common property, or it will only be able to hold one scenery object instead of ten. For z4, z5 and z8, you can declare it as a common property if you like, or let it be an individual property. Using a common property makes for a smaller and faster game.
+Note: If you want to use this library extension in a Z-code version 3 game, you must NOT declare `cheap_scenery` as a common property, or it will only be able to hold one scenery object instead of ten. For z4, z5, z6 and z8, you can declare it as a common property if you like, or let it be an individual property. Using a common property makes for a smaller and faster game.
 
 Before including this extension, you can also define a string to replace the default answer, called CS_DEFAULT_MSG. This isn't terribly useful for a game programmer, as `SceneryReply` gives you a lot more power, and can be used to replace the default answer as well. However, it may come in handy for someone creating a library extension. Here's how to do it:
 
@@ -1649,6 +1649,123 @@ This extension also includes the parse routine `parsetime` to parse times of day
 In a game showing score/turns on the statusline, the commands to wait for a certain number of turns, minutes or hours still work. A minute is considered the same as a turn. The command to wait until a certain time of day is not available, and neither is the `parsetime` routine.
 
 This extension must be included after including "puny.h". Before including it, you may define the constants `MAX_WAIT_MINUTES` and `MAX_WAIT_MOVES` to say how long the player is allowed to wait for using a single command.
+
+## z6graphics
+
+(Can also be used with the standard library, when compiling to Z-code)
+
+This extension gives z6 games access to the version 6 screen model: eight independent windows, a colour per window, a free-floating cursor, mouse clicks and pictures. It is a thin layer of named routines and constants over the z6 opcodes, so it uses no other part of the library, and it can be included before or after "puny.h".
+
+The extension can only be used in z6 mode, and compiling it in any other version gives an error. A game that can be compiled to several versions must therefore guard the include:
+
+```
+#Iftrue (#version_number == 6);
+Include "ext_z6graphics.h";
+#Endif;
+```
+
+The core library already handles the parts of z6 that a normal game needs, in particular the statusline, so this extension is only needed for games that want to lay out the screen themselves. Be aware that PunyInform uses window 1 for the statusline. If your game shows a statusline, leave window 1 alone and use windows 2-7 for your own windows.
+
+### Units and characters
+
+In z6, the screen is measured in *units*, and the specification doesn't say how big a unit is. A game must never assume a particular size, but always ask the interpreter and calculate from that. Since games usually want to think in rows and columns, most routines come in two forms: `_Units`, which works in the interpreter's units, and `_Chars`, which works in characters and does the conversion for you. Rows and columns are counted from 1, as elsewhere in the library.
+
+These routines report the size of the font in the current window and convert between the two systems:
+
+* `Z6FontHeight()`, `Z6FontWidth()`: the height and width of one character, in units. Never less than 1.
+* `Z6RowToY(row)`, `Z6ColToX(col)`: characters to units.
+* `Z6YToRow(y)`, `Z6XToCol(x)`: units to characters.
+
+### Screen model and windows
+
+A z6 game has eight windows, numbered 0-7. They are independent, they may overlap, and each of them has its own position, size, cursor, colours and text style. Window 0 is the one the game normally prints in.
+
+* `Z6ShowWindow_Chars(window, col, row, width, height)`: place a window with its top left corner at the given character position, give it the given size, clear it and make it the current window.
+* `Z6ShowWindow_Units(window, x, y, width, height)`: the same, in units. Note that this routine takes the position as x (column) first and y (row) second, unlike the `@move_window` opcode.
+* `Z6HideWindow(window)`: erase the window, set its size to zero and return to window 0.
+* `Z6SetWindow(window)`: make a window current, so that printing goes there.
+* `Z6EraseWindow(window)`: clear a window, using its own background colour.
+* `Z6FormatWindow(window, flags, operation)`: set the window's style flags, see below.
+
+`Z6GetWindowProp` and `Z6SetWindowProp` are used to set and get window properties, as described in the z-machine specification, section 8.8.3.2. A window meant to hold a fixed piece of layout, like a panel or a menu, typically wants wrapping and buffering but not scrolling, so that a line too long for it can't push the rest of the panel off the screen.
+
+### Colours
+
+`Z6SetColour(foreground, background, window)` sets the colours of one window. Unlike in z5, where the colours belong to the whole screen, each z6 window has a pair of its own, and a window keeps its colours until they are changed again. The colours take effect for text printed after the call, and for the next `Z6EraseWindow`, so the usual way to recolour a window is to set the colours and then erase it. In addition to the normal colours, z6 also defines `CLR_LIGHT_GREY`, `CLR_MEDIUM_GREY`, `CLR_DARK_GREY` and `CLR_TRANSPARENT`.
+
+### Cursor
+
+Each window has its own cursor, and the position is given relative to the window, not to the screen.
+
+* `Z6MoveCursor_Chars(col, row)`: move the cursor in the current window. Note that the column comes first.
+* `Z6CursorRow_Chars()`, `Z6CursorCol_Chars()`: where the cursor is, in characters.
+* `Z6CursorRow_Units()`, `Z6CursorCol_Units()`: the same, in units.
+
+To move the cursor in units, use `@set_cursor y x` directly, remembering that this opcode takes the row first.
+
+### Mouse
+
+The mouse is read on demand: the interpreter reports a click as an input character, and the game then asks where it happened.
+
+* `Z6MouseWindow(window)`: only clicks inside this window are reported. Give -1 to have clicks anywhere on the screen reported.
+* `Z6ReadMouse()`: read the current state of the mouse into the array `z6_current_mouse`.
+* `Z6MouseRow_Chars()`, `Z6MouseCol_Chars()`: where the mouse was, in characters.
+* `Z6MouseRow_Units()`, `Z6MouseCol_Units()`: the same, in units.
+
+A click arrives from `@read_char` as one of these three characters:
+
+| **Constant** | **Meaning** |
+| --- | --- |
+| `Z6_CLICK_SINGLE` | single click (254) |
+| `Z6_CLICK_DOUBLE` | double click (253) |
+| `Z6_CLICK_MENU` | a menu was used (252) |
+
+and a typical input loop looks like this:
+
+```
+Z6MouseWindow(-1);
+while(true) {
+    @read_char 1 -> c;
+    if(c == 13) break;
+    if(c == Z6_CLICK_SINGLE or Z6_CLICK_DOUBLE) {
+        Z6ReadMouse();
+        ! act on Z6MouseRow_Chars() and Z6MouseCol_Chars()
+    }
+}
+```
+
+### Pictures
+
+Pictures are numbered, and which pictures exist is decided by the interpreter, typically by a Blorb file accompanying the game. A game should always ask before drawing.
+
+* `Z6PictureExists(picture)`: true if the picture exists. It also fills the array `z6_picture_info` with the size of the picture, so a game that is about to ask for the size anyway can just call one of the routines below.
+* `Z6PictureHeight_Units(picture)`, `Z6PictureWidth_Units(picture)`: the size of the picture in units, or false if it doesn't exist.
+* `Z6PictureRows_Chars(picture)`, `Z6PictureCols_Chars(picture)`: how many rows and columns of characters the picture covers. These round up, so that the answer always covers the whole picture.
+* `Z6DrawPictureHere(picture)`: draw the picture with its top left corner at the cursor in the current window.
+
+`Z6PictureExists(0)` is a special case, defined by the specification: it succeeds if the interpreter can display pictures at all, and then `z6_picture_info-->0` holds the number of pictures and `z6_picture_info-->1` the release number of the picture file.
+
+To draw a picture somewhere else, either move the cursor there first with `Z6MoveCursor_Chars` and call `Z6DrawPictureHere`, or use the opcode directly: `@draw_picture picture y x`, where the position is in units and the row comes first. A picture is erased with `@erase_picture picture y x`, which fills the area with the current background colour.
+
+Remember that a picture drawn in a scrolling window scrolls with the text, and that a picture is not remembered by the interpreter: if something is drawn on top of it, the game has to draw it again.
+
+### Example
+
+The test program at the end of ext_z6graphics.h opens two coloured windows on a third background colour, reports mouse clicks in the first of them, and puts the screen back when the player presses RETURN. This is what a small piece of it looks like:
+
+```
+Include "ext_z6graphics.h";
+
+[ ShowPanel;
+    ! a 30x3 panel at column 3, row 4, black on cyan, not scrolling
+    Z6FormatWindow(1, Z6_WIN_WRAPPING, Z6_WSTYLE_SET);
+    Z6SetColour(CLR_BLACK, CLR_CYAN, 1);
+    Z6ShowWindow_Chars(1, 3, 4, 30, 3);
+    Z6MoveCursor_Chars(1, 1);
+    print "A panel.";
+    Z6SetWindow(0);
+];
+```
 
 # Appendix A: List of Routines
 
