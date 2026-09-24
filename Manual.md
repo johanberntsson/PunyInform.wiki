@@ -1859,6 +1859,7 @@ These entry point routines are supported by PunyInform, but not by the standard 
 | DisallowTakeAnimate | See [Animate Objects](#animate-objects) |
 | IsARoom | See [Room Objects](#room-objects) |
 | LibraryMessages | See [Library Messages and Customization](#library-messages-and-customization) |
+| HandleFunctionKey | Optional handling of terminators other than ENTER during input, for example F2 etc. |
 
 ## Additional Public Routines
 
