@@ -55,6 +55,7 @@ TABLE OF CONTENTS
   * [Colours](Manual#colours)
   * [IsARoutine and IsAString routines](Manual#isaroutine-and-isastring-routines)
   * [In-Game Comment Support](Manual#in-game-comment-support)
+  * [HandleFunctionKey](Manual#handlefunctionkey)
   * [Unsupported Properties and Attributes](Manual#unsupported-properties-and-attributes)
 * [Programming Advice](Manual#programming-advice)
   * [Error Messages](Manual#error-messages)
