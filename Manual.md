@@ -913,6 +913,12 @@ If a line of input begins with an asterisk (\*), it will be treated as a comment
 
 This feature is primarily useful during testing, especially when transcript mode is active. Comments will be included in the transcript, making it easy to search for them and review both the notes and the gameplay context in which they were added.
 
+## HandleFunctionKey
+
+A z5+ game can define special keys which will terminate input (see "Zcharacter terminating" in the DM4). E.g. Beyond Zork uses this to map function keys to commands.
+
+If PunyInform's input routine encounters a special key which has been set up to terminate input, it will call the entry point routine `HandleFunctionKey`, if defined, with the ZSCII code as an argument. If the routine returns true, the player goes on editing the same line: the text typed so far is still in the buffer, with its length in `buffer->1`. If the routine returns false, input ends. In either case, the routine can manipulate the contents of `buffer`. If the routine manipulates `buffer` and returns false, it will typically need to execute `@tokenise buffer parse;` before returning, or the parse buffer won't reflect what's now in `buffer`.
+
 ## Unsupported Properties and Attributes
 
 PunyInform lacks support for a few properties and attributes which the standard library support:
@@ -1859,7 +1865,7 @@ These entry point routines are supported by PunyInform, but not by the standard 
 | DisallowTakeAnimate | See [Animate Objects](#animate-objects) |
 | IsARoom | See [Room Objects](#room-objects) |
 | LibraryMessages | See [Library Messages and Customization](#library-messages-and-customization) |
-| HandleFunctionKey | Optional handling of terminators other than ENTER during input, for example F2 etc. |
+| HandleFunctionKey | See [HandleFunctionKey](#handlefunctionkey) |
 
 ## Additional Public Routines
 
